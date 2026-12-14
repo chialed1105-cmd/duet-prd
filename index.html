@@ -1,0 +1,289 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Duet 需求文档</title>
+<style>
+:root{--bg:#fbfaf7;--fg:#1f1d2b;--mut:#6b6880;--line:#e4e0d8;--acc:#7a5af8;--card:#fff}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--fg);font:15px/1.75 -apple-system,"PingFang SC","Helvetica Neue",sans-serif}
+.wrap{display:flex;max-width:1180px;margin:0 auto}
+nav{position:sticky;top:0;align-self:flex-start;width:270px;height:100vh;overflow:auto;padding:28px 18px;border-right:1px solid var(--line);font-size:13px}
+nav .brand{font-weight:700;font-size:17px;margin-bottom:4px}nav .sub{color:var(--mut);margin-bottom:14px}
+nav a{color:var(--mut);text-decoration:none;display:block;padding:2px 0}nav a:hover{color:var(--acc)}
+nav ul{list-style:none;margin:0;padding-left:12px}nav>div>ul{padding-left:0}
+.btn{display:inline-block;margin:6px 6px 14px 0;padding:6px 12px;border-radius:8px;background:var(--acc);color:#fff!important;font-size:13px}
+main{flex:1;min-width:0;padding:36px 44px 90px}
+h1{font-size:28px;margin-top:0}h2{font-size:21px;margin-top:2.2em;padding-bottom:6px;border-bottom:1px solid var(--line)}h3{font-size:17px;margin-top:1.8em}
+blockquote{margin:14px 0;padding:8px 16px;border-left:3px solid var(--acc);background:#f3f0ff;color:#4a4560;border-radius:0 8px 8px 0}blockquote p{margin:4px 0}
+table{border-collapse:collapse;width:100%;margin:14px 0;background:var(--card);font-size:14px}th,td{border:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}th{background:#f5f2ec}
+code{background:#efece5;padding:1px 5px;border-radius:4px;font-size:.9em}hr{border:0;border-top:1px solid var(--line);margin:36px 0}
+a{color:var(--acc)}li{margin:3px 0}
+@media(max-width:820px){.wrap{display:block}nav{position:static;width:auto;height:auto;border:0;border-bottom:1px solid var(--line)}main{padding:22px 18px 70px}}
+</style></head><body><div class="wrap"><nav><div class="brand">Duet 需求文档</div><div class="sub">关系占星 App · 1.0.0 / 1.0.1</div>
+<a class="btn" href="web-prototype/index.html?reset" target="_blank">打开网页原型 1.0.0</a><a class="btn" href="web-prototype/index.html?reset&m101" target="_blank" style="background:#c98a1b">预览 1.0.1 付费版</a>
+<div><div class="toc">
+<ul>
+<li><a href="#_1">版本规划</a></li>
+<li><a href="#100">1.0.0 范围说明</a><ul>
+<li><a href="#_2">拆分方式</a></li>
+<li><a href="#100_1">1.0.0 与变现相关的既有规则（保留不变）</a></li>
+<li><a href="#100_2">1.0.0 里没有变现痕迹的检查清单</a></li>
+</ul>
+</li>
+<li><a href="#m101-01">M101-01 订阅商品</a></li>
+<li><a href="#m101-02-plus">M101-02 免费 / Plus 功能矩阵</a></li>
+<li><a href="#m101-03">M101-03 付费墙</a><ul>
+<li><a href="#10">触发时机（10 个入口）【现状】</a></li>
+<li><a href="#_3">页面结构【现状】</a></li>
+<li><a href="#_4">文案与合规要求【决策】</a></li>
+</ul>
+</li>
+<li><a href="#m101-04">M101-04 激励视频广告</a></li>
+<li><a href="#m101-05">M101-05 技术依赖（落地前置）</a></li>
+<li><a href="#m101-06">M101-06 数据关卡（继承小测方案）</a></li>
+<li><a href="#_5">变更记录</a></li>
+</ul>
+</div>
+</div></nav><main><h1 id="duet">Duet 需求文档</h1>
+<blockquote>
+<p>维护人：chiale。本文档是 Duet 对外版本的需求基线，从 1.0.0 起算。
+0.12.x 及以前是 Summer 交接的内部迭代版本，规则冲突时以本文档为准；本文档没写的，以交接说明和 README 为准。
+证据分级：【现状】= 0.12.1 代码已确认的行为；【决策】= 本文档定下的需求；【待拍板】= 需要 Summer 或数据验证后才能定。</p>
+</blockquote>
+<h2 id="_1">版本规划</h2>
+<table>
+<thead>
+<tr>
+<th>版本</th>
+<th>定位</th>
+<th>变现</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1.0.0</td>
+<td>首个对外版本：关系占星完整功能，全部免费开放</td>
+<td><strong>不落地任何变现</strong>（无内购、无订阅、无广告）</td>
+</tr>
+<tr>
+<td>1.0.1</td>
+<td>订阅变现</td>
+<td>Duet Plus 订阅 + 激励视频广告</td>
+</tr>
+<tr>
+<td>1.0.2+</td>
+<td>待定（候选：网页漏斗、iOS、分享裂变强化）</td>
+<td>—</td>
+</tr>
+</tbody>
+</table>
+<h2 id="100">1.0.0 范围说明</h2>
+<h3 id="_2">拆分方式</h3>
+<p>变现需求的拆分实现方式为<strong>隐藏对应按钮和入口，功能全部免费开放</strong>，不删除代码、不做功能阉割：</p>
+<ul>
+<li>所有 Plus 门控内容（报告后两项、一周第 3–7 天、回看历史、塔罗第三张、手相后三条线、画像换一张、加人上限、顾问次数）在 1.0.0 视为已解锁</li>
+<li>隐藏所有付费墙入口、Plus 标记、锁图标、"看广告解锁"按钮、广告位、我的页面 Plus 卡片</li>
+<li>引导结束不再自动弹付费墙</li>
+</ul>
+<p>原因：1.0.0 没有支付能力，锁住内容只会让用户无路可走；免费开放能拿到最真实的功能留存数据，为 1.0.1 的付费点设计提供依据。</p>
+<h3 id="100_1">1.0.0 与变现相关的既有规则（保留不变）</h3>
+<ul>
+<li>画像第一张免费当场给（这是产品定位，不是变现策略）</li>
+<li>画像「换一张」每天最多 3 张——1.0.0 保留此上限，因为每次生成有真实成本（Seedream 5.5），与变现无关【决策】</li>
+<li>塔罗重抽每天最多 5 次、顾问回答长度等体验限制保留</li>
+</ul>
+<h3 id="100_2">1.0.0 里没有变现痕迹的检查清单</h3>
+<ul>
+<li>&#9744; 引导结束直接进首页，无付费墙</li>
+<li>&#9744; 报告四项契合全部显示百分比，无 Plus 标记</li>
+<li>&#9744; 一周页七天全部显示，直接标出最佳日</li>
+<li>&#9744; 塔罗三张都可翻，可重抽</li>
+<li>&#9744; 手相四条线全部可读，无"看广告解锁"</li>
+<li>&#9744; 加人数量不限（第 3 人起不弹付费墙）</li>
+<li>&#9744; 顾问提问不限次</li>
+<li>&#9744; 回看历史不限 7 天</li>
+<li>&#9744; 首页无广告位占位，我的页面无 Plus 卡片</li>
+<li>&#9744; 全 App 搜索不到「Plus」「订阅」「$」字样</li>
+</ul>
+<blockquote>
+<p>网页原型已按本节实现（2026-12-14）：<code>web-prototype/</code> 默认即 1.0.0 行为，网址加 <code>?m101</code> 可预览 1.0.1 付费墙版本，用于对照评审。</p>
+</blockquote>
+<hr />
+<h1 id="101">1.0.1 变现需求</h1>
+<blockquote>
+<p>定位：在 1.0.0 基础上加入 Duet Plus 订阅和激励视频广告。
+除本节列出的变化外，其余行为与 1.0.0 完全一致。
+本节内容大部分【现状】为 0.12.1 已实现（演示态）的设计，1.0.1 把它们落成真实变现。</p>
+</blockquote>
+<h2 id="m101-01">M101-01 订阅商品</h2>
+<p>【现状】0.12.1 演示态定义，价格来自竞品区间假设（早期文档 03），未经我们自己的数据验证。</p>
+<table>
+<thead>
+<tr>
+<th>商品</th>
+<th>价格</th>
+<th>试用</th>
+<th>说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>duet_plus_yearly</code></td>
+<td>$39.99/年</td>
+<td>3 天免费试用</td>
+<td>默认选中；页面上标注「约 $0.77/周」折算</td>
+</tr>
+<tr>
+<td><code>duet_plus_weekly</code></td>
+<td>$5.99/周</td>
+<td>无试用</td>
+<td>衬托年订阅</td>
+</tr>
+</tbody>
+</table>
+<p>【待拍板】
+- 「省 87%」是按周价折算的表达方式，04 评审曾把「去掉省 87%、周订阅优先」列为未执行的商业决定。1.0.1 上线前需要 Summer 拍板：保留「Save 87%」、改口径、还是去掉
+- 价格本身（$39.99/$5.99）是竞品参照假设，小测回本数据出来后可能调整
+- 是否加月订阅（竞品 Tattooist 类有月档，Duet 0.12.1 没有）</p>
+<h2 id="m101-02-plus">M101-02 免费 / Plus 功能矩阵</h2>
+<p>【现状】0.12.1 演示态的门控规则。1.0.1 按此执行：</p>
+<table>
+<thead>
+<tr>
+<th>功能</th>
+<th>免费</th>
+<th>Plus</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>每日解读（今天你和 TA）</td>
+<td>全部</td>
+<td>全部</td>
+</tr>
+<tr>
+<td>解读报告（合盘）</td>
+<td>四项契合只显示前两项</td>
+<td>四项全部</td>
+</tr>
+<tr>
+<td>未来一周</td>
+<td>只显示今天和明天</td>
+<td>全部七天，标出最顺的一天</td>
+</tr>
+<tr>
+<td>顾问提问</td>
+<td>每天 3 次（可用激励视频加 2 次）</td>
+<td>不限次</td>
+</tr>
+<tr>
+<td>关注人数</td>
+<td>最多 2 人</td>
+<td>不限</td>
+</tr>
+<tr>
+<td>回看历史</td>
+<td>最近 7 天</td>
+<td>90 天</td>
+</tr>
+<tr>
+<td>塔罗</td>
+<td>每天翻 2 张</td>
+<td>翻第三张 + 每天重抽 5 次</td>
+</tr>
+<tr>
+<td>手相</td>
+<td>感情线</td>
+<td>智慧线、生命线、事业线全部</td>
+</tr>
+<tr>
+<td>灵魂伴侣画像</td>
+<td>第一张免费</td>
+<td>「换一张」每天最多 3 张</td>
+</tr>
+<tr>
+<td>广告</td>
+<td>有激励视频、首页广告位</td>
+<td>无广告</td>
+</tr>
+</tbody>
+</table>
+<p>【待拍板】
+- 画像「换一张」每次都有生成成本，免费用户完全不给还是给 1 次（交接时 Summer 提过「不像可免费修一次」也未定）
+- 原型里回看历史 Plus 只实现了 14 天，付费页宣传的是 90 天，开发时要对齐到 90 天【现状不一致】</p>
+<h2 id="m101-03">M101-03 付费墙</h2>
+<h3 id="10">触发时机（10 个入口）【现状】</h3>
+<ol>
+<li><strong>引导结束自动弹一次</strong>（有内容才弹：加了人 / 画了像 / 扫了手相，三者有其一）；只弹一次，本地记录</li>
+<li>加第 3 个人时</li>
+<li>报告页「解锁完整报告」按钮</li>
+<li>回看历史底部「更早的记录在 Plus 里」</li>
+<li>一周页「看完整一周」/「解锁后面五天」</li>
+<li>顾问用完 3 次后的「不限次数」按钮</li>
+<li>塔罗翻完 2 张后的「翻开第三张」</li>
+<li>手相结果页「用 Plus 全部打开」</li>
+<li>画像页「换一张」（非 Plus 用户点击时）</li>
+<li>我的页面「了解 Duet Plus」</li>
+</ol>
+<h3 id="_3">页面结构【现状】</h3>
+<ul>
+<li>顶部：Duet Plus 标 + 关闭按钮</li>
+<li>插画 + 标题（按入口上下文变化，如报告入口显示「你和 TA 的完整报告」）+ 副标题（说明免费/Plus 差异）</li>
+<li>信任徽标行：&lt;0.1° NASA 星历偏差 / 公元 2 世纪托勒密相位 / 手上 21 个点</li>
+<li>「Plus 包含什么」：8 项权益列表（同 M101-02 矩阵的 Plus 列）</li>
+<li>「免费试用怎么算」：今天开始不扣费 → 3 天后首次扣费 $39.99 的两行时间线</li>
+<li>底部固定：年/周两个价格卡（年卡默认选中、带「Save 87%」标）+ 主按钮（年卡显示「开始 3 天免费试用」）+ 扣费说明文案 + 「继续用免费版」</li>
+</ul>
+<h3 id="_4">文案与合规要求【决策】</h3>
+<ul>
+<li>扣费说明必须写明金额、续费周期、取消方式（Google Play）</li>
+<li>不承诺准确预测、不写用户评价和评分（红线继承）</li>
+<li>年订阅的「约 $0.77/周」折算和「Save 87%」在商店审核口径下需要复核【待拍板，同 M101-01】</li>
+</ul>
+<p>【待拍板】
+- 是否做关闭挽留（竞品普遍有：离开后给更长试用或折扣；0.12.1 没做）
+- 恢复购买入口的位置（我的页面 vs 付费页底部）</p>
+<h2 id="m101-04">M101-04 激励视频广告</h2>
+<p>【现状】0.12.1 演示态有两处：</p>
+<ol>
+<li><strong>顾问加问</strong>：当天 3 次用完后，看一段激励视频再问 2 次（当天有效）</li>
+<li><strong>手相解锁</strong>：手相结果页看一段激励视频，当次解锁全部四条线</li>
+</ol>
+<p>【决策】
+- 奖励必须由服务端确认且只发一次（防刷），不能只做客户端计数——0.12.1 是客户端演示，1.0.1 落地时要接 AdMob 服务端回调
+- 插屏广告：每次打开 App 最多 1 次、首个结果出现之前不放（继承上架待办第 3 条）</p>
+<p>【待拍板】
+- 首页「广告位」是否真放 banner（0.12.1 只有占位条；banner 收益低且伤体验，也可以只保留激励视频 + 插屏）
+- 激励视频广告填充失败时的兜底（直接给奖励还是提示稍后再试）</p>
+<h2 id="m101-05">M101-05 技术依赖（落地前置）</h2>
+<p>全部来自上架待办，1.0.1 前必须完成：</p>
+<ol>
+<li>内购 SDK 接入（OA 申请，商品 <code>duet_plus_weekly</code> / <code>duet_plus_yearly</code>）</li>
+<li>收据/权益由服务端统一判断，客户端不自己做权益判定（否则免费额度本机可绕过——04 评审已修过一轮客户端绕过，服务端化是根治）</li>
+<li>AdMob SDK 接入（激励视频 + 可选插屏/banner）</li>
+<li>免费额度计数（顾问 3 次/天、加人 2 个）改服务端计数</li>
+<li>埋点：付费墙展示/关闭/购买发起/购买成功、广告播放完成，埋点对接人 Shallwe</li>
+</ol>
+<h2 id="m101-06">M101-06 数据关卡（继承小测方案）</h2>
+<p>变现上线后的观察指标：</p>
+<ul>
+<li>付费墙各入口的展示→购买转化（按入口分开看，判断哪个付费点最真实）</li>
+<li>7 日回本比 ≥ 50%（小测关卡，只算美英加澳）</li>
+<li>年/周订阅选择比例（验证「Save 87%」锚定是否有效）</li>
+<li>激励视频完播率、加问后留存</li>
+</ul>
+<hr />
+<h2 id="_5">变更记录</h2>
+<table>
+<thead>
+<tr>
+<th>日期</th>
+<th>版本</th>
+<th>内容</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>2026-12-14</td>
+<td>—</td>
+<td>初版：从 0.12.1 拆出变现需求，1.0.0 全免费，1.0.1 变现需求成文</td>
+</tr>
+</tbody>
+</table></main></div></body></html>
