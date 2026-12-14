@@ -1,0 +1,258 @@
+const COPY={
+betweenEn:{
+        "TALK":{
+            "EASY":["Words land the way you mean them with {n} today.", "{n} is listening more closely than usual."],
+            "EVEN":["Conversation with {n} stays on the surface today, and that is fine.", "Small talk with {n} is doing quiet work."],
+            "TENSE":["You and {n} may hear tone before words today.", "A simple message to {n} can read sharper than you meant."],
+        },
+        "AFFECTION":{
+            "EASY":["Warmth comes easily between you and {n} today.", "{n} is more open to closeness than usual."],
+            "EVEN":["The fondness with {n} is there, just quiet.", "Nothing dramatic with {n}. Steady is its own kind of good."],
+            "TENSE":["You want reassurance and {n} may not notice.", "Affection with {n} feels slightly out of step today."],
+        },
+        "SPACE":{
+            "EASY":["Time apart from {n} feels comfortable, not cold.", "You can each do your own thing and still feel close."],
+            "EVEN":["{n} is in their own head today. It is not a verdict on you.", "A little distance with {n} is just the day's shape."],
+            "TENSE":["{n} needs more room than you want to give.", "Closeness feels crowded for one of you today."],
+        },
+        "PACE":{
+            "EASY":["You and {n} want to move at the same speed today.", "Momentum with {n} is on your side."],
+            "EVEN":["One of you is a step ahead of the other. Easy to adjust.", "The pace with {n} is slightly uneven, nothing more."],
+            "TENSE":["{n} is slower to answer than you would like. It is not about you.", "You are pushing and {n} is braking, or the reverse."],
+        },
+        "PRIDE":{
+            "EASY":["You each feel seen by the other today.", "Giving {n} credit costs nothing and lands well."],
+            "EVEN":["A small moment of who-is-right with {n} may come and go.", "Neither of you needs to win anything today."],
+            "TENSE":["Both of you want to be right today.", "Something small with {n} can turn into a matter of principle."],
+        },
+        "PLAN":{
+            "EASY":["A good day to settle something practical with {n}.", "You and {n} agree on what happens next more easily than usual."],
+            "EVEN":["Logistics with {n} are workable if you keep them simple.", "Plans with {n} hold as long as nobody improvises."],
+            "TENSE":["You and {n} picture the plan differently.", "Details with {n} are where today snags."],
+        },
+        "PLAY":{
+            "EASY":["There is a spark of fun between you and {n}.", "Teasing lands well with {n} today."],
+            "EVEN":["Lightness with {n} is available if one of you starts it.", "A small joke goes further than a serious talk today."],
+            "TENSE":["A joke with {n} can land wrong today.", "Your energy and {n}'s are a little mismatched."],
+        },
+        "REPAIR":{
+            "EASY":["If something has been off with {n}, today softens it.", "A kind word to {n} repairs more than you expect."],
+            "EVEN":["An old sore point with {n} is quiet today. Let it rest.", "No need to fix everything with {n} at once."],
+            "TENSE":["An old argument with {n} is close to the surface.", "You and {n} want different things from the same moment."],
+        },
+    },
+lineEn:{
+        "EASY":{
+            "TALK":"A good day to say it.", "AFFECTION":"Warm. Lean in.",
+            "SPACE":"Comfortable distance.", "PACE":"Moving in step.",
+            "PRIDE":"Generous with each other.", "PLAN":"A good day to decide.",
+            "PLAY":"Light and fun.", "REPAIR":"Softer than last time.",
+        },
+        "EVEN":{
+            "TALK":"Keep it simple.", "AFFECTION":"Quiet but steady.",
+            "SPACE":"In their own head.", "PACE":"Slightly out of step.",
+            "PRIDE":"Nobody needs to win.", "PLAN":"Stick to the plan.",
+            "PLAY":"Start with a joke.", "REPAIR":"Let it rest.",
+        },
+        "TENSE":{
+            "TALK":"Tone before words.", "AFFECTION":"Out of step. Be patient.",
+            "SPACE":"Give it room tonight.", "PACE":"Slow down.",
+            "PRIDE":"Don't keep score.", "PLAN":"Check the details.",
+            "PLAY":"Read the room first.", "REPAIR":"Don't reopen it today.",
+        },
+    },
+doThisEn:{
+        "TALK":["Say the thing plainly, once.", "Ask one real question and wait for the answer.", "Send the message you have been drafting."],
+        "AFFECTION":["Tell them one thing you like about them.", "Make the small gesture you would normally skip.", "Be the one who reaches out first."],
+        "SPACE":["Do something that is only yours tonight.", "Let them come back in their own time.", "Reply, then put the phone down."],
+        "PACE":["Send the plan, not the feeling.", "Pick one next step and leave the rest.", "Match their speed for a day."],
+        "PRIDE":["Give them the credit out loud.", "Let them be right about the small thing.", "Say what you admire before what you want."],
+        "PLAN":["Agree on a time and a place.", "Write the plan down so nobody has to remember.", "Decide the one thing that matters this week."],
+        "PLAY":["Send the stupid meme.", "Suggest something with no purpose.", "Keep it short and light."],
+        "REPAIR":["Name your part in it first.", "Offer one small, concrete kindness.", "Ask how it felt for them and just listen."],
+    },
+skipEn:{
+        "TALK":["Explaining it a third time.", "Reading meaning into a short reply.", "Texting what should be said out loud."],
+        "AFFECTION":["Testing whether they will notice.", "Counting who reached out last.", "Asking for reassurance sideways."],
+        "SPACE":["Asking what is wrong more than once.", "Filling the quiet with a long message.", "Taking the silence personally."],
+        "PACE":["Asking for an answer tonight.", "Making plans on their behalf.", "Sending a follow-up to your follow-up."],
+        "PRIDE":["Proving the point.", "Bringing up who was right last time.", "Correcting them in front of others."],
+        "PLAN":["Changing the plan at the last minute.", "Assuming you both mean the same thing.", "Leaving it at 'let's see'."],
+        "PLAY":["Sarcasm about a sore subject.", "Pushing a joke that did not land.", "Turning it into a serious talk."],
+        "REPAIR":["Reopening the last argument.", "Apologising with a 'but'.", "Expecting it fixed by tonight."],
+    },
+selfLinesEn:{
+        "ARIES":"You want to act before you have thought it through. Let the first impulse pass.",
+        "TAURUS":"Comfort is the point today. Slow down enough to notice what you already have.",
+        "GEMINI":"Your attention is everywhere. Pick the one conversation that matters.",
+        "CANCER":"You are more tender than usual. Stay near the people who are easy to be around.",
+        "LEO":"You would like to be noticed. Say so, instead of waiting for it.",
+        "VIRGO":"The small fix is tempting. Check that it is yours to fix.",
+        "LIBRA":"You are weighing everyone's feelings. Include your own.",
+        "SCORPIO":"Feelings run deep and quiet today. Not everything needs to be said.",
+        "SAGITTARIUS":"You want room to move. Make a small plan that gets you out of the house.",
+        "CAPRICORN":"Duty is loud today. One finished thing is enough.",
+        "AQUARIUS":"You see it from a distance today. Useful, as long as you come back.",
+        "PISCES":"Edges are soft today. Be careful what you take on as your own.",
+    },
+betweenZh:{
+        "TALK":{
+            "EASY":["今天你对{n}说的话，对方听到的就是你的本意。", "{n}今天比平时听得更认真。"],
+            "EVEN":["今天和{n}聊不深，停在表面也没关系。", "和{n}的闲聊，其实在悄悄起作用。"],
+            "TENSE":["今天你和{n}可能先听到语气，再听到内容。", "发给{n}的一句平常话，读起来可能比你想的冲。"],
+        },
+        "AFFECTION":{
+            "EASY":["今天你和{n}之间，亲近来得很自然。", "{n}今天比平时更愿意靠近。"],
+            "EVEN":["对{n}的喜欢还在，只是安静。", "和{n}没什么起伏。平稳本身就挺好。"],
+            "TENSE":["你想要一句确认，{n}可能没察觉。", "今天和{n}的亲近有点对不上拍。"],
+        },
+        "SPACE":{
+            "EASY":["和{n}各待各的，是舒服，不是冷淡。", "你们各做各的事，照样觉得亲近。"],
+            "EVEN":["{n}今天沉在自己的心事里，不是在否定你。", "和{n}隔着一点距离，只是今天的样子。"],
+            "TENSE":["{n}需要的空间，比你愿意给的多。", "今天的亲近，对你们其中一个来说有点挤。"],
+        },
+        "PACE":{
+            "EASY":["今天你和{n}想走的速度一样。", "和{n}的事正顺着你的方向走。"],
+            "EVEN":["你们有一个人快了半步，很好调。", "和{n}的节奏稍微不齐，仅此而已。"],
+            "TENSE":["{n}回得比你希望的慢，不是针对你。", "你在往前推，{n}在踩刹车，或者反过来。"],
+        },
+        "PRIDE":{
+            "EASY":["今天你们都觉得被对方看见了。", "夸{n}一句不费什么，效果却很好。"],
+            "EVEN":["和{n}可能有一小会儿在争谁对，来了也就过去了。", "今天你们谁都不用赢。"],
+            "TENSE":["今天你们俩都想当对的那个。", "和{n}的一件小事，可能被上升成原则问题。"],
+        },
+        "PLAN":{
+            "EASY":["今天适合和{n}把一件实际的事定下来。", "接下来怎么办，你和{n}比平时更容易说到一块。"],
+            "EVEN":["和{n}的安排只要简单点，就行得通。", "和{n}的计划，只要没人临时发挥就稳。"],
+            "TENSE":["同一个计划，你和{n}脑子里的画面不一样。", "今天和{n}容易卡在细节上。"],
+        },
+        "PLAY":{
+            "EASY":["你和{n}之间有点好玩的火花。", "今天逗{n}，对方接得住。"],
+            "EVEN":["和{n}可以很轻松，只要有一个人先开头。", "今天一个小玩笑，比一场认真的谈话管用。"],
+            "TENSE":["今天和{n}开玩笑，可能开不到点上。", "你和{n}的状态有点对不上。"],
+        },
+        "REPAIR":{
+            "EASY":["如果和{n}之间有点别扭，今天会松一些。", "对{n}说句软话，修好的比你以为的多。"],
+            "EVEN":["和{n}的那个老疙瘩今天很安静，就让它歇着。", "和{n}的事，不用一次全解决。"],
+            "TENSE":["和{n}的那场旧架，今天离嘴边很近。", "同一个时刻，你和{n}想要的不一样。"],
+        },
+    },
+lineZh:{
+        "EASY":{
+            "TALK":"今天适合把话说出来。", "AFFECTION":"气氛很暖，靠近一点。",
+            "SPACE":"舒服的距离。", "PACE":"步调一致。",
+            "PRIDE":"对彼此都大方。", "PLAN":"今天适合做决定。",
+            "PLAY":"轻松好玩。", "REPAIR":"比上次软了一些。",
+        },
+        "EVEN":{
+            "TALK":"说简单点。", "AFFECTION":"安静，但稳。",
+            "SPACE":"对方有心事。", "PACE":"差了半拍。",
+            "PRIDE":"谁都不用赢。", "PLAN":"按计划来。",
+            "PLAY":"从一个玩笑开始。", "REPAIR":"先放一放。",
+        },
+        "TENSE":{
+            "TALK":"先注意语气。", "AFFECTION":"没对上拍，耐心点。",
+            "SPACE":"今晚留点空间。", "PACE":"慢一点。",
+            "PRIDE":"别记账。", "PLAN":"把细节对一遍。",
+            "PLAY":"先看看气氛。", "REPAIR":"今天别翻旧账。",
+        },
+    },
+doThisZh:{
+        "TALK":["把那件事直说，说一遍就够。", "认真问一个问题，然后等对方回答。", "把那条改了又改的消息发出去。"],
+        "AFFECTION":["告诉对方一个你喜欢的地方。", "做一件你平时会省掉的小事。", "这次由你先开口。"],
+        "SPACE":["今晚做一件只属于你的事。", "让对方按自己的节奏回来。", "回完消息，把手机放下。"],
+        "PACE":["发计划，不发情绪。", "只定下一步，其他的先不管。", "今天按对方的速度来。"],
+        "PRIDE":["把功劳当面说给对方听。", "那件小事，就让对方对一回。", "先说你欣赏什么，再说你想要什么。"],
+        "PLAN":["把时间和地点定下来。", "把计划写下来，省得谁要记。", "定下这周最要紧的那一件事。"],
+        "PLAY":["把那个沙雕表情包发过去。", "提议做一件毫无意义的事。", "说短一点，轻松一点。"],
+        "REPAIR":["先说自己那部分责任。", "做一件具体的小事，表示善意。", "问问对方当时的感受，只听不辩。"],
+    },
+skipZh:{
+        "TALK":["解释第三遍。", "从一句短回复里读出深意。", "该当面说的话用打字说。"],
+        "AFFECTION":["试探对方会不会发现。", "计较上次是谁先找的谁。", "拐弯抹角地要安慰。"],
+        "SPACE":["反复问「怎么了」。", "用一大段话把安静填满。", "把沉默当成针对你。"],
+        "PACE":["要求今晚就给答复。", "替对方做安排。", "追问之后再追问。"],
+        "PRIDE":["非要证明自己是对的。", "提上次是谁对。", "当着别人的面纠正对方。"],
+        "PLAN":["临时改计划。", "默认你们说的是同一个意思。", "停在一句「到时候再说」。"],
+        "PLAY":["拿对方的痛处开涮。", "没人笑的玩笑还硬接着讲。", "把它聊成一场严肃谈话。"],
+        "REPAIR":["把上次那架再吵一遍。", "道歉后面跟一个「但是」。", "指望今晚就全好。"],
+    },
+selfLinesZh:{
+        "ARIES":"你想还没想清楚就动手。等第一股冲动过去再说。",
+        "TAURUS":"今天的重点是舒服。慢下来，看看自己已经有的东西。",
+        "GEMINI":"你的注意力到处飘。挑出最要紧的那一场对话。",
+        "CANCER":"你比平时更敏感。待在相处起来不费劲的人身边。",
+        "LEO":"你希望被注意到。那就说出来，别干等。",
+        "VIRGO":"顺手修一下很诱人。先确认这事是不是该你来修。",
+        "LIBRA":"你在掂量每个人的感受。把自己的也算进去。",
+        "SCORPIO":"今天情绪很深，也很安静。不是每件事都要说出口。",
+        "SAGITTARIUS":"你想要活动的空间。安排一件能让你出门的小事。",
+        "CAPRICORN":"今天责任感很吵。做完一件事就够了。",
+        "AQUARIUS":"今天你站得远，看得清。这很有用，只要记得回来。",
+        "PISCES":"今天界限很模糊。小心别把别人的事揽成自己的。",
+    },
+sit:{
+        "Crush":{
+            "EASY":[
+                ["Send the message you keep rewriting.", "Suggest one small, specific plan.", "Ask the question you actually want answered."],
+                ["把那条改了又改的消息发出去。", "提一个具体的小约会，时间地点都说清。", "问出你真正想知道的那个问题。"],
+                ["Waiting for a perfect moment.", "Hiding it behind a joke.", "Asking a friend to find out for you."],
+                ["等一个完美的时机。", "用玩笑把真话盖过去。", "让朋友替你去打听。"],
+            ],
+            "EVEN":[
+                ["Keep it light: one message, no follow-up.", "Reply in your own time, not instantly.", "Share something small from your day."],
+                ["轻一点：发一条就好，不追问。", "按自己的节奏回，不用秒回。", "分享一件今天的小事。"],
+                ["Reading a short reply as a no.", "Checking when they were last online.", "Planning three conversations ahead."],
+                ["把一句短回复当成拒绝。", "去看对方上次在线是什么时候。", "在脑子里把后面三轮对话都演完。"],
+            ],
+            "TENSE":[
+                ["Leave today's message for tomorrow.", "Put the phone in another room for an hour.", "Spend tonight with people who already like you."],
+                ["今天想发的那条，留到明天。", "把手机放到另一个房间，一小时。", "今晚和本来就喜欢你的人待在一起。"],
+                ["Sending a second message before the first is answered.", "Confessing tonight.", "Testing them to see if they care."],
+                ["上一条还没回，又发一条。", "今晚表白。", "故意试探对方在不在乎。"],
+            ],
+        },
+        "Partner":{
+            "EASY":[
+                ["Bring up the thing you have been putting off.", "Plan something for just the two of you.", "Say out loud what they did well this week."],
+                ["把一直拖着没谈的那件事提出来。", "安排一件只有你们两个人的事。", "把对方这周做得好的地方说出口。"],
+                ["Spending the good mood on chores.", "Assuming they already know.", "Saving it for a better day."],
+                ["把好气氛都花在家务安排上。", "默认对方已经知道。", "想着等更好的日子再说。"],
+            ],
+            "EVEN":[
+                ["Do one ordinary thing together.", "Ask about their day and listen to the end.", "Take one small job off their hands."],
+                ["一起做一件平常的事。", "问问对方今天过得怎样，听完。", "替对方分担一件小事。"],
+                ["Looking for a problem because it is quiet.", "Half-listening with the phone in your hand.", "Keeping count of who did more."],
+                ["因为太平静，就去找问题。", "一边看手机一边听。", "计较谁做得多。"],
+            ],
+            "TENSE":[
+                ["Say \"not tonight, tomorrow\" and mean it.", "Name what you feel in one sentence, then stop.", "Leave the room before the tone rises."],
+                ["说一句「今晚不谈，明天谈」，然后做到。", "用一句话说出你的感受，说完就停。", "语气升上去之前，先离开一会儿。"],
+                ["Starting the big talk after ten at night.", "Bringing up last time.", "Saying \"you always\"."],
+                ["晚上十点以后开始谈大事。", "翻上一次的旧账。", "说「你总是」。"],
+            ],
+        },
+        "Ex":{
+            "EASY":[
+                ["If something practical is still open, settle it today.", "Write what you never said, and keep it in your notes.", "If you do reach out, make it short and kind."],
+                ["还有没了结的实际事情，今天办掉。", "把没说出口的话写下来，存在备忘录里。", "真要联系，就短一点、善意一点。"],
+                ["Taking a friendly reply as a door reopening.", "Scrolling back through old photos.", "Asking who they are seeing."],
+                ["把一句客气的回复当成复合的信号。", "回头翻旧照片。", "问对方现在和谁在一起。"],
+            ],
+            "EVEN":[
+                ["Give the hour you would spend on them to yourself.", "Mute, rather than keep checking.", "Tell a friend what you miss, not them."],
+                ["把原本会花在对方身上的一小时留给自己。", "设成免打扰，别一直去看。", "想念的话，说给朋友听，不说给对方。"],
+                ["Checking their profile.", "Liking something of theirs to be noticed.", "Asking mutual friends for news."],
+                ["去看对方的主页。", "点个赞，想被对方看到。", "向共同朋友打听近况。"],
+            ],
+            "TENSE":[
+                ["Do not open the chat today.", "Write the angry message, then delete it.", "Go out, and leave the phone in your bag."],
+                ["今天别点开和对方的聊天。", "把气话写出来，然后删掉。", "出门走走，手机放包里。"],
+                ["Texting late at night.", "Asking for one last explanation.", "Posting something meant for them to see."],
+                ["深夜发消息。", "再要一次解释。", "发一条专门给对方看的动态。"],
+            ],
+        },
+    }
+};
+const DECK=[[0, "The Fool", "A fresh start and a leap of faith.", "Say yes before you have the whole plan.", "愚者", "一个全新的开始，带着点冒险。", "计划还没想全，也可以先答应下来。"], [1, "The Magician", "You already hold what you need.", "Use the skill you keep underrating.", "魔术师", "你需要的，手里其实已经有了。", "把那项你总是低估的本事用起来。"], [2, "The High Priestess", "Something is known but not yet said.", "Trust the quiet read you already have.", "女祭司", "有些事心里明白，只是还没说出口。", "相信你心里那个安静的判断。"], [3, "The Empress", "Care, comfort and things growing.", "Be generous, starting with yourself.", "皇后", "照顾、舒适，事情在慢慢生长。", "大方一点，先从对自己开始。"], [4, "The Emperor", "Structure and steady hands.", "Set the boundary and keep it kindly.", "皇帝", "规矩，和一双稳得住的手。", "把界线划清楚，温和地守住它。"], [5, "The Hierophant", "Tradition and shared meaning.", "Ask someone who has done this before.", "教皇", "传统，和大家共同认可的意义。", "去问问有经验的人。"], [6, "The Lovers", "A choice made with the whole heart.", "Choose, and let the other door close.", "恋人", "一个全心全意做出的选择。", "选定了，就让另一扇门关上。"], [7, "The Chariot", "Will and forward motion.", "Pick a direction and hold the reins.", "战车", "意志，和向前的劲头。", "选一个方向，把缰绳握稳。"], [8, "Strength", "Gentle courage.", "Meet the hard feeling softly.", "力量", "温柔的勇气。", "难受的情绪，用柔软去接住它。"], [9, "The Hermit", "Stepping back to see clearly.", "Take the evening for yourself.", "隐士", "退后一步，才看得清。", "今晚留给自己。"], [10, "Wheel of Fortune", "The turn of a cycle.", "Do not grip what is already changing.", "命运之轮", "一个周期转到了拐点。", "已经在变的东西，别攥得太紧。"], [11, "Justice", "Truth and fair weight.", "Say what is true, including your part.", "正义", "真相，和公平的分量。", "把实话说出来，包括你自己的那部分。"], [12, "The Hanged Man", "A pause that changes the view.", "Wait one more day before deciding.", "倒吊人", "停一停，看到的就不一样了。", "再等一天再做决定。"], [13, "Death", "An ending that clears the ground.", "Let the finished thing be finished.", "死神", "一次结束，腾出了新的空地。", "已经结束的事，就让它结束。"], [14, "Temperance", "Patience and the right mix.", "A little of each, slowly.", "节制", "耐心，和恰到好处的调和。", "每样来一点，慢慢来。"], [15, "The Devil", "A habit that holds too tightly.", "Notice what you keep going back to.", "恶魔", "一个抓得太紧的习惯。", "留意一下，你总是回头去找的是什么。"], [16, "The Tower", "A sudden truth.", "Let what was shaky fall.", "高塔", "一个突然摆在眼前的真相。", "本来就不稳的，让它倒吧。"], [17, "The Star", "Hope after a hard stretch.", "Rest. You are allowed to feel better.", "星星", "熬过一段难的日子之后的希望。", "歇一歇，你可以让自己好受一点。"], [18, "The Moon", "Uncertainty and vivid feeling.", "Do not decide in the dark.", "月亮", "看不清，感受却格外强烈。", "别在看不清的时候做决定。"], [19, "The Sun", "Warmth, clarity and plain joy.", "Let it be simple today.", "太阳", "温暖、明朗，简简单单的开心。", "今天就让事情简单一点。"], [20, "Judgement", "A call to rise to it.", "Answer the thing you have been putting off.", "审判", "一声召唤，该你站出来了。", "去回应那件你一直在拖的事。"], [21, "The World", "Completion and a full circle.", "Mark the finish before the next start.", "世界", "一件事圆满收尾。", "开始下一段之前，先好好收个尾。"]];
+const TRAIT={"ARIES": ["direct, quick and happiest when moving first.", "直接、反应快，喜欢抢先一步。"], "TAURUS": ["steady, sensual and in no hurry at all.", "稳当、重感官享受，一点也不着急。"], "GEMINI": ["curious, talkative and always holding two ideas at once.", "好奇、健谈，脑子里总同时转着两个念头。"], "CANCER": ["protective, tender and loyal to the people you call home.", "护短、柔软，对认定的自己人很忠诚。"], "LEO": ["warm, proud and generous with attention.", "热情、有骄傲，舍得把关注给别人。"], "VIRGO": ["careful, useful and quietly devoted to getting it right.", "细致、靠得住，默默把事情做到位。"], "LIBRA": ["graceful, fair and tuned to the other person's mood.", "得体、讲公平，很会察觉对方的情绪。"], "SCORPIO": ["intense, private and all in or not at all.", "浓烈、不轻易示人，要么全情投入要么不碰。"], "SAGITTARIUS": ["restless, honest and allergic to being fenced in.", "闲不住、说话实在，最受不了被框住。"], "CAPRICORN": ["disciplined, dry-humoured and built for the long run.", "自律、冷幽默，擅长打持久战。"], "AQUARIUS": ["independent, original and loyal in your own way.", "独立、有自己的想法，用自己的方式忠诚。"], "PISCES": ["dreamy, kind and porous to everyone else's feelings.", "爱幻想、心软，很容易被别人的情绪带着走。"]};
