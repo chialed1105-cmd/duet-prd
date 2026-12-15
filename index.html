@@ -9,7 +9,7 @@ body.focus .pair .visual{position:sticky;top:calc(var(--bar-h) + 16px);max-heigh
 </style><link rel="stylesheet" href="version-layout.css"><link rel="stylesheet" href="layout-v2.css"></head>
 <body><a class="skip-link" href="#main">跳到正文</a><aside aria-label="产品需求文档"><a class="brand" href="#main">Duet</a><p>产品需求文档 · 关系占星</p><button class="nav-toggle" type="button" aria-controls="prd-nav" aria-expanded="false">文档目录</button><nav aria-label="文档目录" id="prd-nav"><ul class="nav-tree">
 <li class="nav-version"><button type="button" data-route data-target="v100" aria-expanded="false" aria-controls="nav-v100"><span>1.0.0 · 全免费</span><i aria-hidden="true"></i></button><ul id="nav-v100" hidden><li><a href="#v100-overview" data-route>版本总览</a></li><li><a href="#M100-PROTO" data-route>交互原型（网页）</a></li><li><a href="#M100-01" data-route>变现拆分与隐藏清单</a></li><li><a href="#M100-02" data-route>保留的既有规则</a></li><li><a href="#M100-04" data-route>法务与商店材料</a></li><li><a href="#M100-03" data-route>无变现痕迹检查清单</a></li></ul></li>
-<li class="nav-version"><button type="button" data-route data-target="v101" aria-expanded="false" aria-controls="nav-v101"><span>1.0.1 · 订阅变现</span><i aria-hidden="true"></i></button><ul id="nav-v101" hidden><li><a href="#v101-overview" data-route>版本总览</a></li><li><a href="#M101-01" data-route>权益体系与状态模型</a></li><li><a href="#M101-02" data-route>付费点地图</a></li><li><a href="#M101-03" data-route>订阅商品与计费</a></li><li><a href="#M101-04" data-route>付费页</a></li><li><a href="#M101-05" data-route>引导结束的付费页</a></li><li><a href="#M101-06" data-route>关系功能付费点</a></li><li><a href="#M101-07" data-route>顾问次数与激励加问</a></li><li><a href="#M101-08" data-route>塔罗、手相、画像付费点</a></li><li><a href="#M101-09" data-route>激励视频广告</a></li><li><a href="#M101-10" data-route>「我的」页与订阅管理</a></li><li><a href="#M101-11" data-route>合规与披露</a></li><li><a href="#M101-12" data-route>技术方案与缺口</a></li><li><a href="#M101-13" data-route>埋点与数据关卡</a></li><li><a href="#M101-14" data-route>待拍板与风险清单</a></li></ul></li>
+<li class="nav-version"><button type="button" data-route data-target="v101" aria-expanded="false" aria-controls="nav-v101"><span>1.0.1 · 订阅变现</span><i aria-hidden="true"></i></button><ul id="nav-v101" hidden><li><a href="#v101-overview" data-route>版本总览</a></li><li><a href="#M101-01" data-route>权益体系与状态模型</a></li><li><a href="#M101-02" data-route>付费点地图</a></li><li><a href="#M101-03" data-route>订阅商品与计费</a></li><li><a href="#M101-04" data-route>付费页</a></li><li><a href="#M101-05" data-route>引导结束的付费页</a></li><li><a href="#M101-06" data-route>关系功能付费点</a></li><li><a href="#M101-07" data-route>顾问</a></li><li><a href="#M101-08" data-route>塔罗、手相、画像付费点</a></li><li><a href="#M101-09" data-route>激励视频广告</a></li><li><a href="#M101-10" data-route>「我的」页与订阅管理</a></li><li><a href="#M101-11" data-route>合规与披露</a></li><li><a href="#M101-12" data-route>技术方案与缺口</a></li><li><a href="#M101-13" data-route>埋点与数据关卡</a></li><li><a href="#M101-14" data-route>待拍板与风险清单</a></li></ul></li>
 <li><a href="#decisions" data-route>变更记录</a></li>
 </ul></nav></aside><main id="main">
 <header><h1>Duet 产品需求文档</h1><p class="meta">维护人 chiale · 最后更新 2026-12-15 · 对外版本从 1.0.0 起算，0.12.x 为交接的内部迭代版本</p>
@@ -21,30 +21,30 @@ body.focus .pair .visual{position:sticky;top:calc(var(--bar-h) + 16px);max-heigh
 
 <section class="version" id="v100"><details class="version-details"><summary><span class="version-title" role="heading" aria-level="2"><span>1.0.0</span> 全免费 · 关系占星完整功能</span><span class="version-objective">首个对外版本：功能全部免费开放，不落地内购、订阅或广告，拿到最真实的留存数据。变现一律隐藏入口，不删代码，留给 1.0.1。</span></summary><div class="version-content">
 <section class="intro version-overview" id="v100-overview"><h3>版本总览</h3><table><thead><tr><th scope="col">版本</th><th scope="col">目标</th><th scope="col">本版变化</th></tr></thead><tbody>
-<tr><td><a href="#v100">1.0.0</a> · 全免费</td><td>验证「看完画像的人愿意添加一个真人」的核心假设，积累留存基线。</td><td>关系占星完整功能免费开放；隐藏全部 13 个付费墙入口、2 个激励视频入口、9 处被动锁定；画像、手相、塔罗、合盘、顾问、月相均可用。</td></tr>
-<tr><td><a href="#v101">1.0.1</a> · 订阅变现</td><td>在不伤害 1.0.0 留存基线的前提下落地变现。</td><td>当前包体里所有变现相关逻辑：Duet Plus 订阅（年 $39.99 含 3 天试用 / 周 $5.99）、付费页、权益矩阵、顾问次数与激励视频、各功能付费点、订阅管理、合规披露。</td></tr>
+<tr><td><a href="#v100">1.0.0</a> · 全免费</td><td>验证「看完画像的人愿意添加一个真人」的核心假设，积累留存基线。</td><td>关系占星功能免费开放；隐藏全部 13 个付费墙入口、2 个激励视频入口、9 处被动锁定；画像、手相、塔罗、合盘、月相均可用。<b>顾问不在 1.0.0</b>：每次回答都是一次真实模型调用，没有付费和上限平衡成本，整体移到 1.0.1。</td></tr>
+<tr><td><a href="#v101">1.0.1</a> · 订阅变现</td><td>在不伤害 1.0.0 留存基线的前提下落地变现。</td><td>顾问功能（1.0.0 移入）+ 当前包体里所有变现相关逻辑：Duet Plus 订阅（年 $39.99 含 3 天试用 / 周 $5.99）、付费页、权益矩阵、顾问次数与激励视频、各功能付费点、订阅管理、合规披露。</td></tr>
 <tr><td>1.0.2+</td><td>待定。</td><td>候选：网页漏斗、iOS、分享裂变强化。</td></tr></tbody></table>
 <p>核心未验证假设（继承交接）：看完画像的人愿意添加一个真人。小测需盯「看到画像的新用户当天加真人比例」及其 7 日留存（加人 vs 未加分开看）；比例低则拆成两个产品。</p></section>
 
 <article class="feature" id="M100-PROTO" data-ver="1.0.0" data-open="0" data-nav="交互原型（网页）"><div class="feature-head"><span class="code">1.0.0 · M100-PROTO</span><h5>交互原型（网页）</h5></div><div class="desc">
-<p class="lead">覆盖 1.0.0 全部需求的端到端可交互网页原型：从引导三选一、生日、星盘、画像、加人、手相到首页三 Tab。星历、每日解读、合盘、塔罗、月相为移植自 Android 工程的真实引擎；画像出图、顾问回答、手相扫描、购买为演示。</p>
+<p class="lead">覆盖 1.0.0 全部需求的端到端可交互网页原型：从引导三选一、生日、星盘、画像、加人、手相到首页三 Tab。星历、每日解读、合盘、塔罗、月相为移植自 Android 工程的真实引擎；画像出图、手相扫描为演示。顾问不在 1.0.0（见 <a href="#M100-01">M100-01</a>），<a href="web-prototype/index.html?reset&m101">?m101 模式</a>里可预览，回答为演示。</p>
 <h4>交互原型</h4><div class="proto-embed"><iframe src="web-prototype/index.html" title="Duet 1.0.0 网页交互原型" style="width:100%;max-width:430px;height:860px;border:1px solid #d8e0e8;border-radius:14px;background:#0c0a20;display:block;margin:0 auto" loading="lazy"></iframe></div>
 <p class="small" style="color:#64748b">覆盖范围与操作入口：</p>
 <table><tr><th>流程</th><th>可验证的需求点</th></tr>
 <tr><td>引导</td><td>前六步固定（欢迎 → 三选一 → 生日 → 出生时间 → 读星盘 → 名字）；未满 18 岁在生日步拦截；三分支：我和 TA 合不合 / 灵魂伴侣画像 / 手相</td></tr>
 <tr><td>画像</td><td>画像 5~6 题（英语美英加澳多一道可跳过的长相题）、后台生成约 10 秒、揭晓页「按你的回答画的」+ AI 免责声明、「它让你想起谁」桥接加人</td></tr>
 <tr><td>关系</td><td>加人（心动/伴侣/前任/朋友/家人/同事）、第一份合盘报告、每日「今天你和 TA」、Do/Skip 建议、昨天说准了吗标记、回看历史、笔记</td></tr>
-<tr><td>1.0.0 全开放</td><td>报告四项契合全显示、一周七天全显示并标出最佳日、塔罗三张可翻可重抽、手相四条线全读、加人数量不限、顾问不限次、无付费墙无广告位</td></tr>
+<tr><td>1.0.0 全开放</td><td>报告四项契合全显示、一周七天全显示并标出最佳日、塔罗三张可翻可重抽、手相四条线全读、加人数量不限、无付费墙无广告位、<b>无顾问入口</b>（今天页、发现页、关系详情三处按钮均不出现，起名页与隐私文案不提顾问）</td></tr>
 <tr><td>其他</td><td>每日提醒三档、发现页（月相/今日三 Ring/塔罗/星盘）、我的页（星盘/语言/提醒/原型工具快进天）、中英文切换、删除全部数据二次确认</td></tr></table>
 <p class="proto-note">说明：窄窗口或手机浏览器体验最佳；数据存浏览器本地，<a href="web-prototype/index.html?reset">?reset</a> 清空重来，<a href="web-prototype/index.html?reset&m101">?m101</a> 对照预览 1.0.1 付费墙版本（已按包体 0.12.1 的锁定、广告、付费页逻辑对齐）。网址变体可叠加，如 <code>?reset&zh&m101</code>。</p>
 <h4>关键页面（1.0.0 实拍）</h4><div class="shotgrid"><img src="assets/shots/ob-welcome.png" alt="欢迎页" onclick="zoom(this)"><img src="assets/shots/sketch-reveal.png" alt="画像揭晓" onclick="zoom(this)"><img src="assets/shots/home-100.png" alt="首页" onclick="zoom(this)"><img src="assets/shots/report-100.png" alt="解读报告" onclick="zoom(this)"><img src="assets/shots/week-100.png" alt="未来一周" onclick="zoom(this)"><img src="assets/shots/tarot-100.png" alt="塔罗" onclick="zoom(this)"><img src="assets/shots/palm-100.png" alt="手相" onclick="zoom(this)"><img src="assets/shots/you-100.png" alt="我的" onclick="zoom(this)"></div>
 </div></article>
 
-<article class="feature" id="M100-01" data-ver="1.0.0" data-open="2" data-dep="M101-02" data-nav="变现拆分与隐藏清单"><div class="feature-head"><span class="code">1.0.0 · M100-01</span><h5>变现拆分与隐藏清单</h5></div><div class="desc">
-<p class="lead">拆分方式：隐藏对应按钮和入口，功能全部免费开放，不删除代码、不做功能阉割。包体里 13 个付费墙入口、2 个激励视频入口、9 处被动锁定，在 1.0.0 全部按下表处理。完整的点位定义见 <a href="#M101-02">M101-02 付费点地图</a>（编号 P / A / L 对应）。</p>
+<article class="feature" id="M100-01" data-ver="1.0.0" data-open="1" data-dep="M101-02" data-nav="变现拆分与隐藏清单"><div class="feature-head"><span class="code">1.0.0 · M100-01</span><h5>变现拆分与隐藏清单</h5></div><div class="desc">
+<p class="lead">拆分方式：隐藏对应按钮和入口，功能全部免费开放，不删除代码、不做功能阉割。包体里 13 个付费墙入口、2 个激励视频入口、9 处被动锁定，在 1.0.0 全部按下表处理。完整的点位定义见 <a href="#M101-02">M101-02 付费点地图</a>（编号 P / A / L 对应）。<b>除变现外，顾问功能整体移到 1.0.1</b>：顾问的每次回答都是一次真实模型调用，1.0.0 没有付费、没有次数上限来平衡成本；三处入口、聊天页和全部顾问文案在 1.0.0 不出现，代码保留（见本节末尾「顾问拆分」）。</p>
 <h4>需求与交互</h4><ol class="requirements">
-<li>入口：1.0.0 全局只有一个变现开关（Android 已按此实现：<code>BuildConfig.MONETIZATION = false</code>，并在 <code>Data.kt</code> 读出 <code>Settings</code> 时让 <code>plus</code> 恒为 true，所有读 <code>s.plus</code> 的页面自动放开，付费入口自动消失；另在 <code>Home.kt</code> 隐藏「我的」页的计划卡、在 <code>Legal.kt</code> 隐藏「Ads」「Subscriptions」两条。1.0.1 开发在 <code>dev/1.0.1</code> 分支，打开开关即恢复变现行为。网页原型同理：<code>MONETIZATION</code> 常量 + <code>plus()</code>。<b>Android 改动尚未编译、未测试</b>）。开关关闭时：所有「Plus 才有」的能力视为已解锁，所有「变现 UI」不渲染。1.0.1 打开开关即恢复现状，不需要再改页面。</li>
-<li>「已解锁」指能力放开：报告四项契合、一周七天与最佳日、回看 90 天、塔罗第三张与重抽、手相四条线、关注人数不限、顾问不限次、画像「换一张」。</li>
+<li>入口：1.0.0 全局有两个开关（Android 均已实现：<code>BuildConfig.MONETIZATION = false</code> 控制变现——在 <code>Data.kt</code> 读出 <code>Settings</code> 时让 <code>plus</code> 恒为 true，所有读 <code>s.plus</code> 的页面自动放开，付费入口自动消失，另在 <code>Home.kt</code> 隐藏「我的」页的计划卡、在 <code>Legal.kt</code> 隐藏「Ads」「Subscriptions」两条；<code>BuildConfig.ADVISOR = false</code> 控制顾问——三处入口不渲染、相关文案改口，见本节末尾「顾问拆分」。1.0.1 开发在 <code>dev/1.0.1</code> 分支，两个开关都打开即恢复 0.12.1 行为。网页原型同理：<code>MONETIZATION</code> 常量 + <code>plus()</code>，顾问入口同样由它控制。<b>Android 改动尚未编译、未测试</b>）。开关关闭时：所有「Plus 才有」的能力视为已解锁，所有「变现 UI」与顾问不渲染。1.0.1 打开开关即恢复现状，不需要再改页面。</li>
+<li>「已解锁」指能力放开：报告四项契合、一周七天与最佳日、回看 90 天、塔罗第三张与重抽、手相四条线、关注人数不限、画像「换一张」。</li>
 <li>「不渲染」指变现 UI 整体消失，不留空位、不留灰色锁、不留「Plus」字样；原来被锁定内容占的位置直接显示解锁后的内容。</li>
 <li>引导结束不弹付费页（P01）；「我的」页不显示 Free plan / Plus 卡片（P13、L07）；首页不渲染广告位。</li>
 <li>画像「换一张」每天最多 3 张的上限保留（每次生成是一次真实的图像模型调用，成本与变现无关）；塔罗重抽每天最多 5 次保留。</li>
@@ -58,12 +58,12 @@ body.focus .pair .visual{position:sticky;top:calc(var(--bar-h) + 16px);max-heigh
 <tr><td>P04</td><td>关系详情 · 你们的底色</td><td>锁形链接「完整分析在 Plus 里」（<code>PersonScreens.kt:214</code>）</td><td>隐藏链接</td></tr>
 <tr><td>P05</td><td>解读报告</td><td>主按钮「解锁完整报告」（<code>Modules.kt:527</code>）</td><td>隐藏按钮</td></tr>
 <tr><td>P06 / P07</td><td>未来一周</td><td>「看完整一周」按钮、「解锁后面五天」按钮（<code>Modules.kt:410, 436</code>）</td><td>隐藏两个按钮；最佳日卡直接显示最佳日</td></tr>
-<tr><td>P08</td><td>顾问</td><td>次数用完后的「不限次数」按钮（<code>PersonScreens.kt:337</code>）</td><td>永不出现（顾问不限次，成本风险见待确认）</td></tr>
+<tr><td>P08</td><td>顾问</td><td>次数用完后的「不限次数」按钮（<code>PersonScreens.kt:337</code>）</td><td>随顾问功能整体不出现（见「顾问拆分」）</td></tr>
 <tr><td>P09 / P10</td><td>塔罗</td><td>点第三张弹付费页；「翻开第三张」按钮（<code>Modules.kt:205, 249</code>）</td><td>第三张可直接翻；重抽按钮常驻（每天最多 5 次）</td></tr>
 <tr><td>P11</td><td>手相</td><td>每条锁住的线下的「开通 Plus，全部打开」链接（<code>Palm.kt:648</code>）</td><td>四条线直接展开，无链接</td></tr>
 <tr><td>P12</td><td>灵魂伴侣画像</td><td>「换一张」点击弹付费页（<code>Sketch.kt:363</code>）</td><td>直接重画，每天最多 3 张；次数用完显示「今天的次数用完了，明天再来」</td></tr>
 <tr><td>P13</td><td>我的</td><td>主按钮「了解 Duet Plus」（<code>Home.kt:566</code>）</td><td>整张 Free plan / Plus 卡隐藏</td></tr>
-<tr><td>A01</td><td>顾问</td><td>「看广告再问 2 次」（<code>PersonScreens.kt:336</code>）</td><td>永不出现</td></tr>
+<tr><td>A01</td><td>顾问</td><td>「看广告再问 2 次」（<code>PersonScreens.kt:336</code>）</td><td>随顾问功能整体不出现</td></tr>
 <tr><td>A02</td><td>手相</td><td>每条锁住的线下的「看一段广告，打开这一条」（<code>Palm.kt:645</code>）</td><td>永不出现</td></tr>
 <tr><td>L01</td><td>首页 · 这一周卡</td><td>只有前两天有色点，其余是空心圆；说明「这里是今天和明天，Plus 可以看全七天」（<code>Home.kt:245</code>）</td><td>七天全部有色点；说明改为「绿色是顺的日子，橙色容易有摩擦」</td></tr>
 <tr><td>L02</td><td>解读报告 · 四个方面</td><td>后两项（激情、稳定）显示「Plus」标、空进度条、「未解锁」（<code>Modules.kt:511</code>）</td><td>四项都显示百分比和说明</td></tr>
@@ -72,17 +72,30 @@ body.focus .pair .visual{position:sticky;top:calc(var(--bar-h) + 16px);max-heigh
 <tr><td>L05</td><td>手相</td><td>三条线的卡片显示锁图标和「看看这条线怎么说你」（<code>Palm.kt:526</code>）</td><td>全部展开显示解读</td></tr>
 <tr><td>L06</td><td>关系详情 · 工具格</td><td>「Week ahead」副标题「接下来 7 天」（<code>PersonScreens.kt:141</code>）</td><td>副标题显示「最顺：日期」</td></tr>
 <tr><td>L07</td><td>我的</td><td>「Free plan：已关注 N 人，最多 2 人。每天可提问 3 次」（<code>Home.kt:556</code>）</td><td>随 P13 一并隐藏</td></tr>
-<tr><td>L08</td><td>顾问输入栏</td><td>「今天还能问 N 次」计数（<code>PersonScreens.kt:317</code>）</td><td>隐藏计数</td></tr>
+<tr><td>L08</td><td>顾问输入栏</td><td>「今天还能问 N 次」计数（<code>PersonScreens.kt:317</code>）</td><td>随顾问功能整体不出现</td></tr>
 <tr><td>L09</td><td>画像页</td><td>说明「每次都是一张新的脸 · Plus 每天可换 3 张」（<code>Sketch.kt:369</code>）</td><td>改为「今天还能换 N 张」</td></tr>
 <tr><td>—</td><td>首页底部</td><td>广告位占位条「Ad space」（仅 debug，<code>Home.kt:343</code>）</td><td>不渲染</td></tr>
 <tr><td>—</td><td>隐私页 · 条款页</td><td>隐私页「Ads」一条、条款页「Subscriptions」一条（<code>Legal.kt</code>）</td><td>隐藏这两条（见 M100-04）</td></tr>
 <tr><td>—</td><td>付费页本身</td><td><code>PaywallScreen</code> 整页</td><td>无入口可达，代码保留</td></tr></tbody></table>
+<h4>顾问拆分（1.0.0 不出现，1.0.1 恢复）</h4>
+<p>顾问不是变现点，但它的每次回答都是一次真实模型调用；1.0.0 全免费、不设次数上限，成本无法平衡，所以整体后移。Android 用 <code>BuildConfig.ADVISOR</code> 一个开关控制，网页原型用同一个 <code>MONETIZATION</code> 常量控制。<b>Android 改动尚未编译、未测试。</b></p>
+<table class="matrix"><thead><tr><th>位置</th><th>0.12.1 现状</th><th>1.0.0 处理</th></tr></thead><tbody>
+<tr><td>今天页 · 人物卡</td><td>「问问顾问」金色按钮，与「看详情」并排（<code>Home.kt:193</code>）</td><td>不渲染；「看详情」变整宽</td></tr>
+<tr><td>发现页 · 工具格</td><td>「问问顾问」格子（<code>Home.kt:408</code>）</td><td>不渲染；原位置留空格保持网格对齐，画像格保持左半宽</td></tr>
+<tr><td>关系详情页</td><td>「问问顾问」金色按钮，与「记一笔」并排（<code>PersonScreens.kt:165</code>）</td><td>不渲染；「记一笔」变整宽</td></tr>
+<tr><td>引导 · 起名页</td><td>副标题「解读和顾问都会这样叫你」（<code>Onboarding.kt:366</code>）</td><td>改为「解读里会这样叫你 / It is how your readings will speak to you.」</td></tr>
+<tr><td>方法页 · 前后一致</td><td>「只有两样由 AI 模型生成……顾问的回答，和灵魂伴侣画像」（<code>Method.kt:134</code>）</td><td>改为「只有一样……：灵魂伴侣画像」</td></tr>
+<tr><td>我的页 · 隐私卡</td><td>提到聊天记录与「向顾问提的问题……会发给 AI 模型」（<code>Home.kt:615</code>）</td><td>去掉聊天与顾问，只写画像问答会发给 AI 模型</td></tr>
+<tr><td>隐私页</td><td>「哪些内容只留在这部手机上」含聊天记录；「哪些内容会发送给 AI 模型」含顾问提问（<code>Legal.kt:43</code>）</td><td>两条都去掉顾问与聊天，只保留画像</td></tr>
+<tr><td>条款页 · AI 生成的内容</td><td>「顾问的回答和灵魂伴侣画像由 AI 模型生成」（<code>Legal.kt:71</code>）</td><td>只写画像</td></tr>
+<tr><td>测试版信息卡</td><td>服务清单列 Advisor 一行（仅 debug，<code>Home.kt:625</code>）</td><td>不列该行</td></tr>
+<tr><td>聊天页本身</td><td><code>ChatScreen</code>、<code>Route.Chat</code>、提问与看广告加问逻辑、聊天存储与 <code>chatConsent</code>、<code>AdvisorService</code> 网关/演示实现、<code>Situations</code> 开场问题</td><td>全部保留，无任何入口可达；1.0.1 打开 <code>ADVISOR</code> 即恢复</td></tr></tbody></table>
 <h4>验收用例</h4>
 <div class="check"><b>全局搜索</b>在 1.0.0 全部页面和文案里搜不到「Plus」「订阅」「Subscribe」「$」「ad」「广告」字样。</div>
-<div class="check"><b>全流程</b>引导 → 首页 → 关系详情 → 报告 → 一周 → 顾问连问 6 次 → 塔罗翻三张并重抽 → 手相 → 画像换一张 3 次 → 加第 3 个人，全程没有付费页、没有锁、没有广告。</div>
+<div class="check"><b>无顾问痕迹</b>在 1.0.0 全部页面和文案里搜不到「顾问」「advisor」；今天页、发现页、关系详情三处都没有「问问顾问」；没有任何路径能进入聊天页。</div>
+<div class="check"><b>全流程</b>引导 → 首页 → 关系详情 → 报告 → 一周 → 塔罗翻三张并重抽 → 手相 → 画像换一张 3 次 → 加第 3 个人，全程没有付费页、没有锁、没有广告、没有顾问入口。</div>
 <h4>待确认</h4>
-<div class="gap"><b>顾问不限次的成本</b>1.0.0 顾问提问和关注人数都不再设上限，每条顾问回复是一次模型调用，免费用户没有任何成本上限。选项：A 放开（拿真实使用量，风险是成本不可控）；B 静默设一个高上限（如每天 20 次，不出现任何变现文案，用完提示「明天再来」）。需要拍板。</div>
-<div class="gap"><b>1.0.0 → 1.0.1 老用户过渡</b>1.0.0 用户在 1.0.1 会突然遇到限制（超过 2 个人、回看缩到 7 天、手相后三条线重新上锁，因为 <code>palmUnlocked</code> 为空）。要不要给存量用户保留（已添加的人保留、已看过的手相线保留）。</div>
+<div class="gap"><b>1.0.0 → 1.0.1 老用户过渡</b>1.0.0 用户在 1.0.1 会突然遇到限制（超过 2 个人、回看缩到 7 天、手相后三条线重新上锁，因为 <code>palmUnlocked</code> 为空），同时新增顾问功能。要不要给存量用户保留（已添加的人保留、已看过的手相线保留）。</div>
 </div></article>
 
 <article class="feature" id="M100-02" data-ver="1.0.0" data-open="0" data-nav="保留的既有规则"><div class="feature-head"><span class="code">1.0.0 · M100-02</span><h5>变现相关但保留的既有规则</h5></div><div class="desc">
@@ -90,7 +103,7 @@ body.focus .pair .visual{position:sticky;top:calc(var(--bar-h) + 16px);max-heigh
 <h4>需求与交互</h4><ol class="requirements">
 <li>入口：产品定位——画像第一张免费、当场给，不卡在付费前（画像是「门」，不是变现点）。</li>
 <li>画像「换一张」每天最多 3 张，控制模型调用成本（<code>Settings.PLUS_SKETCH_REDRAWS = 3</code>）。1.0.0 下所有用户享有此额度；首次引导里的画像揭晓页不出现「换一张」。</li>
-<li>塔罗重抽每天最多 5 次（<code>PLUS_TAROT_REDRAWS = 5</code>）。顾问单次输入上限 200 字符。</li>
+<li>塔罗重抽每天最多 5 次（<code>PLUS_TAROT_REDRAWS = 5</code>）。</li>
 <li>产品红线继承：只描述倾向不预测事件；手相不谈寿命健康；未满 18 岁拦截；手掌照片只在手机上识别；信任感只用真事（NASA 星历核对、托勒密相位、韦特塔罗），不编评价、评分、用户数、占星师署名。</li></ol>
 <h4>验收用例</h4>
 <div class="check"><b>画像次数</b>画像页连点「换一张」3 次后，按钮置灰并提示「今天的次数用完了，明天再来」；次日零点后（设备本地日期）恢复。</div>
@@ -101,7 +114,7 @@ body.focus .pair .visual{position:sticky;top:calc(var(--bar-h) + 16px);max-heigh
 <h4>需求与交互</h4><ol class="requirements">
 <li>入口：隐私页（<code>Legal.kt</code> 的 <code>privacyItems()</code>）隐藏「Ads」一条（现文案「免费版可能会展示广告…广告标识符」）；条款页（<code>termsItems()</code>）隐藏「Subscriptions」一条。其余条目不变。</li>
 <li>欢迎页、「我的」页的隐私政策与使用条款链接保留；付费页里的两个链接随付费页隐藏。</li>
-<li>商店「数据安全」按 1.0.0 实际填写：不含广告 ID、不含购买记录；仍需声明「向 AI 模型发送回答、问题、名字」（隐私页「What is sent to an AI model」一条）。</li>
+<li>商店「数据安全」按 1.0.0 实际填写：不含广告 ID、不含购买记录；仍需声明「画像问答会发送给 AI 模型」（隐私页「What is sent to an AI model」一条，1.0.0 只有画像一项）。</li>
 <li>商店文案、截图、预览视频里不出现 Plus、订阅、价格、广告。</li></ol>
 <h4>待确认</h4>
 <div class="gap"><b>隐私政策与使用条款的托管网址</b>现在是空，打开时落回 App 内置的摘要页（<code>BuildConfig.PRIVACY_URL / TERMS_URL</code> 来自 <code>local.properties</code>）。提审前必须配置真实网址，并且网址里的政策文本要与 App 内摘要一致。</div>
@@ -116,15 +129,15 @@ body.focus .pair .visual{position:sticky;top:calc(var(--bar-h) + 16px);max-heigh
 <div class="check"><b>未来一周</b>七天全部显示，标出最佳日，无「看完整一周」「解锁后面五天」。</div>
 <div class="check"><b>塔罗</b>三张都可翻，第三张无锁、无 Plus 标；翻完三张后有「重新抽牌（今天还剩 N 次）」。</div>
 <div class="check"><b>手相</b>四条线全部展开，无锁图标、无「看广告」「开通 Plus」。</div>
-<div class="check"><b>顾问</b>无次数计数、无「看广告再问」、无「不限次数」。</div>
+<div class="check"><b>顾问</b>今天页、发现页、关系详情都没有「问问顾问」入口；起名页副标题、方法页、隐私卡、隐私页、条款页均不提顾问。</div>
 <div class="check"><b>关系详情</b>回头看最多 90 天，底部无锁形链接；「Week ahead」副标题显示最佳日。</div>
 <div class="check"><b>画像</b>「换一张」可用，说明文案为「今天还能换 N 张」。</div>
 <div class="check"><b>我的</b>无 Free plan / Plus 卡片；隐私页无「Ads」，条款页无「Subscriptions」。</div>
 </div></article>
 </div></details></section>
-<section class="version" id="v101"><details class="version-details"><summary><span class="version-title" role="heading" aria-level="2"><span>1.0.1</span> 订阅变现 · Duet Plus 与激励视频</span><span class="version-objective">当前包体（0.12.1，演示态）里所有与变现有关的需求，完整落成真实变现：内购扣费、真实广告、服务端权益。除本版本列出的变化外，其余行为与 1.0.0 完全一致。</span></summary><div class="version-content">
+<section class="version" id="v101"><details class="version-details"><summary><span class="version-title" role="heading" aria-level="2"><span>1.0.1</span> 订阅变现 · Duet Plus 与激励视频</span><span class="version-objective">顾问功能首次上线（1.0.0 移入）+ 当前包体（0.12.1，演示态）里所有与变现有关的需求，完整落成真实变现：内购扣费、真实广告、服务端权益。除本版本列出的变化外，其余行为与 1.0.0 完全一致。</span></summary><div class="version-content">
 <section class="intro version-overview" id="v101-overview"><h3>版本总览</h3>
-<p>1.0.1 = 1.0.0 打开变现开关（见 <a href="#M100-01">M100-01</a>）+ 把演示实现换成真实实现。下面的需求全部来自 0.12.1 包体源码逐点梳理，代码出处写在各模块里；包体里<b>没有</b>的内容（如插屏广告、月度报告、单次购买）单独标为「设计未实现」，不混进现状。</p>
+<p>1.0.1 = 1.0.0 打开变现与顾问两个开关（<code>MONETIZATION</code> 与 <code>ADVISOR</code>，见 <a href="#M100-01">M100-01</a>）+ 把演示实现换成真实实现。下面的需求全部来自 0.12.1 包体源码逐点梳理，代码出处写在各模块里；包体里<b>没有</b>的内容（如插屏广告、月度报告、单次购买）单独标为「设计未实现」，不混进现状。</p>
 <table><thead><tr><th scope="col">模块</th><th scope="col">内容</th><th scope="col">待确认</th></tr></thead><tbody>
 <tr><td><a href="#M101-01">M101-01</a> 权益体系与状态模型</td><td>免费 / Plus 全部数值、本机存了什么、每日重置规则</td><td>3</td></tr>
 <tr><td><a href="#M101-02">M101-02</a> 付费点地图</td><td>13 个付费墙入口、2 个激励视频入口、9 处被动锁定，逐点列出</td><td>1</td></tr>
@@ -132,7 +145,7 @@ body.focus .pair .visual{position:sticky;top:calc(var(--bar-h) + 16px);max-heigh
 <tr><td><a href="#M101-04">M101-04</a> 付费页</td><td>逐元素规格：10 种标题、权益排序、试用时间线、价格卡、按钮状态</td><td>3</td></tr>
 <tr><td><a href="#M101-05">M101-05</a> 引导结束的付费页</td><td>弹出条件、三种上下文、只在引导末尾出现</td><td>1</td></tr>
 <tr><td><a href="#M101-06">M101-06</a> 关系功能付费点</td><td>报告 2/4 项、一周 2/7 天、回看 7/90 天、底色、关注人数 2</td><td>2</td></tr>
-<tr><td><a href="#M101-07">M101-07</a> 顾问次数与激励加问</td><td>每天 3 次、看广告 +2、次数计算与重置</td><td>1</td></tr>
+<tr><td><a href="#M101-07">M101-07</a> 顾问</td><td>本版新上线：三处入口、同意前置、聊天页、内容规则；每天 3 次、看广告 +2、次数计算与重置</td><td>1</td></tr>
 <tr><td><a href="#M101-08">M101-08</a> 塔罗、手相、画像付费点</td><td>塔罗 2/3 张与重抽、手相 1/4 条（广告或 Plus 逐条解锁）、画像换一张</td><td>2</td></tr>
 <tr><td><a href="#M101-09">M101-09</a> 激励视频广告</td><td>两处入口、播放覆盖层、奖励规则、广告形态取舍</td><td>3</td></tr>
 <tr><td><a href="#M101-10">M101-10</a> 「我的」页与订阅管理</td><td>Free plan / Plus on 两种卡片、管理与取消</td><td>1</td></tr>
@@ -395,7 +408,7 @@ body.focus .pair .visual{position:sticky;top:calc(var(--bar-h) + 16px);max-heigh
 <p><span class="src">三方估算</span>Co-Star 付费用户要求能回溯查看过去的解读，少有竞品把「回看」做成卖点；Co-Star 的「最佳日子」功能付费用户自己说「用处不大」。因此 Duet 免费给 7 天回看、把 90 天回看放付费，是少数有证据的付费点；一周最佳日的付费价值偏弱。</p>
 </div></div></article>
 
-<article class="feature" id="M101-07" data-ver="1.0.1" data-open="1" data-dep="M101-09, M101-12" data-nav="顾问次数与激励加问"><div class="feature-head"><span class="code">1.0.1 · M101-07</span><h5>顾问次数与激励加问</h5></div>
+<article class="feature" id="M101-07" data-ver="1.0.1" data-open="1" data-dep="M101-09, M101-12" data-nav="顾问"><div class="feature-head"><span class="code">1.0.1 · M101-07</span><h5>顾问（本版新上线）</h5></div>
 <div class="pair wide"><div class="visual"><div class="gal">
 <figure><img src="assets/shots/a-advisor.jpg" alt="顾问：同意页" onclick="zoom(this)"><figcaption><span class="src real">0.12.1 真机截图</span><b>顾问首页（未同意）</b>：提问前必须先同意「问题由 AI 模型回答」，同意前没有输入栏，也不计次数。</figcaption></figure>
 <figure><img src="assets/shots/m101-chat-after-ad.jpg" alt="顾问：剩余次数" onclick="zoom(this)"><figcaption><span class="src proto">网页原型实拍</span><b>免费有剩余</b>：输入栏上方「今天还能问 N 次」（L08）。</figcaption></figure>
@@ -403,16 +416,22 @@ body.focus .pair .visual{position:sticky;top:calc(var(--bar-h) + 16px);max-heigh
 <figure><img src="assets/shots/m101-ad-reward.jpg" alt="激励视频覆盖层" onclick="zoom(this)"><figcaption><span class="src proto">网页原型实拍</span><b>广告覆盖层</b>：奖励到账后出现「关闭」按钮（真机包体里是 1.8 秒的「广告示例」占位页）。</figcaption></figure>
 </div></div>
 <div class="desc">
-<p class="lead">AI 顾问是对模型成本最敏感的功能：每条回复都是一次真实的模型调用。所以免费额度是每天 3 次，用完后给两个出口——看一段激励视频再问 2 次，或开通 Plus 不限次。</p>
+<p class="lead">顾问在 1.0.1 首次上线——1.0.0 没有顾问（原因与拆分方式见 <a href="#M100-01">M100-01</a>「顾问拆分」）。它是对模型成本最敏感的功能：每条回复都是一次真实的模型调用，所以免费额度是每天 3 次，用完后给两个出口——看一段激励视频再问 2 次，或开通 Plus 不限次。本模块先写功能与内容规则，再写次数与变现。</p>
 <h4>需求与交互</h4><ol class="requirements">
-<li>入口：关系详情页「问问顾问」，路由 <code>Route.Chat(personId)</code>。</li>
-<li>提问前置条件（按顺序检查）：已同意 AI 提示（<code>chatConsent</code>，未同意则只显示说明和「同意」按钮）；非「正在回答」；剩余次数 &gt; 0（<code>AppVm.ask</code> 里再检查一次，防止狂点）。</li>
+<li>三处入口（免费与 Plus 都能进）：今天页人物卡「问问顾问」（<code>Home.kt:193</code>）、发现页工具格（<code>Home.kt:408</code>）、关系详情页「问问顾问」（<code>PersonScreens.kt:165</code>），路由 <code>Route.Chat(personId)</code>。1.0.0 三处都不渲染（<code>BuildConfig.ADVISOR = false</code>），1.0.1 打开开关即恢复，页面代码不用改。</li>
+<li>首次使用必须先同意：输入栏位置显示说明「这里的问题由 AI 模型回答。发送时会带上你们两人的名字、你们的关系、今天的解读，以及你最近写的关于 TA 的笔记。生日不会发送。」，下面一个金色「I agree / 同意」按钮；同意前没有输入栏、不能提问（<code>chatConsent</code>，同意一次后永久有效，<code>PersonScreens.kt:305-314</code>）。</li>
+<li>聊天页结构：顶栏「About {人名} / 关于{人名}」；演示实现时顶部有一行灰色说明「这是根据今天的解读和你的笔记拼出的演示回答」。无消息时显示标题「想问你和 TA 的什么？」、能力边界说明，以及三个开场问题 chips（<code>Situations.starters</code> 按关系类型给出：心动 / 伴侣 / 前任等各有三个，点 chip 即以同样文字发送）。</li>
+<li>消息流：用户消息靠右气泡，顾问回答靠左卡片；每条顾问回答下方有「举报这条回答 / Report this answer」（本机标记，上报是缺口，见 M101-12）。回答中显示三个点跳动 +「Reading the day / 正在看今天的天象」；一次只处理一个问题（<code>busy</code> 防重入）。</li>
+<li>输入上限 200 字符；空内容或回答中发送按钮置灰。发给模型的内容：双方名字、关系、当天解读与依据、关于 TA 的最近 10 条笔记、最近 6 条对话（<code>AppVm.kt:413-417</code>）；生日不发送。</li>
+<li>自伤关键词：命中 <code>Safety.isCrisis</code> 时不调用模型，直接在本机回复 <code>Safety.CRISIS_REPLY</code>，不计入次数（<code>AppVm.kt:404-409</code>）。</li>
+<li>内容规则：顾问不替对方说想法、不预言事件（无消息时在页面上写明）。无密钥时退回 <code>DemoAdvisor</code>（用当天解读拼出的演示回答）；release 包密钥写死为空，所以真实顾问依赖「模型调用改走后端」（<a href="#M101-12">M101-12</a>）。</li>
+<li>提问前置条件（按顺序检查）：已同意 AI 提示；非「正在回答」；剩余次数 &gt; 0（<code>AppVm.ask</code> 里再检查一次，防止狂点）。</li>
 <li>剩余次数 <code>chatLeft</code>：Plus 为不限；非 Plus 为 <code>3 + 今天已得奖励 − 今天已用</code>，日期变化则当天重置为 3。</li>
 <li>非 Plus 且 <code>left &gt; 0</code>：输入栏上方一行「今天还能问 N 次」（N=1 用单数 question）；输入上限 200 字符；输入框右边圆形发送按钮，空内容或正在回答时置灰。</li>
 <li>非 Plus 且 <code>left = 0</code>：隐藏输入栏，显示「今天的 3 次免费提问用完了」，下面并排两个按钮——左：描边「看广告再问 2 次」（A01，播放图标）；右：金色主按钮「不限次数」（P08，加号图标）。</li>
 <li>点「看广告再问 2 次」：进入 <code>busy = "ad"</code>，全屏播放激励视频（M101-09）；奖励到账（<code>showRewarded()</code> 返回 true）后当天奖励 +2，输入栏立即恢复，提示变为「今天还能问 2 次」。未获得奖励（返回 false）不加次数、不报错，回到次数用完状态。</li>
 <li>计次时机：只在顾问<b>成功</b>返回回答之后扣 1 次；网络失败、接口报错时展示「刚才没连上顾问，这次提问不计入次数，过一会儿再试」，不扣次数（<code>AppVm.kt:397-421</code>）。</li>
-<li>顾问不替对方说想法、不预言事件；用户消息可被举报（本机标记）。这些是内容规则，与变现无关，1.0.1 不变。</li></ol>
+</ol>
 <h4>状态与文案表</h4>
 <table><thead><tr><th>状态</th><th>界面</th></tr></thead><tbody>
 <tr><td>未同意</td><td>说明文字 + 「I agree / 同意」，无输入栏</td></tr>
@@ -617,7 +636,7 @@ body.focus .pair .visual{position:sticky;top:calc(var(--bar-h) + 16px);max-heigh
 <tr><td>D15</td><td>订阅状态展示与恢复购买位置</td><td>只在付费页（现状）/ 「我的」页也放</td><td>「我的」页显示套餐与下次扣费日，并放恢复购买</td><td><a href="#M101-10">10</a></td></tr>
 <tr><td>D16</td><td>试用到期前一天提醒</td><td>不做（付费页已删承诺）/ 做推送并写回承诺</td><td>等推送能力就绪再说</td><td><a href="#M101-11">11</a></td></tr>
 <tr><td>D17</td><td>月度规律报告（早期方案列为 Plus）</td><td>1.0.1 做 / 之后</td><td>之后；需要先有 30 天以上的使用数据</td><td><a href="#M101-01">01</a></td></tr>
-<tr><td>D18</td><td>1.0.0 顾问与人数的成本保护</td><td>放开 / 静默高上限</td><td>顾问设静默上限（如 20 次/天），人数放开</td><td><a href="#M100-01">M100-01</a></td></tr>
+<tr><td>D18</td><td>1.0.0 人数不限与画像成本</td><td>已解决大半：顾问整体移出 1.0.0 后，模型成本只剩画像，且画像本来就有每天 3 张上限；加人、解读均为本机计算，无模型成本</td><td>无需再设顾问上限；剩余问题只剩画像 3 张/天是否合适</td><td><a href="#M100-01">M100-01</a></td></tr>
 <tr><td>D19</td><td>1.0.0 → 1.0.1 老用户过渡</td><td>直接套用新限制 / 保留存量</td><td>保留已添加的人和已看过的手相线</td><td><a href="#M100-01">M100-01</a></td></tr></tbody></table>
 <h4>状态与文案表</h4>
 <p><b>需要顺手修正的现状小问题</b>（不是决策，是文案与逻辑不一致，1.0.1 一起改）：</p>

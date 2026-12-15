@@ -10,7 +10,7 @@ window.PRD_META={
 "version": "1.0.0",
 "title": "变现拆分与隐藏清单",
 "status": "部分待确认",
-"open": 2,
+"open": 1,
 "depends": "M101-02"
 },
 "M100-02": {
@@ -78,7 +78,7 @@ window.PRD_META={
 },
 "M101-07": {
 "version": "1.0.1",
-"title": "顾问次数与激励加问",
+"title": "顾问（本版新上线）",
 "status": "部分待确认",
 "open": 1,
 "depends": "M101-09, M101-12"

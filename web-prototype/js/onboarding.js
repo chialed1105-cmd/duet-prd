@@ -59,7 +59,7 @@ function obView() {
       return { cls: 'noTab pinned', html: `<div class="eyebrow" style="margin-top:30px">${t('Your chart', '你的星盘')}</div><h1 class="display">${t('This is you in love', '你在感情里是这样的')}</h1><div class="small">✓ ${t("Planet positions within 0.1° of NASA's ephemeris", '行星位置与 NASA 星历偏差小于 0.1°')}</div><div class="rows">${rows}</div>
       ${[2, 1, 3].map(i => `<div class="card"><div class="eyebrow" style="color:var(--${['', 'violet', 'rose', 'clay'][i]})">${pl[i].title}</div><div class="body">${pl[i].text}</div></div>`).join('')}<div class="pinbar">${btn(t('Continue', '继续'), 'next')}</div>` };
     }
-    case 'name': return { cls: 'noTab pinned', html: `${progressBar()}<h1 class="display" style="margin-top:20px">${t('What should we call you?', '我们怎么称呼你？')}</h1><div class="small">${t('It is how your readings and your advisor will speak to you.', '你的解读和顾问会用这个名字和你说话。')}</div>
+    case 'name': return { cls: 'noTab pinned', html: `${progressBar()}<h1 class="display" style="margin-top:20px">${t('What should we call you?', '我们怎么称呼你？')}</h1><div class="small">${MONETIZATION ? t('It is how your readings and your advisor will speak to you.', '你的解读和顾问会用这个名字和你说话。') : t('It is how your readings will speak to you.', '你的解读会用这个名字和你说话。')}</div>
       <label class="field"><label>${t('Your first name', '你的名字')}</label><input class="inp" data-f="name" maxlength="24" value="${esc(d.name || '')}" autocomplete="off"></label><div class="pinbar">${btn(t('Continue', '继续'), 'nameNext', '', { off: !(d.name || '').trim(), gate: 'name' })}</div>` };
     case 'sketch': return sketchFlow('onb');
     case 'person': return personForm(S.bridging ? 'bridge' : 'onb');
