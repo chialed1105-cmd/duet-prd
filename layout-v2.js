@@ -60,7 +60,7 @@
   decorateNav();
 
   /* ---------- module view enhancement ---------- */
-  const PANES = [['rules', '交互规则'], ['state', '状态表'], ['accept', '验收用例'], ['gap', '待确认'], ['evidence', '竞品证据']];
+  const PANES = [['rules', '交互规则'], ['state', '页面与设计'], ['accept', '验收用例'], ['gap', '待确认'], ['evidence', '竞品证据']];
   function paneFor(el, current) {
     if (el.tagName === 'H4') {
       const t = txt(el);

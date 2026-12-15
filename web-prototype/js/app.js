@@ -123,7 +123,7 @@ const A = {
   ask: v => sendQ(v),
   send: () => sendQ(document.getElementById('chatIn').value),
   ad: kind => startAd(kind),
-  adDone: () => { const k = UI.modal.ad.kind, e = today(); UI.modal = null; if (k === 'chat') { S.chatBonus[e] = (S.chatBonus[e] || 0) + 2; save(); } if (k === 'palm') UI.palm.ad = true; render(); },
+  adDone: () => { const k = UI.modal.ad.kind, e = today(); UI.modal = null; if (k === 'chat') { S.chatBonus[e] = (S.chatBonus[e] || 0) + 2; save(); } if (k.startsWith('palm:')) { S.palmUnlocked = [...new Set([...(S.palmUnlocked || []), k.slice(5)])]; save(); } render(); },
   addAnother: () => goNav('addPerson'),
   removeAsk: () => { UI.confirmRemove = true; render(); }, removeNo: () => { UI.confirmRemove = false; render(); },
   removeYes: id => { S.people = S.people.filter(p => p.id !== +id); delete S.chat[id]; delete S.notes[id]; save(); UI.stack = []; UI.confirmRemove = false; render(true); },

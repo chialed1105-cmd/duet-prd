@@ -17,7 +17,7 @@ function prevStep() {
 }
 function finishOnboarding() {
   S.step = 'done'; S.bridging = false; UI.tab = 'today'; UI.stack = [];
-  if (MONETIZATION && !S.pwSeen && (S.people.length || S.sketch || S.palm)) { S.pwSeen = true; UI.stack = [['paywall', 'welcome']]; }
+  if (MONETIZATION && !S.plus && (S.people.length || S.sketch || S.palm)) UI.stack = [['paywall', S.people.length ? 'welcome' : S.sketch ? 'sketch' : 'palm']];
 }
 function progressBar() {
   const o = order(S.goal), i = o.indexOf(S.step);
@@ -29,7 +29,7 @@ function obView() {
   const st = S.step, d = UI.draft;
   switch (st) {
     case 'welcome': return { cls: 'noTab pinned', html: `${langToggle()}
-      <img class="art" src="assets/art_welcome.jpg" style="margin-top:34px;aspect-ratio:4/3;object-fit:cover">
+      <img class="art" src="assets/art_welcome.jpg" style="margin-top:30px;aspect-ratio:1.42;object-fit:cover;object-position:center 40%">
       <h1 class="display" style="font-size:31px;margin-top:22px">${t('Read the two of you, every day', '看懂你和你在意的人')}</h1>
       <div class="small" style="font-size:14px">${t('Duet reads you and the person on your mind, every day. Nobody yet? It draws your soulmate first.', '你的星盘说得出你怎么去爱。Duet 每天告诉你，你和在意的人今天怎么样。还没有那个人？先为你画出灵魂伴侣。')}</div>
       <div class="gap8" style="margin-top:18px">${[['heart', t('A reading for each person, every day', '每个人、每一天，都有一份解读'), 'rose'], ['brush', t('Your soulmate portrait, drawn free', '免费画一张灵魂伴侣肖像'), 'gold'], ['hand', t('A palm reading from one photo, kept on your phone', '拍一张照片读手相，照片不离开手机'), 'moss']].map(([i, s, c]) => `<div class="row"><div class="ibtn" style="color:var(--${c})">${ico(i)}</div><div class="small" style="color:var(--paper)">${s}</div></div>`).join('')}</div>

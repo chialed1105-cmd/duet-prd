@@ -1,0 +1,9 @@
+<!doctype html><html lang="zh-CN"><head><meta name="description" content="Duet 关系占星 App 版本需求：1.0.0 全免费；1.0.1 订阅变现（付费点地图、付费页、权益、激励视频、合规、技术依赖、埋点）。"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Duet · 版本需求规划</title><style>{{STYLE}}</style><link rel="stylesheet" href="version-layout.css"><link rel="stylesheet" href="layout-v2.css"></head>
+<body><a class="skip-link" href="#main">跳到正文</a><aside aria-label="产品需求文档"><a class="brand" href="#main">Duet</a><p>产品需求文档 · 关系占星</p><button class="nav-toggle" type="button" aria-controls="prd-nav" aria-expanded="false">文档目录</button><nav aria-label="文档目录" id="prd-nav"><ul class="nav-tree">
+{{NAV}}
+</ul></nav></aside><main id="main">
+{{HEADER}}
+{{BODY}}
+{{TAIL}}
+</main><dialog id="viewer"><button onclick="this.closest('dialog').close()">关闭</button><img alt=""></dialog>
+<script src="modules-meta.js"></script><script>function zoom(el){const d=document.getElementById('viewer');d.querySelector('img').src=el.src;d.querySelector('img').alt=el.alt;d.classList.toggle('long-view',el.naturalHeight/el.naturalWidth>3.2);d.showModal()}document.getElementById('viewer').addEventListener('click',function(e){if(e.target===this)this.close()});</script><script src="navigation.js"></script><script src="layout-v2.js"></script></body></html>

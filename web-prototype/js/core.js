@@ -1,6 +1,6 @@
 // State, helpers and shared widgets for the Duet web prototype.
 const KEY = 'duet-proto-v1';
-const defaults = () => ({ lang: 'en', step: 'welcome', goal: null, me: null, people: [], nextId: 1, sketch: null, sketchAt: 0, sketchVariant: 0, sketchDraws: 1, palm: false, plus: false, remind: null, notes: {}, fb: {}, chat: {}, chatConsent: false, chatUsed: {}, chatBonus: {}, tarot: {}, offset: 0, bridging: false, pwSeen: false, sketchConsent: false });
+const defaults = () => ({ lang: 'en', step: 'welcome', goal: null, me: null, people: [], nextId: 1, sketch: null, sketchAt: 0, sketchVariant: 0, sketchDraws: 1, palm: false, palmUnlocked: [], plus: false, remind: null, notes: {}, fb: {}, chat: {}, chatConsent: false, chatUsed: {}, chatBonus: {}, tarot: {}, offset: 0, bridging: false, pwSeen: false, sketchConsent: false });
 let S = (() => { try { return { ...defaults(), ...JSON.parse(localStorage.getItem(KEY)) }; } catch { return defaults(); } })();
 const save = () => localStorage.setItem(KEY, JSON.stringify(S));
 L.zh = S.lang === 'zh';
@@ -31,6 +31,7 @@ const IC = {
   back: 'M15 5l-7 7 7 7',
   close: 'M6 6l12 12M18 6L6 18',
   lock: 'M7 11V8a5 5 0 0 1 10 0v3M6 11h12v9H6z',
+  block: 'M5.6 5.6l12.8 12.8M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18z',
   share: 'M12 15V4M8 8l4-4 4 4M5 13v7h14v-7',
   cal: 'M5 6h14v14H5zM5 10h14M9 3v4M15 3v4',
   moon: 'M20 14A8 8 0 1 1 10 4a6.5 6.5 0 0 0 10 10z',
