@@ -40,7 +40,7 @@ function obView() {
       ${opt(t('What my palm says', '我的手相说了什么'), t('One photo of your hand, read on your phone', '拍一张手掌，读出你的感情线'), 'goal', 'palm', S.goal === 'palm', 'hand')}` };
     case 'birthday': {
       const ok = validDate(d.y, d.m, d.d), adult = ok && ageOK(+d.y, +d.m, +d.d);
-      const si = ok ? signIdx(positions(epochDay(+d.y, +d.m, +d.d)).SUN) : null;
+      const si = ok && adult ? signIdx(positions(epochDay(+d.y, +d.m, +d.d)).SUN) : null;
       const blurb = si == null ? '' : `<div class="sign"><img src="${sunImg(si)}"><div><div class="eyebrow" style="margin:0">${t('Your sun sign', '你的太阳星座')}</div><div class="title">${t(`You are a ${signLabel(si)} Sun`, `你的太阳在${signLabel(si)}`)}</div><div class="small">${t(`${{ FIRE: 'A fire', EARTH: 'An earth', AIR: 'An air', WATER: 'A water' }[signElement(si)]} sign. ${SIGN_TRAITS[signKey(si)].join(', ')}.`, `${{ FIRE: '火', EARTH: '土', AIR: '风', WATER: '水' }[signElement(si)]}象星座。${SIGN_TRAITS[signKey(si)].map(x => TRAIT_ZH[x]).join('、')}。`)}</div></div></div>`;
       return { cls: 'noTab pinned', html: `${progressBar()}<img class="art small" src="assets/art_astrolabe.jpg"><h1 class="display">${t('When were you born?', '你的生日是哪天？')}</h1><div class="small">${t('Your birthday places your Sun, Moon, Venus and Mars.', '生日决定你的太阳、月亮、金星和火星落在哪里。')}</div>
       <div style="margin-top:14px">${dateSelects('', d)}</div>${blurb}${ok && !adult ? `<div class="small" style="color:var(--clay)">${t('You need to be 18 or older to use Duet.', '需要年满 18 岁才能使用 Duet。')}</div>` : ''}
@@ -90,12 +90,13 @@ function revealView() {
 function personForm(ctx) {
   const d = UI.draft, bridge = ctx === 'bridge', addp = ctx === 'add';
   const ok = (d.pn || '').trim() && validDate(d.py, d.pm, d.pd);
-  const title = bridge ? t('Who does it remind you of?', '它让你想起谁？') : addp ? t('Who else?', '还有谁？') : t('Who is on your mind?', '你心里在想着谁？');
-  const sub = bridge ? t('Add them to see how close they come, and how the two of you are doing each day.', '加上 TA，看看有多像，以及你们每天怎么样。') : t('Their birthday is enough. You can add more people later.', '只要对方的生日就够了。以后还可以再加人。');
+  const themPath = ctx === 'onb' && !bridge && S.goal === 'them';
+  const title = bridge ? t('Who does it remind you of?', '它让你想起谁？') : addp ? t('Who else?', '还有谁？') : themPath ? t('Tell us about your other half', '填写另一半的信息') : t('Who is on your mind?', '你心里在想着谁？');
+  const sub = bridge ? t('Add them to see how close they come, and how the two of you are doing each day.', '加上 TA，看看有多像，以及你们每天怎么样。') : themPath ? '' : t('Their birthday is enough. You can add more people later.', '只要对方的生日就够了。以后还可以再加人。');
   const rels = ['Crush', 'Partner', 'Ex', 'Friend', 'Family', 'Coworker'];
-  return { cls: (addp ? '' : 'noTab ') + 'pinned', html: `${addp ? backRow(t('Add a person', '添加一个人')) : progressBar()}<img class="art small" src="${bridge ? 'assets/art_letter.jpg' : 'assets/art_two_cups.jpg'}" style="aspect-ratio:2/1;object-fit:cover"><h1 class="display">${title}</h1><div class="small">${sub}</div>
+  return { cls: (addp ? '' : 'noTab ') + 'pinned', html: `${addp ? backRow(t('Add a person', '添加一个人')) : progressBar()}<img class="art small" src="${bridge ? 'assets/art_letter.jpg' : 'assets/art_two_cups.jpg'}" style="aspect-ratio:2/1;object-fit:cover"><h1 class="display">${title}</h1>${sub ? `<div class="small">${sub}</div>` : ''}
   <label class="field"><label>${t('Their first name', '对方的名字')}</label><input class="inp" data-f="pn" maxlength="24" value="${esc(d.pn || '')}" autocomplete="off" placeholder="${t('Name', '名字')}"></label>
-  <div class="small" style="margin-top:12px">${t('They are your', '对方是你的')}</div><div class="chips">${rels.map(r => chip(label(r), 'rel', r, (d.rel || 'Crush') === r)).join('')}</div>
+  ${themPath ? '' : `<div class="small" style="margin-top:12px">${t('They are your', '对方是你的')}</div><div class="chips">${rels.map(r => chip(label(r), 'rel', r, (d.rel || 'Crush') === r)).join('')}</div>`}
   <div style="margin-top:6px">${dateSelects('p', d)}</div>
   <div class="pinbar">${btn(t('Read our sky', '看看我们的星象'), 'personNext', ctx, { off: !ok, gate: 'person' })}${!addp ? link(bridge ? t('Never mind. Go on', '算了，继续') : t('Nobody in particular. Skip', '现在没有特别想看的人，跳过'), 'personSkip') : ''}</div>` };
 }
