@@ -22,7 +22,7 @@
 <article class="feature" id="M100-01" data-ver="1.0.0" data-open="2" data-dep="M101-02" data-nav="变现拆分与隐藏清单"><div class="feature-head"><span class="code">1.0.0 · M100-01</span><h5>变现拆分与隐藏清单</h5></div><div class="desc">
 <p class="lead">拆分方式：隐藏对应按钮和入口，功能全部免费开放，不删除代码、不做功能阉割。包体里 13 个付费墙入口、2 个激励视频入口、9 处被动锁定，在 1.0.0 全部按下表处理。完整的点位定义见 <a href="#M101-02">M101-02 付费点地图</a>（编号 P / A / L 对应）。</p>
 <h4>需求与交互</h4><ol class="requirements">
-<li>入口：1.0.0 全局只有一个变现开关（Android 建议 <code>BuildConfig.MONETIZATION = false</code> 加一个 <code>plusEffective</code> 判断，所有现有的 <code>s.plus</code> 读取处改读它；网页原型已按此实现：<code>MONETIZATION</code> 常量 + <code>plus()</code>）。开关关闭时：所有「Plus 才有」的能力视为已解锁，所有「变现 UI」不渲染。1.0.1 打开开关即恢复现状，不需要再改页面。</li>
+<li>入口：1.0.0 全局只有一个变现开关（Android 已按此实现：<code>BuildConfig.MONETIZATION = false</code>，并在 <code>Data.kt</code> 读出 <code>Settings</code> 时让 <code>plus</code> 恒为 true，所有读 <code>s.plus</code> 的页面自动放开，付费入口自动消失；另在 <code>Home.kt</code> 隐藏「我的」页的计划卡、在 <code>Legal.kt</code> 隐藏「Ads」「Subscriptions」两条。1.0.1 开发在 <code>dev/1.0.1</code> 分支，打开开关即恢复变现行为。网页原型同理：<code>MONETIZATION</code> 常量 + <code>plus()</code>。<b>Android 改动尚未编译、未测试</b>）。开关关闭时：所有「Plus 才有」的能力视为已解锁，所有「变现 UI」不渲染。1.0.1 打开开关即恢复现状，不需要再改页面。</li>
 <li>「已解锁」指能力放开：报告四项契合、一周七天与最佳日、回看 90 天、塔罗第三张与重抽、手相四条线、关注人数不限、顾问不限次、画像「换一张」。</li>
 <li>「不渲染」指变现 UI 整体消失，不留空位、不留灰色锁、不留「Plus」字样；原来被锁定内容占的位置直接显示解锁后的内容。</li>
 <li>引导结束不弹付费页（P01）；「我的」页不显示 Free plan / Plus 卡片（P13、L07）；首页不渲染广告位。</li>
