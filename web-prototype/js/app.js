@@ -97,7 +97,7 @@ const A = {
   rel: v => { UI.draft.rel = v; render(); },
   personNext: ctx => {
     if (S.people.length >= 2 && !plus()) return pushPage('paywall', 'people');
-    const d = UI.draft, p = { id: S.nextId++, name: d.pn.trim(), rel: d.rel || 'Crush', y: +d.py, m: +d.pm, d: +d.pd, added: today() }; S.people.push(p); UI.draft = { ...UI.draft, pn: '', pm: '', pd: '', py: '' }; save();
+    const d = UI.draft, rel = d.rel || (ctx === 'onb' && !S.bridging && S.goal === 'them' ? 'Partner' : 'Crush'), p = { id: S.nextId++, name: d.pn.trim(), rel, y: +d.py, m: +d.pm, d: +d.pd, added: today() }; S.people.push(p); UI.draft = { ...UI.draft, pn: '', pm: '', pd: '', py: '' }; save();
     if (ctx === 'add') { UI.stack = [['report', p.id]]; render(true); } else adv();
   },
   personSkip: () => { if (S.bridging) { S.step = 'remind'; save(); render(true); } else adv(); },
