@@ -68,6 +68,8 @@
 <tr><td>隐私页</td><td>「哪些内容只留在这部手机上」含聊天记录；「哪些内容会发送给 AI 模型」含顾问提问（<code>Legal.kt:43</code>）</td><td>两条都去掉顾问与聊天，只保留画像</td></tr>
 <tr><td>条款页 · AI 生成的内容</td><td>「顾问的回答和灵魂伴侣画像由 AI 模型生成」（<code>Legal.kt:71</code>）</td><td>只写画像</td></tr>
 <tr><td>测试版信息卡</td><td>服务清单列 Advisor 一行（仅 debug，<code>Home.kt:625</code>）</td><td>不列该行</td></tr>
+<tr><td>移除某人 · 确认弹窗</td><td>「移除 TA，同时删掉相关的笔记和聊天？」（<code>PersonScreens.kt:221</code>）</td><td>去掉「和聊天」，只写笔记</td></tr>
+<tr><td>我的页 · 删除全部数据确认</td><td>「……笔记、聊天、灵魂伴侣画像……」（<code>Home.kt:677</code>）</td><td>去掉「聊天」</td></tr>
 <tr><td>聊天页本身</td><td><code>ChatScreen</code>、<code>Route.Chat</code>、提问与看广告加问逻辑、聊天存储与 <code>chatConsent</code>、<code>AdvisorService</code> 网关/演示实现、<code>Situations</code> 开场问题</td><td>全部保留，无任何入口可达；1.0.1 打开 <code>ADVISOR</code> 即恢复</td></tr></tbody></table>
 <h4>验收用例</h4>
 <div class="check"><b>全局搜索</b>在 1.0.0 全部页面和文案里搜不到「Plus」「订阅」「Subscribe」「$」「ad」「广告」字样。</div>
@@ -108,7 +110,7 @@
 <div class="check"><b>未来一周</b>七天全部显示，标出最佳日，无「看完整一周」「解锁后面五天」。</div>
 <div class="check"><b>塔罗</b>三张都可翻，第三张无锁、无 Plus 标；翻完三张后有「重新抽牌（今天还剩 N 次）」。</div>
 <div class="check"><b>手相</b>四条线全部展开，无锁图标、无「看广告」「开通 Plus」。</div>
-<div class="check"><b>顾问</b>今天页、发现页、关系详情都没有「问问顾问」入口；起名页副标题、方法页、隐私卡、隐私页、条款页均不提顾问。</div>
+<div class="check"><b>顾问</b>今天页、发现页、关系详情都没有「问问顾问」入口；起名页副标题、方法页、隐私卡、隐私页、条款页、移除某人与删除全部数据的确认文案均不提顾问和聊天。</div>
 <div class="check"><b>关系详情</b>回头看最多 90 天，底部无锁形链接；「Week ahead」副标题显示最佳日。</div>
 <div class="check"><b>画像</b>「换一张」可用，说明文案为「今天还能换 N 张」。</div>
 <div class="check"><b>我的</b>无 Free plan / Plus 卡片；隐私页无「Ads」，条款页无「Subscriptions」。</div>
