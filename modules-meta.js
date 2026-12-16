@@ -34,6 +34,13 @@ window.PRD_META={
 "open": 0,
 "depends": "M100-01"
 },
+"M100-05": {
+"version": "1.0.0",
+"title": "北极星指标与七项修正（2026-12-16）",
+"status": "已确认",
+"open": 0,
+"depends": ""
+},
 "M101-01": {
 "version": "1.0.1",
 "title": "权益体系与状态模型",

@@ -2,7 +2,7 @@
 const $app = document.getElementById('app');
 const norm1 = v => (typeof v === 'string' ? { html: v } : v);
 const nowAdult = () => { const d = UI.draft; return validDate(d.y, d.m, d.d) && ageOK(+d.y, +d.m, +d.d); };
-const gates = { bday: nowAdult, name: () => (UI.draft.name || '').trim().length > 0, person: () => (UI.draft.pn || '').trim() && validDate(UI.draft.py, UI.draft.pm, UI.draft.pd) };
+const gates = { bday: nowAdult, name: () => (UI.draft.name || '').trim().length > 0, person: () => { const themPath = S.step === 'person' && !S.bridging && S.goal === 'them'; return (UI.draft.pn || '').trim() && validDate(UI.draft.py, UI.draft.pm, UI.draft.pd) && (!themPath || !!UI.draft.rel); } };
 
 function pageView() {
   const [k, a] = UI.stack[UI.stack.length - 1];
@@ -86,18 +86,26 @@ const A = {
   nameNext: () => { const d = UI.draft; S.me = { name: d.name.trim(), y: +d.y, m: +d.m, d: +d.d, minutes: d.knows === 'y' ? +d.hh * 60 + +d.mm : null }; save(); adv(); },
   qStart: () => { S.sketchConsent = true; UI.qi = 0; render(); },
   qBack: () => { UI.qi--; render(); },
-  qPick: v => { const qs = L.zh ? Q.slice(0, 5) : Q; UI.draft.ans[qs[UI.qi].key] = v; render(); },
+  qPick: v => { const qs = Q.slice(0, 5); UI.draft.ans[qs[UI.qi].key] = v; render(); },
   qNext: () => {
-    const qs = L.zh ? Q.slice(0, 5) : Q, ans = UI.draft.ans;
+    const qs = Q.slice(0, 5), ans = UI.draft.ans;
     if (UI.qi < qs.length - 1) { UI.qi++; render(true); return; }
     S.sketch = { drawnTo: ans.drawnTo, age: ans.age, vibe: ans.vibe, value: ans.value, place: ans.place, look: ans.look && ans.look !== 'No preference' ? ans.look : '' }; S.sketchAt = Date.now(); S.sketchVariant = 0; S.sketchDraws = 1; save();
     if (S.step === 'sketch') adv(); else { UI.qi = -1; render(true); }
   },
   bridge: () => { S.bridging = true; S.step = 'person'; UI.draft = {}; save(); render(true); },
   rel: v => { UI.draft.rel = v; render(); },
+  approx: () => { const d = UI.draft; if (d.papprox) { delete d.papprox; d.pd = ''; } else { d.papprox = true; d.pd = '15'; } render(); },
+  lookOpen: () => { UI.lookOpen = true; render(); },
+  lookPick: v => {
+    if (!S.sketch) return;
+    S.sketch.look = v === 'No preference' ? '' : v; UI.lookOpen = false;
+    if (S.sketchDraws >= 3) { save(); toast(t('That was 3 new portraits today.', '今天的 3 张新画像用完了。')); return render(); }
+    S.sketchVariant++; S.sketchDraws++; save(); render();
+  },
   personNext: ctx => {
     if (S.people.length >= 2 && !plus()) return pushPage('paywall', 'people');
-    const d = UI.draft, rel = d.rel || (ctx === 'onb' && !S.bridging && S.goal === 'them' ? 'Partner' : 'Crush'), p = { id: S.nextId++, name: d.pn.trim(), rel, y: +d.py, m: +d.pm, d: +d.pd, added: today() }; S.people.push(p); UI.draft = { ...UI.draft, pn: '', pm: '', pd: '', py: '' }; save();
+    const d = UI.draft, rel = d.rel || (ctx === 'onb' && !S.bridging && S.goal === 'them' ? 'Partner' : 'Crush'), p = { id: S.nextId++, name: d.pn.trim(), rel, y: +d.py, m: +d.pm, d: +d.pd, added: today(), approx: !!d.papprox }; S.people.push(p); UI.draft = { ...UI.draft, pn: '', pm: '', pd: '', py: '', rel: undefined }; delete UI.draft.papprox; save();
     if (ctx === 'add') { UI.stack = [['report', p.id]]; render(true); } else adv();
   },
   personSkip: () => { if (S.bridging) { S.step = 'remind'; save(); render(true); } else adv(); },
@@ -141,6 +149,8 @@ const A = {
   editMe: () => { UI.editMe = !UI.editMe; UI.draft = { en: meName(), em: S.me.m, ed: S.me.d, ey: S.me.y }; render(); },
   saveMe: () => { const d = UI.draft; if ((d.en || '').trim() && validDate(d.ey, d.em, d.ed) && ageOK(+d.ey, +d.em, +d.ed)) { S.me = { ...S.me, name: d.en.trim(), y: +d.ey, m: +d.em, d: +d.ed }; save(); UI.editMe = false; render(); } else toast(t('Check your name and birthday (18+).', '请检查名字和生日（需年满 18 岁）。')); },
   day: v => { S.offset = +v === 0 ? 0 : S.offset + +v; save(); render(); },
+  addDay: id => { UI.dayEdit = +id; render(); },
+  saveDay: id => { const p = person(+id), nd = +UI.draft.ndd; if (!p || !nd || nd < 1 || nd > 31) return; p.d = nd; delete p.approx; delete UI.dayEdit; UI.draft.ndd = ''; save(); render(); },
   delAsk: () => { UI.confirmDel = true; render(); }, delNo: () => { UI.confirmDel = false; render(); },
   delYes: () => { const l = S.lang; S = defaults(); S.lang = l; save(); UI.stack = []; UI.draft = {}; UI.tab = 'today'; UI.confirmDel = false; stepEntered = null; render(true); },
 };

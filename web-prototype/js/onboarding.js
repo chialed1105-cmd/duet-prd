@@ -1,5 +1,5 @@
 // First-run flow. Order mirrors FirstRun.order in ui/Onboarding.kt (0.12.x).
-const ORDER_BASE = ['welcome', 'first', 'birthday', 'time', 'chart', 'name'];
+const ORDER_BASE = ['welcome', 'first', 'birthday', 'chart', 'name'];
 const ORDER_TAIL = { them: ['person', 'working', 'report', 'palm'], palm: ['palm', 'sketch', 'person', 'working', 'report', 'reveal'], sketch: ['sketch', 'person', 'working', 'report', 'palm', 'reveal'] };
 const order = g => [...ORDER_BASE, ...ORDER_TAIL[g || 'sketch'], 'remind'];
 const skipStep = s => ((s === 'working' || s === 'report') && !S.people.length) || (s === 'reveal' && !S.sketch) || (s === 'sketch' && S.sketch) || (s === 'palm' && S.palm) || (s === 'person' && S.people.length);
@@ -44,6 +44,7 @@ function obView() {
       const blurb = si == null ? '' : `<div class="sign"><img src="${sunImg(si)}"><div><div class="eyebrow" style="margin:0">${t('Your sun sign', '你的太阳星座')}</div><div class="title">${t(`You are a ${signLabel(si)} Sun`, `你的太阳在${signLabel(si)}`)}</div><div class="small">${t(`${{ FIRE: 'A fire', EARTH: 'An earth', AIR: 'An air', WATER: 'A water' }[signElement(si)]} sign. ${SIGN_TRAITS[signKey(si)].join(', ')}.`, `${{ FIRE: '火', EARTH: '土', AIR: '风', WATER: '水' }[signElement(si)]}象星座。${SIGN_TRAITS[signKey(si)].map(x => TRAIT_ZH[x]).join('、')}。`)}</div></div></div>`;
       return { cls: 'noTab pinned', html: `${progressBar()}<img class="art small" src="assets/art_astrolabe.jpg"><h1 class="display">${t('When were you born?', '你的生日是哪天？')}</h1><div class="small">${t('Your birthday places your Sun, Moon, Venus and Mars.', '生日决定你的太阳、月亮、金星和火星落在哪里。')}</div>
       <div style="margin-top:14px">${dateSelects('', d)}</div>${blurb}${ok && !adult ? `<div class="small" style="color:var(--clay)">${t('You need to be 18 or older to use Duet.', '需要年满 18 岁才能使用 Duet。')}</div>` : ''}
+      ${adult ? `<div class="card"><div class="strong">${t('Do you know your birth time?', '知道自己几点出生吗？')}</div><div class="small" style="margin:4px 0 10px">${t('Optional. Without it Duet uses noon, which gives the right Moon sign for most people.', '可以不填。不填就按中午算，大多数人的月亮星座不受影响。')}</div><div class="chips">${chip(t("I don't know", '不知道'), 'knows', 'n', d.knows !== 'y')}${chip(t('I know it', '知道'), 'knows', 'y', d.knows === 'y')}</div>${d.knows === 'y' ? `<div class="row" style="margin-top:10px"><select class="sel" data-f="hh">${Array.from({ length: 24 }, (_, i) => `<option value="${i}" ${+d.hh === i ? 'selected' : ''}>${String(i).padStart(2, '0')}</option>`).join('')}</select><b>:</b><select class="sel" data-f="mm">${Array.from({ length: 12 }, (_, i) => `<option value="${i * 5}" ${+d.mm === i * 5 ? 'selected' : ''}>${String(i * 5).padStart(2, '0')}</option>`).join('')}</select></div>` : ''}</div>` : ''}
       <div class="pinbar">${btn(t('Continue', '继续'), 'bdayNext', '', { off: !adult, gate: 'bday' })}</div>` };
     }
     case 'time': return { cls: 'noTab pinned', html: `${progressBar()}<img class="art small" src="assets/art_hourglass.jpg"><h1 class="display">${t('Do you know your birth time?', '你知道自己的出生时间吗？')}</h1><div class="small">${t('The Moon changes sign about every two and a half days, so the hour can matter.', '月亮大约两天半换一个星座，所以出生时间会有影响。')}</div>
@@ -81,30 +82,38 @@ function revealView() {
   if (!ready) { setTimeout(() => S.step === 'reveal' && render(), 1500); return { cls: 'noTab', html: `<div class="center" style="margin-top:70px"><img class="art small pulse" src="assets/art_two_cups.jpg"><h1 class="display">${t('Drawing your soulmate…', '正在画你的灵魂伴侣…')}</h1><div class="small">${t('The art is arting… a few more seconds.', '铅笔还在落笔，再等几秒。')}</div></div>` }; }
   const sk = sketch(meBirth(), a), mine = S.people.length;
   return { cls: 'noTab pinned', html: `${(S.bridging && '') || ''}<div class="eyebrow" style="margin-top:20px;color:var(--rose)">${t(`Drawn for ${esc(meName())}`, `为 ${esc(meName())} 而画`)}</div><h1 class="display" style="font-size:30px">${t('The kind of person your chart is drawn to', '你的星盘会被这类人吸引')}</h1>
-  <img class="art sq" src="${portraitFor(a)}" style="max-height:56vh;object-fit:cover"><div class="small center" style="margin-top:8px">${t(`Drawn from your answers: ${[a.age, a.vibe, a.value].map(x => label(x).toLowerCase()).join(', ')}`, `按你的回答画的：${[a.age, a.vibe, a.value].map(label).join(' · ')}`)}<br>${t('An AI-imagined face, not a real person. It does not predict who you will meet or when.', '这是 AI 想象出来的脸，不是真实的人，也不预示你会在何时遇见谁。')}</div>
+  <img class="art sq" src="${portraitFor(a)}" style="max-height:56vh;object-fit:cover"><div class="small center" style="margin-top:8px">${t(`Drawn from your answers: ${[a.age, a.vibe, a.value].map(x => label(x).toLowerCase()).join(', ')}`, `按你的回答画的：${[a.age, a.vibe, a.value].map(label).join(' · ')}`)}<br>${t('An AI-imagined face, not a real person. It does not predict who you will meet or when.', '这是 AI 想象出来的脸，不是真实的人，也不预示你会在何时遇见谁。')}</div>${lookAdjust()}
   <div class="btns"><button class="btn out sm" data-a="toast" data-v="${t('Demo: the app opens the share sheet here.', '演示：这里会弹出系统分享。')}">${ico('share', 16)}${t('Save or share', '保存或分享')}</button></div>
   <div class="center strong" style="margin:16px 0 6px">${t('Does it remind you of someone?', '它让你想起谁了吗？')}</div>
   <div class="pinbar">${mine ? btn(t('Continue', '继续'), 'next') : btn(t('Add them and compare', '加上 TA，看看像不像'), 'bridge', '', { icon: 'addp' }) + link(t('Nobody. Go on', '没有，继续'), 'next')}</div>` };
 }
 
+const STAGES = () => [['Crush', t('Still figuring it out', '还在暧昧')], ['Partner', t('Together', '在一起了')], ['Ex', t('We broke up', '已经分开')]];
+// The look question used to sit in the quiz as a pick-a-race menu. It is now a correction after the reveal.
+function lookAdjust() {
+  if (L.zh) return '';
+  if (!UI.lookOpen) return `<div class="center" style="margin-top:6px">${link(t('Not who you pictured? Adjust their look', '不像你想的？调整长相'), 'lookOpen')}</div>`;
+  return `<div class="card"><div class="strong">${t('Adjust their look', '调整长相')}</div><div class="small" style="margin:4px 0 8px">${t('Redraws the portrait. Counts as one of your 3 new portraits today.', '会重画一张，占用今天 3 张新画像中的一张。')}</div><div class="chips">${Q[5].opts.map(o => chip(label(o), 'lookPick', o, (S.sketch.look || 'No preference') === o)).join('')}</div></div>`;
+}
 function personForm(ctx) {
   const d = UI.draft, bridge = ctx === 'bridge', addp = ctx === 'add';
-  const ok = (d.pn || '').trim() && validDate(d.py, d.pm, d.pd);
   const themPath = ctx === 'onb' && !bridge && S.goal === 'them';
-  const title = bridge ? t('Who does it remind you of?', '它让你想起谁？') : addp ? t('Who else?', '还有谁？') : themPath ? t('Tell us about your other half', '填写另一半的信息') : t('Who is on your mind?', '你心里在想着谁？');
+  const ok = (d.pn || '').trim() && validDate(d.py, d.pm, d.pd) && (!themPath || d.rel);
+  const title = bridge ? t('Who does it remind you of?', '它让你想起谁？') : addp ? t('Who else?', '还有谁？') : themPath ? t('Tell us about them', '说说 TA') : t('Who is on your mind?', '你心里在想着谁？');
   const sub = bridge ? t('Add them to see how close they come, and how the two of you are doing each day.', '加上 TA，看看有多像，以及你们每天怎么样。') : themPath ? '' : t('Their birthday is enough. You can add more people later.', '只要对方的生日就够了。以后还可以再加人。');
   const rels = ['Crush', 'Partner', 'Ex', 'Friend', 'Family', 'Coworker'];
   return { cls: (addp ? '' : 'noTab ') + 'pinned', html: `${addp ? backRow(t('Add a person', '添加一个人')) : progressBar()}<img class="art small" src="${bridge ? 'assets/art_letter.jpg' : 'assets/art_two_cups.jpg'}" style="aspect-ratio:2/1;object-fit:cover"><h1 class="display">${title}</h1>${sub ? `<div class="small">${sub}</div>` : ''}
   <label class="field"><label>${t('Their first name', '对方的名字')}</label><input class="inp" data-f="pn" maxlength="24" value="${esc(d.pn || '')}" autocomplete="off" placeholder="${t('Name', '名字')}"></label>
-  ${themPath ? '' : `<div class="small" style="margin-top:12px">${t('They are your', '对方是你的')}</div><div class="chips">${rels.map(r => chip(label(r), 'rel', r, (d.rel || 'Crush') === r)).join('')}</div>`}
-  <div style="margin-top:6px">${dateSelects('p', d)}</div>
+  ${themPath ? `<div class="small" style="margin-top:12px">${t('Where are you two?', '你们现在是')}</div><div class="chips">${STAGES().map(([r, l]) => chip(l, 'rel', r, d.rel === r)).join('')}</div>` : `<div class="small" style="margin-top:12px">${t('They are your', '对方是你的')}</div><div class="chips">${rels.map(r => chip(label(r), 'rel', r, (d.rel || 'Crush') === r)).join('')}</div>`}
+  <div style="margin-top:6px">${dateSelects('p', d, !!d.papprox)}</div>
+  <div class="small" style="margin-top:8px">${d.papprox ? `${t("No problem. Duet uses the middle of the month for now. Their Sun sign is usually right; their Moon sign may not be, so daily readings stay rough until you add the exact day. Asking for it is a good excuse to talk.", '没关系，先按当月中旬算。太阳星座通常不受影响，月亮星座可能会偏，所以每日解读在补上确切日期前是粗略的。问 TA 生日，本身就是个聊天的好理由。')} <span class="link" style="display:inline;padding:0" data-a="approx">${t('I know the day', '我知道具体日期')}</span>` : `<span class="link" style="display:inline;padding:0" data-a="approx">${t('Not sure of the exact day?', '不确定具体哪天？')}</span>`}</div>
   <div class="pinbar">${btn(t('Read our sky', '看看我们的星象'), 'personNext', ctx, { off: !ok, gate: 'person' })}${!addp ? link(bridge ? t('Never mind. Go on', '算了，继续') : t('Nobody in particular. Skip', '现在没有特别想看的人，跳过'), 'personSkip') : ''}</div>` };
 }
 
 function sketchFlow(ctx) {
-  const ans = UI.draft.ans || (UI.draft.ans = {}), qs = L.zh ? Q.slice(0, 5) : Q, qi = UI.qi;
+  const ans = UI.draft.ans || (UI.draft.ans = {}), qs = Q.slice(0, 5), qi = UI.qi;
   const wrap = h => ({ cls: ctx === 'onb' ? 'noTab pinned' : 'pinned', html: h });
-  if (qi < 0) return wrap(`${ctx === 'onb' ? progressBar() : backRow(t('Soulmate sketch', '灵魂伴侣画像'))}<img class="art small" src="assets/${ctx === 'onb' ? 'art_portrait_sample' : 'art_portrait_sample'}.jpg" style="aspect-ratio:3/4;object-fit:cover;object-position:top"><h1 class="display">${t('See what your soulmate looks like', '看看你的灵魂伴侣长什么样')}</h1><div class="small">${t(`Your Venus, Mars and Moon describe the kind of person you fall for. Answer ${qs.length === 6 ? 'six' : 'five'} questions and Duet draws one.`, `你的金星、火星和月亮，说的是你会爱上什么样的人。回答 ${qs.length} 个问题，Duet 把 TA 画出来。`)}</div>
+  if (qi < 0) return wrap(`${ctx === 'onb' ? progressBar() : backRow(t('Soulmate sketch', '灵魂伴侣画像'))}<img class="art small" src="assets/${ctx === 'onb' ? 'art_portrait_sample' : 'art_portrait_sample'}.jpg" style="aspect-ratio:3/4;object-fit:cover;object-position:top"><h1 class="display">${t('See what your soulmate looks like', '看看你的灵魂伴侣长什么样')}</h1><div class="small">${t(`Your Venus, Mars and Moon describe the kind of person you fall for. Answer five questions and Duet draws one.`, `你的金星、火星和月亮，说的是你会爱上什么样的人。回答 ${qs.length} 个问题，Duet 把 TA 画出来。`)}</div>
     <div class="rows">${[t('A pencil portrait, free', '一张铅笔画像，免费'), t('The sign and character you go for', '你会被哪个星座、什么性格吸引'), t('Why you are drawn to them', '为什么会被 TA 吸引')].map(s => `<div class="r"><span class="g">✦</span>${s}</div>`).join('')}</div>
     <div class="small" style="font-size:11.5px">${t('Your answers are turned into a short description and sent to an AI image model to draw the portrait. Your name and birthday are not sent.', '你的回答会变成一段描述，发给 AI 绘图模型来画像。你的名字和生日不会发送。')}</div>
     <div class="pinbar">${btn(t('Agree and start', '同意并开始'), 'qStart')}<div class="legal">${t('An imagined face for entertainment. Not a real person and not a prediction.', '想象出来的脸，供娱乐，不是真人，也不是预测。')}</div></div>`);

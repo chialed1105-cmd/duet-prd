@@ -10,11 +10,11 @@
 <h4>交互原型</h4><div class="proto-embed"><iframe src="web-prototype/index.html" title="Duet 1.0.0 网页交互原型" style="width:100%;max-width:430px;height:860px;border:1px solid #d8e0e8;border-radius:14px;background:#0c0a20;display:block;margin:0 auto" loading="lazy"></iframe></div>
 <p class="small" style="color:#64748b">覆盖范围与操作入口：</p>
 <table><tr><th>流程</th><th>可验证的需求点</th></tr>
-<tr><td>引导</td><td>前六步固定（欢迎 → 三选一 → 生日 → 出生时间 → 读星盘 → 名字）；生日步随选择即时判断是否满 18 岁，未满立即出现拦截提醒且不展示太阳星座卡，无法继续；三分支：我和 TA 合不合 / 灵魂伴侣画像 / 手相。选「我和 TA 合不合」时加人页只填另一半的名字和生日（标题「填写另一半的信息」，无关系类型选择、无附加说明，关系按伴侣处理）；画像/手相路径和首页加人仍保留关系类型选择</td></tr>
-<tr><td>画像</td><td>画像 5~6 题（英语美英加澳多一道可跳过的长相题）、后台生成约 10 秒、揭晓页「按你的回答画的」+ AI 免责声明、「它让你想起谁」桥接加人</td></tr>
-<tr><td>关系</td><td>加人（心动/伴侣/前任/朋友/家人/同事）、第一份合盘报告、每日「今天你和 TA」、Do/Skip 建议、昨天说准了吗标记、回看历史、笔记</td></tr>
+<tr><td>引导</td><td>前五步固定（欢迎 → 三选一 → 生日 → 读星盘 → 名字）；出生时间不再是独立一页，折叠为生日页内的可选卡片（默认「不知道」按中午算，并说明「大多数人的月亮星座不受影响」）；生日步随选择即时判断是否满 18 岁，未满立即出现拦截提醒且不展示太阳星座卡，无法继续；三分支：我和 TA 合不合 / 灵魂伴侣画像 / 手相。选「我和 TA 合不合」时加人页标题「说说 TA」，只填名字、生日和<b>关系阶段</b>（还在暧昧 / 在一起了 / 已经分开，必选，映射存为心动/伴侣/前任——每日「可以做/先别做」建议按阶段给，默认存伴侣会给暧昧期用户同居情侣建议）；画像/手相路径和首页加人仍保留关系类型选择。加人页（所有路径）生日下方有「不确定具体哪天？」：按当月中旬粗算并明确标注粗略解读、隐藏度数依据，之后可在人物详情页补上确切日期，全部解读即时重算</td></tr>
+<tr><td>画像</td><td>画像固定 5 题（长相题已从问卷移除）、后台生成约 10 秒、揭晓页「按你的回答画的」+ AI 免责声明、英语美英加澳用户在揭晓页可「不像你想的？调整长相」（重画计入当日次数）、「它让你想起谁」桥接加人</td></tr>
+<tr><td>关系</td><td>加人（心动/伴侣/前任/朋友/家人/同事；引导合不合路径按阶段三选一）、第一份合盘报告、每日「今天你和 TA」、按关系阶段给出的 Do/Skip 建议、昨天说准了吗标记、回看历史、笔记；只填月份的生日标注「粗略解读」并可后补确切日期</td></tr>
 <tr><td>1.0.0 全开放</td><td>报告四项契合全显示、一周七天全显示并标出最佳日、塔罗三张可翻可重抽、手相四条线全读、加人数量不限、无付费墙无广告位、<b>无顾问入口</b>（今天页、发现页、关系详情三处按钮均不出现，起名页与隐私文案不提顾问）</td></tr>
-<tr><td>其他</td><td>每日提醒三档、发现页（月相/今日三 Ring/塔罗/星盘）、我的页（星盘/语言/提醒/原型工具快进天）、中英文切换、删除全部数据二次确认</td></tr></table>
+<tr><td>其他</td><td>每日提醒三档、发现页（月相/今日三 Ring/塔罗/星盘）、我的页（星盘/语言/提醒/原型工具快进天）、中英文切换、删除全部数据二次确认；无人选用户今天页首卡为「你今天的星象」（月亮星座提示+感情/精力/专注分数），加人入口降为第二卡；首页加人入口文案「再加一个在意的人，家人朋友也可以」；每日一句双文案按日期奇偶轮换，相邻两天不再逐字重复</td></tr></table>
 <p class="proto-note">说明：窄窗口或手机浏览器体验最佳；数据存浏览器本地，<a href="web-prototype/index.html?reset">?reset</a> 清空重来，<a href="web-prototype/index.html?reset&m101">?m101</a> 对照预览 1.0.1 付费墙版本（已按包体 0.12.1 的锁定、广告、付费页逻辑对齐）。网址变体可叠加，如 <code>?reset&zh&m101</code>。</p>
 <h4>关键页面（1.0.0 实拍）</h4><div class="shotgrid"><img src="assets/shots/ob-welcome.png" alt="欢迎页" onclick="zoom(this)"><img src="assets/shots/sketch-reveal.png" alt="画像揭晓" onclick="zoom(this)"><img src="assets/shots/home-100.png" alt="首页" onclick="zoom(this)"><img src="assets/shots/report-100.png" alt="解读报告" onclick="zoom(this)"><img src="assets/shots/week-100.png" alt="未来一周" onclick="zoom(this)"><img src="assets/shots/tarot-100.png" alt="塔罗" onclick="zoom(this)"><img src="assets/shots/palm-100.png" alt="手相" onclick="zoom(this)"><img src="assets/shots/you-100.png" alt="我的" onclick="zoom(this)"></div>
 </div></article>
@@ -114,5 +114,26 @@
 <div class="check"><b>关系详情</b>回头看最多 90 天，底部无锁形链接；「Week ahead」副标题显示最佳日。</div>
 <div class="check"><b>画像</b>「换一张」可用，说明文案为「今天还能换 N 张」。</div>
 <div class="check"><b>我的</b>无 Free plan / Plus 卡片；隐私页无「Ads」，条款页无「Subscriptions」。</div>
+</div></article>
+<article class="feature" id="M100-05" data-ver="1.0.0" data-open="0" data-nav="北极星与七项修正"><div class="feature-head"><span class="code">1.0.0 · M100-05</span><h5>北极星指标与七项修正（2026-12-16）</h5></div><div class="desc">
+<p class="lead">源自五用户模拟跑查的七个问题，由 agent 设计解决方案并已全部实现（网页原型 37 项自动化验证通过；Android 已同步，未编译未测试）。完整设计文档见仓库 <code>docs/解决方案设计-2026-12-16-七问题与北极星.md</code>。总设计原则：<b>宁可声明不确定，不给沉默的错误；宁可少问一页，不问没有答案的问题。</b></p>
+<h4>北极星指标</h4>
+<p><b>7 日活跃读者数（Weekly Active Readers, WAR）</b>：过去 7 天内，在至少 3 个不同的日子里阅读过当日解读（「今天你和 TA」卡或「你今天的星象」卡曝光）的用户数，滚动窗口每日统计。</p>
+<table><tr><th>要点</th><th>说明</th></tr>
+<tr><td>为什么不是 DAU/留存/加人率</td><td>DAU 分不清「获得价值」和「路过」；留存是获客经济性关卡不是价值指标；加人率是北极星的输入而非结果；「准不准」标记率耦合进北极星会鼓励诱导标记</td></tr>
+<tr><td>为什么是 3 天</td><td>1 天是好奇，2 天可能是巧合，3 天意味着进入「早上顺手一看」的候选位置；7 天全勤对占星产品不现实</td></tr>
+<tr><td>进化方向</td><td>活跃关系数（用户×人配对）——多人添加成为主要增长杠杆时再切换</td></tr></table>
+<p>三个输入指标：<b>① 首日激活率</b>（当天完成加人<b>或</b>读完第一张自我卡——无人选用户因自我卡也有了激活定义），小测产品关卡 ≥40%；<b>② 解读回访率</b>（激活用户 D2/D3 仍来读的比例）；<b>③ 信任健康度</b>（准÷准+不准标记，低于 50% 说明解读质量在吃老本）。</p>
+<h4>七项修正</h4>
+<table><tr><th>#</th><th>问题</th><th>方案</th></tr>
+<tr><td>1</td><td>「另一半」对暧昧期太重，且默认存伴侣导致建议错配（advice() 按 Crush/Partner/Ex 分支，暧昧期用户会收到同居情侣建议）</td><td>标题改「说说 TA」；新增必选阶段三选一（还在暧昧/在一起了/已经分开）</td></tr>
+<tr><td>2</td><td>无人选用户没有明天再来的理由</td><td>今天页首卡改为「你今天的星象」自我卡（月亮星座提示+三维分数），加人卡降为第二</td></tr>
+<tr><td>3</td><td>不知道 crush 生日只能瞎填（沉默的错误）</td><td>「不确定具体哪天？」粗读模式：按当月中旬算、明确标注、隐藏度数依据、可后补确切日期全部重算；「问 TA 生日本身就是聊天的好理由」</td></tr>
+<tr><td>4</td><td>引导 12+ 步，出生时间页对多数人是纯成本</td><td>出生时间折叠进生日页可选卡片，默认「不知道」按中午算；配合第 5 项，交互降到约 9-10 次</td></tr>
+<tr><td>5</td><td>种族长相题在恋爱观问答中像审查，美国舆情风险</td><td>从问卷移除（固定 5 题），改为揭晓后「不像你想的？调整长相」纠偏，功能零损失</td></tr>
+<tr><td>6</td><td>「还能加别人」信息丢失</td><td>首页加人入口改「再加一个在意的人，家人朋友也可以」</td></tr>
+<tr><td>7</td><td>相邻两天每日一句逐字重复</td><td>双文案按日期奇偶轮换；文案库扩容（每格 3-4 条）排 1.0.1</td></tr></table>
+<h4>实现状态</h4>
+<p>网页原型：全部实现，37 项无头 Chrome 验证通过。Android：全部同步（Copy.kt 双文案、Onboarding.kt 阶段+合并时间页+粗读录入、Home.kt 自我卡+粗读标、PersonScreens.kt 隐藏度数+补日期卡、Sketch.kt 五题+揭晓纠偏、Data.kt Person 加 approx 字段 <b>Room 1→2 迁移</b>、Theme.kt DateFields 支持隐藏日；FirstRunTest 已同步更新）。<b>未编译、未测试</b>，编译风险点见 duet-android/README.md。</p>
 </div></article>
 </div></details></section>

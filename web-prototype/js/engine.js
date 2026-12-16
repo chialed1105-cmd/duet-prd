@@ -195,11 +195,20 @@ function whyAstro(r, name) {
 }
 
 // Copy
+// Same weather and theme on two days running gave the same line twice. Odd days read the second wording.
+const LINE_ALT = {
+  En: { EASY: { TALK: "Say the thing you've been saving.", AFFECTION: 'Close is easy today.', SPACE: 'Room to breathe, still close.', PACE: 'Same rhythm today.', PRIDE: 'Easy to give credit.', PLAN: 'Good day to plan together.', PLAY: 'Room for something fun.', REPAIR: 'A gentle day to mend things.' },
+    EVEN: { TALK: 'Fewer words, clearer meaning.', AFFECTION: 'Small gestures count today.', SPACE: 'Let them come to you.', PACE: 'Meet them halfway.', PRIDE: 'Let the small stuff go.', PLAN: 'No big changes today.', PLAY: 'Lighten the mood first.', REPAIR: 'Leave it for another day.' },
+    TENSE: { TALK: 'Say less, mean it more.', AFFECTION: 'Patience over pressure.', SPACE: 'A little distance helps.', PACE: "Don't rush them.", PRIDE: "Being right isn't the point.", PLAN: 'Double-check before you commit.', PLAY: 'Jokes can land wrong today.', REPAIR: 'Old arguments stay closed.' } },
+  Zh: { EASY: { TALK: '憋着的那句话，今天可以说了。', AFFECTION: '今天靠近很自然。', SPACE: '各有空间，心还挨着。', PACE: '今天节奏合拍。', PRIDE: '今天夸对方不费劲。', PLAN: '适合一起定计划。', PLAY: '留点时间玩一玩。', REPAIR: '适合把裂缝补一补。' },
+    EVEN: { TALK: '话少一点，意思清楚一点。', AFFECTION: '今天小动作就够了。', SPACE: '等对方自己靠过来。', PACE: '往中间走一步。', PRIDE: '小事就算了。', PLAN: '今天别做大调整。', PLAY: '先把气氛弄轻松。', REPAIR: '留到改天再说。' },
+    TENSE: { TALK: '少说，但说到点上。', AFFECTION: '耐心比逼问管用。', SPACE: '隔开一点反而好。', PACE: '别催对方。', PRIDE: '争对错没意义。', PLAN: '答应之前再确认一遍。', PLAY: '今天玩笑容易开过头。', REPAIR: '旧账今天别翻。' } },
+};
 const pickC = (opts, e, key, salt) => opts[mod(e * 31 + key * 17 + salt * 7, opts.length)];
 function copyText(r, name, pairKey) {
   const z = L.zh ? 'Zh' : 'En', fill = s => s.replace(/\{n\}/g, name);
   return {
-    line: COPY['line' + z][r.weather][r.theme],
+    line: (mod(r.epoch, 2) ? LINE_ALT[z] : COPY['line' + z])[r.weather][r.theme],
     between: fill(pickC(COPY['between' + z][r.theme][r.weather], r.epoch, pairKey, 1)),
     doThis: pickC(COPY['doThis' + z][r.theme], r.epoch, pairKey, 2),
     skip: pickC(COPY['skip' + z][r.theme], r.epoch, pairKey, 3),

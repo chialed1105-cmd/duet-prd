@@ -63,13 +63,13 @@ const pill = (s, c = '') => `<span class="pill ${c}">${s}</span>`;
 const opt = (title, sub, a, v, on, icon) => `<div class="opt ${on ? 'on' : ''}" data-a="${a}" data-v="${esc(v)}">${icon ? `<div class="ic">${ico(icon)}</div>` : ''}<div class="grow"><div class="strong">${title}</div>${sub ? `<div class="small">${sub}</div>` : ''}</div><div class="radio"></div></div>`;
 const legalLine = () => `<div class="legal">${t('For reflection and entertainment. Not a prediction, and not medical, legal or financial advice.', '供自我观察和娱乐，不预测事件，也不构成医疗、法律或财务建议。')}</div>`;
 
-function dateSelects(prefix, d) {
+function dateSelects(prefix, d, noDay = false) {
   const yNow = new Date().getFullYear();
   const mo = (L.zh ? Array.from({ length: 12 }, (_, i) => `${i + 1}月`) : MON).map((m, i) => `<option value="${i + 1}" ${+d[prefix + 'm'] === i + 1 ? 'selected' : ''}>${m}</option>`).join('');
   const dy = Array.from({ length: 31 }, (_, i) => `<option value="${i + 1}" ${+d[prefix + 'd'] === i + 1 ? 'selected' : ''}>${i + 1}</option>`).join('');
   const yr = Array.from({ length: 90 }, (_, i) => `<option value="${yNow - 14 - i}" ${+d[prefix + 'y'] === yNow - 14 - i ? 'selected' : ''}>${yNow - 14 - i}</option>`).join('');
-  return `<div class="sel3"><div><div class="cap">${t('Month', '月')}</div><select class="sel" data-f="${prefix}m"><option value="">${t('Month', '月')}</option>${mo}</select></div>
-  <div><div class="cap">${t('Day', '日')}</div><select class="sel" data-f="${prefix}d"><option value="">${t('Day', '日')}</option>${dy}</select></div>
+  return `<div class="sel3" ${noDay ? 'style="grid-template-columns:1fr 1fr"' : ''}><div><div class="cap">${t('Month', '月')}</div><select class="sel" data-f="${prefix}m"><option value="">${t('Month', '月')}</option>${mo}</select></div>
+  ${noDay ? '' : `<div><div class="cap">${t('Day', '日')}</div><select class="sel" data-f="${prefix}d"><option value="">${t('Day', '日')}</option>${dy}</select></div>`}
   <div><div class="cap">${t('Year', '年')}</div><select class="sel" data-f="${prefix}y"><option value="">${t('Year', '年')}</option>${yr}</select></div></div>`;
 }
 
