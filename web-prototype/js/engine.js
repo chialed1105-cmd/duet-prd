@@ -272,7 +272,16 @@ function compatibility(you, them, romantic = true) {
 const bodyTitle = b => ({ SUN: t('Your core self', '你的内核'), MOON: t('Your emotional world', '你的情绪世界'), VENUS: t('How you love', '你怎么去爱'), MARS: t('How you act', '你怎么行动') }[b]);
 const bodyLead = b => ({ SUN: t('At heart you are', '骨子里的你'), MOON: t('You feel safe when life is', '让你安心的生活是'), VENUS: t('In love you are', '在感情里你'), MARS: t('When you go after something you are', '想要一样东西时你') }[b]);
 const signTrait = i => t(...TRAIT[signKey(i)]);
-const placements = b => BODIES.map(body => { const lon = b.pos[body], si = signIdx(lon); return { body, sign: si, degree: Math.floor(lon % 30), title: bodyTitle(body), text: bodyLead(body) + (L.zh ? '' : ' ') + signTrait(si) }; });
+const placements = b => {
+  const seen = {};
+  return BODIES.map(body => {
+    const lon = b.pos[body], si = signIdx(lon);
+    let text = bodyLead(body) + (L.zh ? '' : ' ') + signTrait(si);
+    if (seen[si] != null) text += (L.zh ? '' : ' ') + t(`With your ${bodyLabel(seen[si])} and ${bodyLabel(body)} both in ${signLabel(si)}, this side of you runs twice as deep.`, `你的${bodyLabel(seen[si])}和${bodyLabel(body)}都落在${signLabel(si)}，这个特质在你身上是双倍的。`);
+    if (seen[si] == null) seen[si] = body;
+    return { body, sign: si, degree: Math.floor(lon % 30), title: bodyTitle(body), text };
+  });
+};
 const card = i => { const d = DECK[i]; return { n: d[0], name: t(d[1], d[4]), meaning: t(d[2], d[5]), advice: t(d[3], d[6]) }; };
 function mulberry(seed) { let a = seed >>> 0; return () => { a |= 0; a = (a + 0x6d2b79f5) | 0; let x = Math.imul(a ^ (a >>> 15), 1 | a); x = (x + Math.imul(x ^ (x >>> 7), 61 | x)) ^ x; return ((x ^ (x >>> 14)) >>> 0) / 4294967296; }; }
 function dailyDraw(e, seed, redraw = 0) {
@@ -296,7 +305,7 @@ const moonNote = p => ({ 'New moon': t('A blank page. Good for naming what you w
 // Soulmate sketch
 const Q = [
   { key: 'drawnTo', en: 'Who are you drawn to?', zh: '你会被谁吸引？', opts: ['Men', 'Women', 'Everyone'] },
-  { key: 'age', en: 'They feel', zh: '对方感觉上', opts: ['A little younger', 'About my age', 'A little older'] },
+  { key: 'age', en: 'How old do they feel?', zh: '对方感觉上', opts: ['A little younger', 'About my age', 'A little older'] },
   { key: 'vibe', en: 'Their energy is', zh: '对方的气质是', opts: ['Calm', 'Playful', 'Intense', 'Gentle'] },
   { key: 'value', en: 'What matters most in them?', zh: '你最看重对方什么？', opts: ['Humour', 'Loyalty', 'Ambition', 'Kindness'] },
   { key: 'place', en: 'Where do you picture meeting?', zh: '你想象中会在哪里遇见？', opts: ['Through friends', 'At work', 'Somewhere new', 'Online'] },
