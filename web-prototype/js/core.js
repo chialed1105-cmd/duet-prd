@@ -83,7 +83,7 @@ function twoBodies(closeness, weather, w = 118) {
   const extra = weather === 'EASY' ? `<clipPath id="cp"><circle cx="${x1}" cy="30" r="${r}"/></clipPath><circle cx="${x2}" cy="30" r="${r}" fill="#EBC883" clip-path="url(#cp)" opacity=".85"/>`
     : weather === 'EVEN' ? `<line x1="${x1 - r - 6}" y1="30" x2="${x2 + r + 6}" y2="30" stroke="rgba(255,255,255,.35)" stroke-dasharray="3 4"/>`
       : `<path d="M${mid - 4} 20l4 8-4 4 5 8" stroke="#F2876B" stroke-width="2" fill="none" stroke-linecap="round"/>`;
-  return `<svg width="${w}" height="60" viewBox="0 0 ${w} 60"><circle cx="${x1}" cy="30" r="${r}" fill="rgba(148,131,255,.28)" stroke="#9483FF" stroke-width="1.6"/><circle cx="${x2}" cy="30" r="${r}" fill="rgba(127,214,194,.22)" stroke="#7FD6C2" stroke-width="1.6"/>${extra}</svg>`;
+  return `<svg width="${w}" height="60" viewBox="0 0 ${w} 60"><circle cx="${x1}" cy="30" r="${r}" fill="rgba(148,131,255,.28)" stroke="#F4EEFF" stroke-width="1.4"/><circle cx="${x2}" cy="30" r="${r}" fill="rgba(238,143,180,.28)" stroke="#F4EEFF" stroke-width="1.4"/>${extra}</svg>`;
 }
 function moonSVG(size, lit, waxing) {
   const r = size / 2 - 2, c = size / 2, rx = Math.abs(1 - 2 * lit) * r;
