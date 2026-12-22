@@ -81,7 +81,7 @@ function ring(pctv, labelTxt, color, size = 92) {
 function twoBodies(closeness, weather, w = 118) {
   const r = 24, mid = w / 2, d = weather === 'EVEN' ? 2 * r : 64 - 44 * closeness + (weather === 'TENSE' ? 10 : 0), x1 = mid - d / 2, x2 = mid + d / 2;
   const extra = weather === 'EASY' ? `<clipPath id="cp"><circle cx="${x1}" cy="30" r="${r}"/></clipPath><circle cx="${x2}" cy="30" r="${r}" fill="#EBC883" clip-path="url(#cp)" opacity=".85"/>`
-    : weather === 'EVEN' ? `<line x1="${x1 - r - 6}" y1="30" x2="${x2 + r + 6}" y2="30" stroke="rgba(255,255,255,.35)" stroke-dasharray="3 4"/>`
+    : weather === 'EVEN' ? `<defs><radialGradient id="eg"><stop offset="0%" stop-color="rgba(201,194,232,.30)"/><stop offset="100%" stop-color="rgba(201,194,232,0)"/></radialGradient></defs><circle cx="${mid}" cy="30" r="${r * 0.55}" fill="url(#eg)"/>`
       : `<path d="M${mid - 4} 20l4 8-4 4 5 8" stroke="#F2876B" stroke-width="2" fill="none" stroke-linecap="round"/>`;
   return `<svg width="${w}" height="60" viewBox="0 0 ${w} 60"><circle cx="${x1}" cy="30" r="${r}" fill="rgba(148,131,255,.28)" stroke="#F4EEFF" stroke-width="1.4"/><circle cx="${x2}" cy="30" r="${r}" fill="rgba(238,143,180,.28)" stroke="#F4EEFF" stroke-width="1.4"/>${extra}</svg>`;
 }
