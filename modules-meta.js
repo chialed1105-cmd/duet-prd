@@ -41,6 +41,13 @@ window.PRD_META={
 "open": 0,
 "depends": ""
 },
+"M101-15": {
+"version": "1.0.1",
+"title": "1.0.1 变现需求",
+"status": "部分待确认",
+"open": 5,
+"depends": "M101-12"
+},
 "M101-01": {
 "version": "1.0.1",
 "title": "权益体系与状态模型",

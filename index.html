@@ -9,7 +9,7 @@ body.focus .pair .visual{position:sticky;top:calc(var(--bar-h) + 16px);max-heigh
 </style><link rel="stylesheet" href="version-layout.css"><link rel="stylesheet" href="layout-v2.css"></head>
 <body><a class="skip-link" href="#main">跳到正文</a><aside aria-label="产品需求文档"><a class="brand" href="#main">Duet</a><p>产品需求文档 · 关系占星</p><button class="nav-toggle" type="button" aria-controls="prd-nav" aria-expanded="false">文档目录</button><nav aria-label="文档目录" id="prd-nav"><ul class="nav-tree">
 <li class="nav-version"><button type="button" data-route data-target="v100" aria-expanded="false" aria-controls="nav-v100"><span>1.0.0 · 全免费</span><i aria-hidden="true"></i></button><ul id="nav-v100" hidden><li><a href="#v100-overview" data-route>版本总览</a></li><li><a href="#M100-PROTO" data-route>交互原型（网页）</a></li><li><a href="#M100-01" data-route>变现拆分与隐藏清单</a></li><li><a href="#M100-02" data-route>保留的既有规则</a></li><li><a href="#M100-04" data-route>法务与商店材料</a></li><li><a href="#M100-03" data-route>无变现痕迹检查清单</a></li><li><a href="#M100-05" data-route>北极星与七项修正</a></li></ul></li>
-<li class="nav-version"><button type="button" data-route data-target="v101" aria-expanded="false" aria-controls="nav-v101"><span>1.0.1 · 订阅变现</span><i aria-hidden="true"></i></button><ul id="nav-v101" hidden><li><a href="#v101-overview" data-route>版本总览</a></li><li><a href="#M101-01" data-route>权益体系与状态模型</a></li><li><a href="#M101-02" data-route>付费点地图</a></li><li><a href="#M101-03" data-route>订阅商品与计费</a></li><li><a href="#M101-04" data-route>付费页</a></li><li><a href="#M101-05" data-route>引导结束的付费页</a></li><li><a href="#M101-06" data-route>关系功能付费点</a></li><li><a href="#M101-07" data-route>顾问</a></li><li><a href="#M101-08" data-route>塔罗、手相、画像付费点</a></li><li><a href="#M101-09" data-route>激励视频广告</a></li><li><a href="#M101-10" data-route>「我的」页与订阅管理</a></li><li><a href="#M101-11" data-route>合规与披露</a></li><li><a href="#M101-12" data-route>技术方案与缺口</a></li><li><a href="#M101-13" data-route>埋点与数据关卡</a></li><li><a href="#M101-14" data-route>待拍板与风险清单</a></li></ul></li>
+<li class="nav-version"><button type="button" data-route data-target="v101" aria-expanded="false" aria-controls="nav-v101"><span>1.0.1 · 订阅变现</span><i aria-hidden="true"></i></button><ul id="nav-v101" hidden><li><a href="#v101-overview" data-route>版本总览</a></li><li><a href="#M101-15" data-route>1.0.1 变现需求</a></li><li><a href="#M101-01" data-route>权益体系与状态模型</a></li><li><a href="#M101-02" data-route>付费点地图</a></li><li><a href="#M101-03" data-route>订阅商品与计费</a></li><li><a href="#M101-04" data-route>付费页</a></li><li><a href="#M101-05" data-route>引导结束的付费页</a></li><li><a href="#M101-06" data-route>关系功能付费点</a></li><li><a href="#M101-07" data-route>顾问</a></li><li><a href="#M101-08" data-route>塔罗、手相、画像付费点</a></li><li><a href="#M101-09" data-route>激励视频广告</a></li><li><a href="#M101-10" data-route>「我的」页与订阅管理</a></li><li><a href="#M101-11" data-route>合规与披露</a></li><li><a href="#M101-12" data-route>技术方案与缺口</a></li><li><a href="#M101-13" data-route>埋点与数据关卡</a></li><li><a href="#M101-14" data-route>待拍板与风险清单</a></li></ul></li>
 <li><a href="#decisions" data-route>变更记录</a></li>
 </ul></nav></aside><main id="main">
 <header><h1>Duet 产品需求文档</h1><p class="meta">维护人 chiale · 最后更新 2026-12-15 · 对外版本从 1.0.0 起算，0.12.x 为交接的内部迭代版本</p>
@@ -175,8 +175,2447 @@ body.focus .pair .visual{position:sticky;top:calc(var(--bar-h) + 16px);max-heigh
 <tr><td><a href="#M101-11">M101-11</a> 合规与披露</td><td>订阅披露、隐私页「Ads」、条款页「Subscriptions」、数据安全</td><td>3</td></tr>
 <tr><td><a href="#M101-12">M101-12</a> 技术方案与缺口</td><td>接口抽象、真实实现替换、服务端权益、11 条已知缺口</td><td>2</td></tr>
 <tr><td><a href="#M101-13">M101-13</a> 埋点与数据关卡</td><td>建议事件表、变现观察指标</td><td>1</td></tr>
-<tr><td><a href="#M101-14">M101-14</a> 待拍板与风险清单</td><td>全部待决事项汇总，附选项与建议</td><td>19</td></tr></tbody></table>
+<tr><td><a href="#M101-14">M101-14</a> 待拍板与风险清单</td><td>全部待决事项汇总，附选项与建议</td><td>19</td></tr>
+<tr><td><a href="#M101-15">M101-15</a> 1.0.1 变现需求</td><td>变现合并单一来源：广告全场景链路+破线场景终态+内购继承</td><td>5</td></tr></tbody></table>
 <p>对照体验：<a href="web-prototype/index.html?reset&m101" target="_blank" rel="noopener">网页原型 ?m101 模式</a>已按包体的锁定、广告、付费页逻辑对齐（购买、广告为模拟）。</p></section>
+
+<article class="feature" id="M101-15" data-ver="1.0.1" data-open="5" data-dep="M101-12" data-nav="1.0.1 变现需求"><div class="feature-head"><span class="code">1.0.1 · M101-15</span><h5>1.0.1 变现需求</h5></div><div class="desc">
+<p class="lead">变现需求的合并单一来源（v3.1）：广告为核心收入，免费用户全旅程链路覆盖。含 21 节点链路总图、逐点位规格（P-01~P-14 / A01~A08 / R-01）、12 项破线场景专项（X-01~X-12，已全部拍板定终态）、远程配置全表（自建公司配置平台）、埋点与验收。与 M101-01~14 的差异以本文档为准（附录 C）。</p>
+
+<p>版本：v3.1 · 2026-12-23 —— <strong>全场景链路版·拍板闭环</strong>（D22 自建公司配置平台；D32–D43 破线组全按建议定终态；v3.0 全场景链路；v2.0 广告优先战略；v1.x 订阅优先）
+适用版本：Duet 1.0.1（Android / Google Play 独占），产品基线 = Flutter 重写版最新 1.0.0
+本文档地位：变现需求的合并单一来源。整合既有 M101-01～14 规则 + 竞品（VedaSky/NakshAI）广告系统逆向与实测 + 广告优先战略。
+<strong>v3.0 变更主旨：以最新 1.0.0 产品骨架为基线，按用户全旅程链路输出广告场景全量需求；竞品全部广告设计——包括突破广告平台政策安全底线的场景——全部写成可实现、可远程开关的正式需求，逐项标注风险等级与后果，激活与否由拍板决定。</strong>
+证据分级：已实测 / 代码确认（逆代码/逆配置/逆布局）/ 建议实现 / 待验证。竞品机制均标注出处；收入测算为推断或待验证。</p>
+<hr />
+<h4>0. 变现总策略</h4>
+<h5>0.1 商业模式（广告为核心收入）</h5>
+<p><strong>广告优先：广告是收入主担，订阅是「去广告 + 无限增值」的升级选项。</strong></p>
+<table>
+<thead>
+<tr>
+<th>层级</th>
+<th>角色</th>
+<th>形态</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>广告（激励+插屏+原生+App Open）</td>
+<td><strong>收入主担</strong></td>
+<td>免费用户全旅程链路覆盖，场景结构对标竞品</td>
+</tr>
+<tr>
+<td>Duet Plus 订阅</td>
+<td>升级选项</td>
+<td>第一卖点<strong>去广告</strong>，叠加不限次数/完整内容</td>
+</tr>
+<tr>
+<td>激励视频</td>
+<td>广告体系内 eCPM 最高的主力</td>
+<td>遍布功能解锁点，用户主动选择</td>
+</tr>
+</tbody>
+</table>
+<p>成立依据：竞品纯广告模型在本品类商业上被验证可行（持续运营+持续买量）；Duet 核心内容零边际成本（星历/解读/合盘/塔罗/手相全部本机计算，代码确认）；只有顾问与画像重画有模型成本，其奖励数值单独核算（§8）。</p>
+<p>固有风险：竞品类差评对留存与商店评分的损耗；广告收入依赖规模、填充率与 eCPM；<strong>广告密度越高，AdMob 政策风险越逼近账号生存线</strong>——这正是 §0.2 风险分级存在的原因。</p>
+<h5>0.2 风险分级体系（v3.0 新增，全文档统一口径）</h5>
+<p>每个广告场景/机制按对广告平台政策（AdMob 无效流量与广告行为政策、Google Play 政策）的违背程度分三级：</p>
+<table>
+<thead>
+<tr>
+<th>等级</th>
+<th>含义</th>
+<th>后果谱</th>
+<th>文档处理</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>✅ <strong>合规级</strong></td>
+<td>符合 AdMob/Play 明文政策的常规形态</td>
+<td>无政策风险，常规运营风险</td>
+<td>默认开，直接实施</td>
+</tr>
+<tr>
+<td>⚠️ <strong>灰区级</strong></td>
+<td>政策未明文禁止但激进；或违背平台「建议」而非法条；或依赖实现细节</td>
+<td>限流/警示风险低-中；密度本身伤留存</td>
+<td>默认开或拍板，数据监控</td>
+</tr>
+<tr>
+<td>🔴 <strong>破线级</strong></td>
+<td>明确违背平台政策条文或欺骗性设计</td>
+<td><strong>无效流量判定 → 账号限流/封禁 → 全量收入归零</strong>；Play 下架风险</td>
+<td><strong>全部写成完整需求规格</strong>（§5 行程内联 + §6 专项），远程独立开关；<strong>2026-12-23 已全部拍板（§13），按拍板终态执行</strong>，任何一项可远程随时回撤</td>
+</tr>
+</tbody>
+</table>
+<p>决策框架：破线级场景不是「做不做」的道德问题，而是<strong>风险定价问题</strong>——它提升短期 eCPM/曝光量，价格是把账号命运交给 AdMob 风控的抽查概率。竞品的实证：它们全套在用且活着（但同时大量 1 星、存在被限流后换包名的行业惯例）。文档把每一项的规格、出处、违反的具体政策、后果写清楚，激活决策全部留给拍板（§13 D32–D43），任何一项都可远程独立开关、随时回撤。</p>
+<h5>0.3 变现原则（v3.0 修订，逐条可验收）</h5>
+<ol>
+<li>一切点位开关、频控、奖励数值远程可改，可一键全关（保险丝）；破线级场景每项独立 key，互不影响。</li>
+<li>激励广告必须换到立刻可用的具体东西；看完才发、只发一次、服务端确认、失败不发不惩罚。</li>
+<li>Plus = 全程无广告：付费后所有广告点位（含激励入口与破线场景）当场消失。</li>
+<li>每个广告点位上线必须有埋点；收入与留存护栏按 cohort 监控；密度调整以数据为准。</li>
+<li>广告收入模型的防御核心是<strong>远程编排能力</strong>（照搬竞品 §9）：发版只是容器更新，运营动作全部热更。</li>
+<li>破线级场景的激活必须满足两个前提：对应埋点与回撤开关已验证可用；该场景的拍板记录存在。这是流程要求，不是技术限制。</li>
+</ol>
+<h5>0.4 全旅程广告链路总图（v3.0 新增，最新 1.0.0 骨架）</h5>
+<p>最新 1.0.0 产品骨架（代码确认）：首次引导 <code>welcome → first(目标) → name → gender → birthday → birthtime → birthplace → chart → [them: person→personBorn→working→report] / [sketch 默认: sketch→person→personBorn→working→report→reveal] / [palm: palm→sketch→…→reveal] → remind</code>；主框架三 tab：<strong>Today / Explore / You</strong>；Explore 八入口：解读报告、未来一周、顾问（1.0.1 上线）、画像、手相、星盘、月相、塔罗。</p>
+<p>下表是免费用户从装机到回访的完整广告触点时序（点位编号规则见 §5 头部；🔴=破线级，规格在 §6）：</p>
+<table>
+<thead>
+<tr>
+<th>序</th>
+<th>旅程节点</th>
+<th>触点（默认开的合规层）</th>
+<th>破线层（拍板后激活）</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>冷启动 splash</td>
+<td>P-01 App Open（首日即出） + P-02 启动 banner（默认关）</td>
+<td>🔴 X-01 假进度条撑满广告加载窗口</td>
+</tr>
+<tr>
+<td>2</td>
+<td>引导 welcome/first</td>
+<td>无（价值传递页豁免）</td>
+<td>—</td>
+</tr>
+<tr>
+<td>3</td>
+<td>引导表单页 name/gender/birthday/birthtime/birthplace</td>
+<td>P-04 折叠条全程固定槽位（已拍板默认开）</td>
+<td>🔴 X-05 误触布局变体、🔴 X-03 关闭钮延迟</td>
+</tr>
+<tr>
+<td>4</td>
+<td>引导步骤间</td>
+<td>P-06 步骤间全屏原生（默认关，远程可开）</td>
+<td>🔴 X-12「Preparing your ad」式提交插页</td>
+</tr>
+<tr>
+<td>5</td>
+<td>chart 星盘揭示（首个哇时刻）</td>
+<td><strong>豁免不放</strong>——激活保护（唯一豁免页）</td>
+<td>—</td>
+</tr>
+<tr>
+<td>6</td>
+<td>sketch/person/working/report/reveal 引导后段</td>
+<td>P-04 延续（表单类页）</td>
+<td>—</td>
+</tr>
+<tr>
+<td>7</td>
+<td>引导完成进首页</td>
+<td>P-10 插屏冷却开始计时</td>
+<td>🔴 X-12 提交即弹变体</td>
+</tr>
+<tr>
+<td>8</td>
+<td>Today 浏览</td>
+<td>P-07 折叠条固定槽位</td>
+<td>🔴 X-02 10s 自动轮播、🔴 X-03 关闭延迟</td>
+</tr>
+<tr>
+<td>9</td>
+<td>Explore 浏览</td>
+<td>P-08 信息流内联原生</td>
+<td>🔴 X-02 轮播</td>
+</tr>
+<tr>
+<td>10</td>
+<td>You 我的页</td>
+<td>P-09 原生条</td>
+<td>—</td>
+</tr>
+<tr>
+<td>11</td>
+<td>进任意功能（报告/一周/塔罗/手相/画像/星盘/月相/顾问）</td>
+<td>四段式模板：入口 NC + 过程 NT + 结果 NC + 退出 IT（§5.7）</td>
+<td>🔴 X-03/X-04/X-05 变体</td>
+</tr>
+<tr>
+<td>12</td>
+<td>功能内激励门</td>
+<td>A01–A08 激励视频（用户主动）</td>
+<td>—</td>
+</tr>
+<tr>
+<td>13</td>
+<td>画像生成等待 10-17s</td>
+<td>P-12 等待页内联原生</td>
+<td>—</td>
+</tr>
+<tr>
+<td>14</td>
+<td>返回/离开结果页</td>
+<td>P-13 结果插屏 + P-10 导航插屏（15s 全局冷却）</td>
+<td>🔴 X-09 返回键拦截 Exit 页</td>
+</tr>
+<tr>
+<td>15</td>
+<td>关闭付费页未购买</td>
+<td>不追弹（D26 实验待定）</td>
+<td>🔴 关闭后插屏加强版（D26 实验项）</td>
+</tr>
+<tr>
+<td>16</td>
+<td>次日回访冷启动</td>
+<td>P-01/P-03 App Open</td>
+<td>🔴 X-06 定制假欢迎回来页替代 AO</td>
+</tr>
+<tr>
+<td>17</td>
+<td>点召回通知进入</td>
+<td>P-03 通知进入 AO</td>
+<td>🔴 X-07 通知劫持插屏</td>
+</tr>
+<tr>
+<td>18</td>
+<td>后台返回前台</td>
+<td>P-03  resume AO（间隔 240s）</td>
+<td>—</td>
+</tr>
+<tr>
+<td>19</td>
+<td>评分时机</td>
+<td>无（v3.0 新增评级链路灯，§5.12）</td>
+<td>🔴 X-11 无关闭钮评分弹窗</td>
+</tr>
+<tr>
+<td>20</td>
+<td>卸载意图</td>
+<td>不做</td>
+<td>🔴 X-08 卸载挽留+桌面快捷方式</td>
+</tr>
+<tr>
+<td>21</td>
+<td>广告被点后链路</td>
+<td>正常跳转商店/落地页</td>
+<td>🔴 X-10 自动拉起 Play 商店</td>
+</tr>
+</tbody>
+</table>
+<h5>0.5 全场景决策矩阵（v3.0 重裁）</h5>
+<p>证据列指 VedaSky/NakshAI 逆向+实测（出处见附录 A/F）。裁决口径：采用=合规层默认开；破线候选=规格已写全、激活待拍板。</p>
+<table>
+<thead>
+<tr>
+<th>#</th>
+<th>我方用户状态</th>
+<th>竞品证据</th>
+<th>我方插入点</th>
+<th>裁决</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>S1</td>
+<td>冷启动</td>
+<td>启动插屏+banner 开、假进度 12s（逆代码/逆布局）</td>
+<td>P-01 AO；X-01 假进度</td>
+<td><strong>采用 + 破线候选</strong></td>
+</tr>
+<tr>
+<td>S2</td>
+<td>逐页填写个人信息</td>
+<td>表单折叠原生全程可见、遮挡 Next（逆布局+实测）</td>
+<td>P-04 NC；X-05 误触变体</td>
+<td><strong>采用 + 破线候选</strong></td>
+</tr>
+<tr>
+<td>S3</td>
+<td>引导步骤间/提交</td>
+<td>全屏原生插页、提交即弹 Preparing ad（逆配置+实测）</td>
+<td>P-06 全屏原生（默认关）；X-12</td>
+<td><strong>暂缓 + 破线候选</strong></td>
+</tr>
+<tr>
+<td>S4</td>
+<td>首个结果（星盘揭示）</td>
+<td>无专点位（竞品在引导营销页有，揭示页无）</td>
+<td>豁免</td>
+<td><strong>不做</strong>——保护激活</td>
+</tr>
+<tr>
+<td>S5</td>
+<td>语言/地区选择</td>
+<td>native_language 开（逆配置）</td>
+<td>Duet 无此页</td>
+<td>不适用（预留）</td>
+</tr>
+<tr>
+<td>S6</td>
+<td>回流冷启动</td>
+<td>全屏定制欢迎回来广告页、按钮延迟（逆代码）</td>
+<td>P-03 AO 合规形态；X-06 定制假页</td>
+<td><strong>采用 + 破线候选</strong></td>
+</tr>
+<tr>
+<td>S7</td>
+<td>点召回通知进入</td>
+<td>inter_resume/aoa_resume 逻辑完备（逆代码）</td>
+<td>P-03 同机制；X-07 劫持插屏</td>
+<td><strong>采用 + 破线候选</strong></td>
+</tr>
+<tr>
+<td>S8</td>
+<td>首页/发现/我的浏览</td>
+<td>折叠原生全开、10s 轮播、悬浮压内容（逆配置+逆布局）</td>
+<td>P-07/P-08/P-09；X-02 轮播、X-04 悬浮</td>
+<td><strong>采用 + 破线候选</strong></td>
+</tr>
+<tr>
+<td>S9</td>
+<td>看锁定内容</td>
+<td>激励门全开（逆配置）</td>
+<td>A05 报告/A06 一周解锁</td>
+<td><strong>采用</strong></td>
+</tr>
+<tr>
+<td>S10</td>
+<td>顾问额度耗尽</td>
+<td>reward_chat 开（逆配置）</td>
+<td>A01 +2 次/天；P-11 聊天 NC</td>
+<td><strong>采用</strong></td>
+</tr>
+<tr>
+<td>S11</td>
+<td>塔罗揭示/重抽/第三张</td>
+<td>reward_tarot 软门（逆代码）</td>
+<td>A04 重抽、A07 第三张（已拍板）</td>
+<td><strong>采用</strong></td>
+</tr>
+<tr>
+<td>S12</td>
+<td>手相锁线</td>
+<td>报告类激励门类比全开</td>
+<td>A02 解锁该线当天</td>
+<td><strong>采用</strong></td>
+</tr>
+<tr>
+<td>S13</td>
+<td>画像重画</td>
+<td>soulmate+portrait 双激励门（逆代码）</td>
+<td>A03 重画 1 张/天</td>
+<td><strong>采用</strong></td>
+</tr>
+<tr>
+<td>S14</td>
+<td>生成等待</td>
+<td>过程页原生全开（逆配置）</td>
+<td>P-12 等待页 NT</td>
+<td><strong>采用</strong></td>
+</tr>
+<tr>
+<td>S15</td>
+<td>关闭付费页继续用</td>
+<td>竞品无订阅无证据</td>
+<td>D26 实验（关闭后 N 分钟插屏）</td>
+<td><strong>暂缓实验</strong></td>
+</tr>
+<tr>
+<td>S16</td>
+<td>完成离开/返回</td>
+<td>结果插屏+back 插屏全开、Exit App 拦截（逆配置+实测）</td>
+<td>P-13/P-10；X-09 Exit 拦截</td>
+<td><strong>采用 + 破线候选</strong></td>
+</tr>
+<tr>
+<td>S17</td>
+<td>分享后</td>
+<td>无专点位（全集检索）</td>
+<td>不加税</td>
+<td><strong>不做</strong></td>
+</tr>
+<tr>
+<td>S18</td>
+<td>卸载/流失意图</td>
+<td>卸载挽留框架+快捷方式（逆代码，默认关）</td>
+<td>X-08</td>
+<td><strong>破线候选</strong>（合规层不做）</td>
+</tr>
+<tr>
+<td>S19</td>
+<td>次日领额度</td>
+<td>竞品无签到（逆向未见）</td>
+<td>不做签到</td>
+<td><strong>不做</strong></td>
+</tr>
+<tr>
+<td>S20</td>
+<td>设置/我的页</td>
+<td>无专点位</td>
+<td>P-09</td>
+<td><strong>采用</strong></td>
+</tr>
+<tr>
+<td>S21</td>
+<td>评分链路（v3.0 新增）</td>
+<td>无关闭钮评分弹窗（实测已取证）</td>
+<td>X-11；合规版用系统 in-app review</td>
+<td><strong>合规采用 + 破线候选</strong></td>
+</tr>
+<tr>
+<td>S22</td>
+<td>广告点击链路</td>
+<td>自动拉起 Play 商店 5+ 次（实测）</td>
+<td>X-10</td>
+<td><strong>破线候选</strong>（网络层，非自绘）</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h4>1. 权益体系与状态模型</h4>
+<h5>1.1 免费 vs Plus 权益矩阵</h5>
+<table>
+<thead>
+<tr>
+<th>能力</th>
+<th>免费</th>
+<th>Plus</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>每日解读、星象、月相、星盘、画像首张</td>
+<td>全部</td>
+<td>全部</td>
+</tr>
+<tr>
+<td><strong>广告</strong></td>
+<td><strong>全旅程链路覆盖（§0.4 全表）</strong></td>
+<td><strong>全程无广告（含激励入口与破线场景全部不渲染）</strong></td>
+</tr>
+<tr>
+<td>解读报告四项</td>
+<td>前两项；后两项看广告单次解锁（A05）</td>
+<td>全部</td>
+</tr>
+<tr>
+<td>未来一周</td>
+<td>今天、明天；完整一周看广告解锁（A06，D24 待拍）</td>
+<td>七天+最佳日</td>
+</tr>
+<tr>
+<td>回看</td>
+<td>7 天</td>
+<td>90 天</td>
+</tr>
+<tr>
+<td>关注人数</td>
+<td>2 人</td>
+<td>不限</td>
+</tr>
+<tr>
+<td>AI 顾问</td>
+<td>3 次/天，广告 +2（日上限）</td>
+<td>不限</td>
+</tr>
+<tr>
+<td>塔罗</td>
+<td>每天翻两张；重抽看广告 1 次/天；第三张看广告解锁（A07，已拍板开放）</td>
+<td>三张+重抽 5 次/天</td>
+</tr>
+<tr>
+<td>手相</td>
+<td>感情线；其余看广告解锁（当天）</td>
+<td>全开</td>
+</tr>
+<tr>
+<td>画像</td>
+<td>首张；重画看广告 1 张/天</td>
+<td>重画 3 张/天</td>
+</tr>
+</tbody>
+</table>
+<p>逻辑：免费路径的「单次日抛解锁」放开——订阅卖的是<strong>无限 + 无广告 + 便利</strong>。广告解锁越顺手免费收入越高，广告密度的厌倦同时推动「去广告」订阅转化（双刃，数据监控）。</p>
+<h5>1.2 状态字段</h5>
+<p>继承：<code>plus</code>、<code>chatDay/chatUsed/chatBonus</code>、<code>redrawDay/sketchRedraws/tarotRedraws</code>、<code>palmUnlocked</code>（按天）、<code>adRewardDay/adRewardsUsed</code>；<code>interLastShownAt</code> 全局插屏冷却时间戳；<code>adFreeDay/adUnlocks</code> 广告解锁日切。新增：</p>
+<table>
+<thead>
+<tr>
+<th>字段</th>
+<th>含义</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>ncCollapsed_&lt;page&gt;</code></td>
+<td>各 NC 槽位收起状态（页面 session 级）</td>
+</tr>
+<tr>
+<td><code>ratePromptShownAt</code></td>
+<td>评分提示上次展示时间（§5.12 频控）</td>
+</tr>
+<tr>
+<td><code>xFlags</code></td>
+<td>破线场景客户端状态（X-09 Exit 拦截计数等）</td>
+</tr>
+</tbody>
+</table>
+<h5>1.3 存储与服务端化</h5>
+<p>plus 最终来源服务端/Play 校验；额度、奖励、广告解锁记录服务端按设备记账；「天」按服务端时间。<strong>服务端发奖在广告优先模式=收入安全组件，优先级最高。</strong></p>
+<hr />
+<h4>2. 订阅内购（定位调整，商品机制不变）</h4>
+<p>商品、价格、状态机、恢复购买、取消路径全部继承 v1.x（duet_plus_weekly $5.99 / duet_plus_yearly $39.99 含 3 天试用，假设值待 D01）。</p>
+<p>定位调整：
+- 第一卖点「去广告」：权益卡 No ads 固定第 1 项。
+- 商店权益说明：<code>No ads, unlimited questions, unlimited people, full compatibility report, 7-day outlook, full history.</code>
+- 试用结构不变；付费页文案不得夸大广告困扰（不写「摆脱烦人广告」类情绪词，只陈述 No ads）。</p>
+<hr />
+<h4>3. 付费页（继承，两处调整）</h4>
+<p>结构、reason 文案、信任徽标、链接行、试用时间线全部继承 v1.x（含 F1/F2 修正）。调整：
+1. 权益卡排序：ads（No ads）固定第一。
+2. 关闭后行为：不挽留不追弹（D05 不变）；关闭后插屏实验为 D26 独立待定项。</p>
+<hr />
+<h4>4. 付费点地图（P01–P13、L01–L09 继承不变）</h4>
+<p>继承 v1.x 全部点位与规则。广告解锁类入口（A05/A06/A07）与对应付费入口并排展示（左描边广告、右金色订阅）。</p>
+<hr />
+<h4>5. 广告场景全量需求（v3.0 核心章节，按最新 1.0.0 旅程逐点）</h4>
+<p><strong>统一规格格式</strong>：每个点位给出——屏幕/触发时机/类型/展示规则/频控/竞品参照/风险等级。类型缩写：AO=App Open / IT=插屏 / NT=内联原生 / NC=折叠原生条 / BN=banner / RW=激励。位置尺寸全部执行<strong>附录 E</strong>。除标注外默认开；全部点位远程独立开关 + 总保险丝。破线级变体（🔴）在本章只挂引用，完整规格见 <strong>§6</strong>。</p>
+<h5>5.1 冷启动</h5>
+<table>
+<thead>
+<tr>
+<th>编号</th>
+<th>点位</th>
+<th>类型</th>
+<th>触发与规则</th>
+<th>竞品参照</th>
+<th>风险</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>P-01</td>
+<td>冷启动 App Open</td>
+<td>AO</td>
+<td>冷启动进入即展示（AdMob 官方格式，明确广告标识+可跳过）；上滑退出/上次退出时预加载；超时 <code>ao_timeout</code>=5s 直接进 App；首日即出（D30 已拍板）</td>
+<td>inter_splash（逆配置开，竞品为插屏形态）</td>
+<td>✅</td>
+</tr>
+<tr>
+<td>P-02</td>
+<td>启动页底部 banner</td>
+<td>BN</td>
+<td>splash 停留 &gt;2s 时渲染，高 50dp 全宽（逆布局确认）；默认<strong>关</strong>（收益低观感差，库存被 P-01 覆盖）</td>
+<td>banner_splash（逆配置开）</td>
+<td>✅</td>
+</tr>
+<tr>
+<td>🔴 X-01</td>
+<td>假进度条</td>
+<td>机制</td>
+<td>splash 固定时长动画（竞品 12s，与真实加载无关）为广告加载撑窗口——规格见 §6.2</td>
+<td>LeansoftSplashFragment（逆代码）</td>
+<td>🔴 待拍 D32</td>
+</tr>
+</tbody>
+</table>
+<h5>5.2 首次引导（最新 1.0.0 逐页映射，代码确认的步骤结构）</h5>
+<p>页面序列：<code>welcome → first → name → gender → birthday → birthtime → birthplace → chart → (palm) → sketch → person → personBorn → working → report → (reveal) → remind</code>。竞品同构表单（姓名/性别/生日/时辰/出生地/婚姻/职业）的变现方式全程镜像。</p>
+<p><strong>逐页映射表</strong>：</p>
+<table>
+<thead>
+<tr>
+<th>引导页</th>
+<th>性质</th>
+<th>广告配置</th>
+<th>说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>welcome / first</td>
+<td>价值传递+目标选择</td>
+<td><strong>豁免</strong></td>
+<td>前两屏是信任建立期，不放（建议值，可远程开）</td>
+</tr>
+<tr>
+<td>name / gender / birthday / birthtime / birthplace</td>
+<td>逐页单问题表单（1.0.0 新结构，预填可一路点穿）</td>
+<td><strong>P-04 NC 全程固定槽位</strong></td>
+<td>与竞品 <code>native_collap_personal_detail</code>（ViewPager 全程可见，逆布局确认）完全同构；键盘弹出时整条隐藏（防视口挤压误触）；步进刷新</td>
+</tr>
+<tr>
+<td>chart</td>
+<td>星盘揭示（首个哇时刻）</td>
+<td><strong>豁免不放</strong></td>
+<td>激活保护唯一豁免页（S4）</td>
+</tr>
+<tr>
+<td>palm / sketch 引导段</td>
+<td>功能教学/问答</td>
+<td>P-04 延续</td>
+<td>问答页视同表单页</td>
+</tr>
+<tr>
+<td>person / personBorn / working</td>
+<td>对方信息表单</td>
+<td>P-04 延续</td>
+<td>同上</td>
+</tr>
+<tr>
+<td>report / reveal</td>
+<td>引导内结果页</td>
+<td>P-04 收起为 64dp 或撤除（建议：report/reveal 是付费页前置哇时刻，槽位收起态保底，不展开）</td>
+<td>展开会稀释付费页转化，收起态保库存</td>
+</tr>
+<tr>
+<td>remind</td>
+<td>通知授权页</td>
+<td><strong>豁免</strong></td>
+<td>授权转化优先</td>
+</tr>
+</tbody>
+</table>
+<p><strong>引导级点位</strong>：</p>
+<table>
+<thead>
+<tr>
+<th>编号</th>
+<th>点位</th>
+<th>类型</th>
+<th>触发与规则</th>
+<th>竞品参照</th>
+<th>风险</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>P-04</td>
+<td>引导表单折叠条</td>
+<td>NC</td>
+<td>见上表；与「Continue/下一步」按钮垂直间距 ≥24dp（合规态）；静态展示、步进触发刷新；默认开（D29 已拍板），激活率对照监控</td>
+<td>native_collap_personal_detail（逆布局确认；竞品 10-20s 自动轮播、实测遮挡 Next 按钮——两变体入 §6）</td>
+<td>✅（变体🔴 X-02/X-05）</td>
+</tr>
+<tr>
+<td>P-05</td>
+<td>引导内容页内嵌原生</td>
+<td>NT</td>
+<td>引导中纯内容页（chart 除外）底部内嵌，高 300dp；默认开</td>
+<td>native_obd_1/3（逆布局：底部 40% 屏高广告区）</td>
+<td>✅</td>
+</tr>
+<tr>
+<td>P-06</td>
+<td>引导步骤间全屏原生</td>
+<td>NT 全屏</td>
+<td>默认<strong>关</strong>、远程可开；开启时仅出现在 birthplace 提交后、chart 揭示前等自然间隙，永不在必填步完成前拦截；关闭钮立即可点</td>
+<td>native_obd_full_1（逆配置开，Naksh 延迟 1000ms 展示）</td>
+<td>⚠️</td>
+</tr>
+<tr>
+<td>🔴 X-12</td>
+<td>提交即弹广告插页</td>
+<td>IT 变体</td>
+<td>表单提交（birthplace 完成）即弹「Preparing your ad」式插页——规格见 §6.2</td>
+<td>实测实锤（s01-s52）</td>
+<td>🔴 待拍 D40</td>
+</tr>
+</tbody>
+</table>
+<h5>5.3 回访 / 后台返回 / 通知进入</h5>
+<table>
+<thead>
+<tr>
+<th>编号</th>
+<th>点位</th>
+<th>类型</th>
+<th>触发与规则</th>
+<th>竞品参照</th>
+<th>风险</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>P-03</td>
+<td>回访 App Open</td>
+<td>AO</td>
+<td>三时机共用一套机制与频控：①回访冷启动（非当日首启）②后台返回前台间隔 ≥<code>ao_resume_min_gap</code>（240s）③点击召回通知进入；与 P-01 共享 <code>ao_daily_cap</code>（4 次/天）</td>
+<td>native_media_welcome_back（逆代码：定制全屏假页+按钮延迟，破线变体 X-06）、inter_resume/aoa_resume（逆代码：通知劫持，破线变体 X-07）</td>
+<td>✅（变体🔴）</td>
+</tr>
+</tbody>
+</table>
+<p>规则细则：通知进入视为一次冷启动，AO 展示完再落地到通知目标页；AO 加载失败/超时直接落地不打断。</p>
+<h5>5.4 Today 首页</h5>
+<table>
+<thead>
+<tr>
+<th>编号</th>
+<th>点位</th>
+<th>类型</th>
+<th>触发与规则</th>
+<th>竞品参照</th>
+<th>风险</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>P-07</td>
+<td>首页折叠条</td>
+<td>NC</td>
+<td>固定槽位贴底（系统导航栏之上、tab bar 之上），不遮任何卡片；收起 64dp/展开 300dp；静态或 tab 切换触发刷新</td>
+<td>native_collap_home（逆配置开，竞品 10s 轮播——变体 X-02）</td>
+<td>✅（变体🔴）</td>
+</tr>
+</tbody>
+</table>
+<p>插入位置说明：Today 页是卡片流（今日解读/人物卡/画像 banner），广告槽位固定底部而非流内——流内广告位由 P-08 承担（Explore）。首页为最高频页面，此槽位是被动库存第一主力。</p>
+<h5>5.5 Explore 发现页</h5>
+<table>
+<thead>
+<tr>
+<th>编号</th>
+<th>点位</th>
+<th>类型</th>
+<th>触发与规则</th>
+<th>竞品参照</th>
+<th>风险</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>P-08</td>
+<td>发现页信息流原生</td>
+<td>NT</td>
+<td>两列入口卡网格（报告/一周/顾问/画像/手相/星盘/月相/塔罗）的行间插入<strong>全宽</strong>内联卡：首插第 2 行后，之后每 3 行 1 条，每 session ≤2 条；与内容卡视觉可区分+Ad 标识</td>
+<td>native_collap_list（逆配置开）</td>
+<td>✅（轮播变体🔴 X-02）</td>
+</tr>
+</tbody>
+</table>
+<h5>5.6 You 我的页</h5>
+<table>
+<thead>
+<tr>
+<th>编号</th>
+<th>点位</th>
+<th>类型</th>
+<th>触发与规则</th>
+<th>竞品参照</th>
+<th>风险</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>P-09</td>
+<td>我的页原生条</td>
+<td>NT</td>
+<td>页面内容流内、Free plan 卡下方/设置列表之上，固定 1 条 300dp</td>
+<td>无（我方补充位；竞品历史页 native_collap_history 类比）</td>
+<td>✅</td>
+</tr>
+</tbody>
+</table>
+<h5>5.7 功能流程四段式模板（对标竞品参数化变现框架，逆代码 dqa.java）</h5>
+<p>竞品前世三件套共用一套参数化结构：preview 原生 → 激励门 → process 原生 → result 原生 → result 插屏。<strong>Duet 抽象为同构四段式槽位模板</strong>，8 个功能页统一套用：</p>
+<table>
+<thead>
+<tr>
+<th>槽位</th>
+<th>类型</th>
+<th>规则</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>① 入口/填写页 NC</td>
+<td>NC</td>
+<td>固定槽位贴底；功能有输入/选择步骤时展示（塔罗选牌、手相扫描前、画像问答）</td>
+</tr>
+<tr>
+<td>② 过程页 NT</td>
+<td>NT</td>
+<td>生成/解读/扫描等待页内容下方内嵌 300dp（=P-12 通用位）；等待结束随页面销毁</td>
+</tr>
+<tr>
+<td>③ 结果页 NC</td>
+<td>NC</td>
+<td>固定槽位贴底收起 64dp/展开 300dp（=P-14 通用位），不遮结果与操作钮</td>
+</tr>
+<tr>
+<td>④ 退出插屏 IT</td>
+<td>IT</td>
+<td>离开结果页/返回时（=P-13 通用位），共享全局 15s 冷却</td>
+</tr>
+</tbody>
+</table>
+<p><strong>功能映射表</strong>（●=激活该槽位，○=无此段不启用，—=豁免）：</p>
+<table>
+<thead>
+<tr>
+<th>功能</th>
+<th>①入口 NC</th>
+<th>②过程 NT</th>
+<th>③结果 NC</th>
+<th>④退出 IT</th>
+<th>备注</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>解读报告 RouteCompat</td>
+<td>●</td>
+<td>○（本机秒出）</td>
+<td>●</td>
+<td>●</td>
+<td>激励门 A05 并行</td>
+</tr>
+<tr>
+<td>未来一周 RouteWeek</td>
+<td>●</td>
+<td>○</td>
+<td>●</td>
+<td>●</td>
+<td>激励门 A06（待拍）</td>
+</tr>
+<tr>
+<td>每日塔罗 RouteTarot</td>
+<td>●（选牌页）</td>
+<td>●（洗牌/解读动画期）</td>
+<td>●</td>
+<td>●</td>
+<td>激励门 A04/A07</td>
+</tr>
+<tr>
+<td>手相 RoutePalm</td>
+<td>●（扫描引导页）</td>
+<td>●（扫描动画 10s+）</td>
+<td>●</td>
+<td>●</td>
+<td>激励门 A02</td>
+</tr>
+<tr>
+<td>画像 RouteSketch</td>
+<td>●（问答/确认页）</td>
+<td>●（生成 10-17s 自然等待）</td>
+<td>●</td>
+<td>●</td>
+<td>激励门 A03</td>
+</tr>
+<tr>
+<td>本命星盘 RouteChart</td>
+<td>—</td>
+<td>○</td>
+<td>●</td>
+<td>●</td>
+<td>入口即结果，豁免①</td>
+</tr>
+<tr>
+<td>月相日历 RouteMoon</td>
+<td>—</td>
+<td>○</td>
+<td>●</td>
+<td>●</td>
+<td>同上</td>
+</tr>
+<tr>
+<td>顾问 RouteChat</td>
+<td>见 §5.8 专项</td>
+<td>—</td>
+<td>—</td>
+<td>—</td>
+<td>聊天形态特殊</td>
+</tr>
+<tr>
+<td>加人/编辑 RouteAddPerson</td>
+<td>●（表单页视同引导表单）</td>
+<td>○</td>
+<td>○</td>
+<td>—</td>
+<td>表单页规则同 P-04</td>
+</tr>
+</tbody>
+</table>
+<p>插屏频控：④与 P-10 导航插屏共享<strong>单一全局冷却时间戳</strong>（<code>inter_cooldown</code>=15s 已拍板照搬竞品，跨点位共享——任何插屏展示后 15s 内全 App 不再出插屏）；session 无上限（保险丝 key 保留）；首个结果（chart 揭示）前不出。</p>
+<h5>5.8 顾问聊天页专项</h5>
+<table>
+<thead>
+<tr>
+<th>编号</th>
+<th>点位</th>
+<th>类型</th>
+<th>触发与规则</th>
+<th>竞品参照</th>
+<th>风险</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>P-11</td>
+<td>聊天页折叠条</td>
+<td>NC</td>
+<td><strong>输入区上方固定槽位</strong>（合规态：不悬浮不压输入区），内容区向上收缩；键盘弹出收起为 64dp；收起 64/展开 300</td>
+<td>native_collap_chat（逆配置开；竞品 300dp 卡 elevation 8dp 悬浮压输入区——破线变体 X-04）</td>
+<td>✅（变体🔴）</td>
+</tr>
+<tr>
+<td>A01</td>
+<td>顾问激励门</td>
+<td>RW</td>
+<td>非 Plus 免费 3 次+奖励用完后输入栏出现激励入口；+2 次/次，日上限 2</td>
+<td>reward_chat（逆配置开；竞品免费 Veda 1/Naksh 2 条、看完得 3 条）</td>
+<td>✅</td>
+</tr>
+</tbody>
+</table>
+<h5>5.9 激励门总表（A 类，eCPM 主力）</h5>
+<table>
+<thead>
+<tr>
+<th>编号</th>
+<th>页面</th>
+<th>触发条件</th>
+<th>奖励</th>
+<th>日上限</th>
+<th>竞品参照</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>A01</td>
+<td>顾问输入栏</td>
+<td>非 Plus，免费与奖励用完</td>
+<td>当天 +2 次提问</td>
+<td>2</td>
+<td>reward_chat</td>
+</tr>
+<tr>
+<td>A02</td>
+<td>手相锁定的线</td>
+<td>非 Plus，该线当天未解锁</td>
+<td>解锁该线当天</td>
+<td>2</td>
+<td>报告类激励门类比</td>
+</tr>
+<tr>
+<td>A03</td>
+<td>画像「换一张」</td>
+<td>非 Plus，当日未用</td>
+<td>重画 1 张</td>
+<td>1（成本联动 §8）</td>
+<td>reward_soulmate_portrait</td>
+</tr>
+<tr>
+<td>A04</td>
+<td>塔罗重抽</td>
+<td>非 Plus，当日未用</td>
+<td>重抽 1 次</td>
+<td>1</td>
+<td>reward_tarot</td>
+</tr>
+<tr>
+<td>A05</td>
+<td>报告锁定项</td>
+<td>非 Plus，点锁定项</td>
+<td>解锁当次该人完整报告（当日）</td>
+<td>2</td>
+<td>前世三件套激励门</td>
+</tr>
+<tr>
+<td>A06</td>
+<td>未来一周锁定</td>
+<td>非 Plus，点「看完整一周」（D24 待拍）</td>
+<td>解锁当周完整视图</td>
+<td>1</td>
+<td>—</td>
+</tr>
+<tr>
+<td>A07</td>
+<td>塔罗第三张</td>
+<td>非 Plus，点第三张（<strong>已拍板开放</strong>）</td>
+<td>翻开当日第三张</td>
+<td>1</td>
+<td>—</td>
+</tr>
+<tr>
+<td>A08</td>
+<td>画像首次生成加速/解锁（备货位）</td>
+<td>非 Plus，画像生成失败或排队时</td>
+<td>优先重试 1 次</td>
+<td>1</td>
+<td>reward_soulmate（生成前激励门）</td>
+</tr>
+</tbody>
+</table>
+<p>全部 A 类共享每日总上限 <code>ad_daily_cap_total</code>（默认 8）；每个激励入口与对应付费入口并排（左描边广告、右金色 Plus）；入口事前明示动作与奖励（这条即使破线场景全开也不变——激励误导是 AdMob 明查项）。</p>
+<h5>5.10 离开 / 退出链路</h5>
+<table>
+<thead>
+<tr>
+<th>编号</th>
+<th>点位</th>
+<th>类型</th>
+<th>触发与规则</th>
+<th>竞品参照</th>
+<th>风险</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>P-10</td>
+<td>导航插屏</td>
+<td>IT</td>
+<td>返回首页/离开详情/切主 tab 时；全局冷却 15s</td>
+<td>inter_home/list/history（逆配置全开）</td>
+<td>✅</td>
+</tr>
+<tr>
+<td>P-13</td>
+<td>结果页退出插屏</td>
+<td>IT</td>
+<td>见四段式④</td>
+<td>inter_*_result/back（逆配置全开）</td>
+<td>✅</td>
+</tr>
+<tr>
+<td>🔴 X-09</td>
+<td>返回键拦截 Exit App 页</td>
+<td>机制</td>
+<td>首页按返回键不退出，弹「Exit App?」确认页+页内嵌广告——规格见 §6.2</td>
+<td>实测实锤（返回键拦截）</td>
+<td>🔴 待拍 D37</td>
+</tr>
+</tbody>
+</table>
+<h5>5.11 付费页联动</h5>
+<ul>
+<li>付费页本身<strong>无广告</strong>（转化圣地，永久豁免）。</li>
+<li>免费路径密度即「软说服」；D26 实验项：关闭付费页后 N 分钟出一次插屏（独立开关，小流量）。</li>
+<li>激励入口在付费相关上下文（锁定项/额度耗尽）与付费入口并排——这是订阅转化漏斗的一部分，不是纯广告位。</li>
+</ul>
+<h5>5.12 评分与边缘节点（v3.0 新增）</h5>
+<table>
+<thead>
+<tr>
+<th>编号</th>
+<th>点位</th>
+<th>类型</th>
+<th>触发与规则</th>
+<th>竞品参照</th>
+<th>风险</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>R-01</td>
+<td>应用内评分提示</td>
+<td>系统 API</td>
+<td>用 Google Play In-App Review 官方 API：正向时刻触发（画像揭示后/报告读完/塔罗翻牌后，三选一首个到达），30 天内最多 1 次；无自定义 UI</td>
+<td>竞品自定义评分弹窗无关闭钮（实测实锤 v01-rateus）</td>
+<td>✅</td>
+</tr>
+<tr>
+<td>🔴 X-11</td>
+<td>自定义评分弹窗</td>
+<td>机制</td>
+<td>五星横排+Rate Us 钮、无关闭钮的自定义弹窗——规格见 §6.2</td>
+<td>实测实锤</td>
+<td>🔴 待拍 D38</td>
+</tr>
+<tr>
+<td>S17</td>
+<td>分享链路</td>
+<td>—</td>
+<td>不加广告（增长行为不加税，与竞品判断一致）</td>
+<td>全集检索无点位</td>
+<td>—</td>
+</tr>
+<tr>
+<td>S18</td>
+<td>卸载挽留</td>
+<td>—</td>
+<td>合规层不做；破线规格 X-08 见 §6.2</td>
+<td>逆代码框架完整默认关</td>
+<td>🔴 待拍 D36</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h4>6. 破线场景专项规格（🔴 全清单，本章为正式需求）</h4>
+<p><strong>本章性质</strong>：以下 12 项全部突破广告平台政策安全底线或属欺骗性设计。按用户决策（2026-12-23），它们<strong>不是禁忌清单而是需求规格</strong>——每项写成可实现的完整需求，配独立远程开关，激活与否逐项拍板（§13 D32–D43），未拍板前默认关。每项标注：竞品实锤出处 / 实现规格 / 违反的具体政策 / 后果量化 / 激活前置条件。</p>
+<p><strong>通用激活前置</strong>（流程硬性要求，见 §0.3-6）：①对应埋点可验证；②远程开关回退化验证（下发关闭后该场景完全消失）；③拍板记录存在。</p>
+<h5>X-01 启动假进度条</h5>
+<table>
+<thead>
+<tr>
+<th>项</th>
+<th>内容</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>竞品实锤</td>
+<td>splash 12 秒固定 ObjectAnimator，与真实加载无关，专为广告加载撑窗口（逆代码 <code>LeansoftSplashFragment</code>）</td>
+</tr>
+<tr>
+<td>需求规格</td>
+<td>splash 页渲染固定时长进度动画（时长 <code>splash_fake_duration</code> 远程可配，建议 3-8s，竞品 12s 过长），动画期间后台并行加载 P-01 AO；动画播完且广告就绪则出广告，广告未就绪则最多再等 <code>splash_max_wait</code>（2s）后放行。<strong>不得长于必要</strong>：应用真实初始化完成后动画至少再播 1.5s 收尾即结束</td>
+</tr>
+<tr>
+<td>违反政策</td>
+<td>无对应明文法条，但属欺骗性界面元素（对用户虚构加载状态）；Google Play 用户体验政策的灰色地带</td>
+</tr>
+<tr>
+<td>后果量化</td>
+<td>政策风险<strong>低</strong>（平台难以检测主观欺骗），体验风险中（启动变慢、首日流失）</td>
+</tr>
+<tr>
+<td>综合定级</td>
+<td>🔴（欺骗性设计）但政策暴露面小</td>
+</tr>
+<tr>
+<td>默认/拍板</td>
+<td>默认关；<strong>D32 待拍</strong></td>
+</tr>
+</tbody>
+</table>
+<h5>X-02 原生广告 10s 自动轮播</h5>
+<table>
+<thead>
+<tr>
+<th>项</th>
+<th>内容</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>竞品实锤</td>
+<td>全部 <code>native_collap_*</code> 容器按 <code>collap_ad_reload_delay</code> 自动循环刷新，多数点位 10s 一次（逆代码+逆配置 <code>time_reload_collap_ad</code>=10）——用户停在一个页面不动也持续产生新曝光，是竞品曝光量核心放大器</td>
+</tr>
+<tr>
+<td>需求规格</td>
+<td>NC/NT 槽位增加自动刷新计时器，间隔 <code>native_auto_refresh_sec</code> 远程可配（对标值 10s；合规替代 60s+）；页面不可见时暂停计时；用户手动收起 NC 后暂停该槽位轮播</td>
+</tr>
+<tr>
+<td>违反政策</td>
+<td>AdMob 无效流量政策：非用户意图的高频广告曝光属无效展示风险区；AdMob 官方建议刷新广告须谨慎、过快刷新会被视为无效活动。<strong>行业普遍以 30s 为心理底线，10s 明确越界</strong></td>
+</tr>
+<tr>
+<td>后果量化</td>
+<td>曝光量提升与槽位时长成正比（用户停留 60s 的页面：静态 1 次曝光 vs 轮播 6 次）；无效流量判定→账号限流/封禁→<strong>全量收入归零</strong>；这是 12 项中收益放大最大、账号风险也最直接的一项</td>
+</tr>
+<tr>
+<td>综合定级</td>
+<td>🔴（高风险高收益）</td>
+</tr>
+<tr>
+<td>默认/拍板</td>
+<td>默认关（合规态静态/用户行为刷新）；<strong>D33 待拍</strong>：关 / 60s / 30s / 照搬 10s</td>
+</tr>
+</tbody>
+</table>
+<h5>X-03 关闭钮延迟出现（倒计时解锁关闭）</h5>
+<table>
+<thead>
+<tr>
+<th>项</th>
+<th>内容</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>竞品实锤</td>
+<td>关闭/收起钮先显示倒计时、倒数结束才可点（逆布局 <code>DelayContainerView</code>，全屏原生插页与折叠容器均有）</td>
+</tr>
+<tr>
+<td>需求规格</td>
+<td>全屏原生插页（P-06）与 NC 展开态的关闭/收起钮增加可选延迟：<code>close_delay_sec</code> 远程可配（对标 3-5s）；延迟期显示倒数数字占位；SDK 渲染的全屏广告（AO/IT/RW）<strong>不适用</strong>——其关闭行为由广告网络控制，我方不得干预</td>
+</tr>
+<tr>
+<td>违反政策</td>
+<td>AdMob 广告行为政策：阻碍用户关闭广告/强制观看时长属违规设计（对自建容器内的原生广告同样适用其精神）</td>
+</tr>
+<tr>
+<td>后果量化</td>
+<td>单曝光时长提升（完播率/可见时长↑，eCPM 间接受益）；政策风险中-高；用户厌恶最直接的来源之一（竞品评论高频投诉点）</td>
+</tr>
+<tr>
+<td>综合定级</td>
+<td>🔴</td>
+</tr>
+<tr>
+<td>默认/拍板</td>
+<td>默认关（关闭钮常驻立即可点）；<strong>D34 待拍</strong></td>
+</tr>
+</tbody>
+</table>
+<h5>X-04 悬浮压内容/输入区广告</h5>
+<table>
+<thead>
+<tr>
+<th>项</th>
+<th>内容</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>竞品实锤</td>
+<td>聊天页 300dp 广告卡 elevation 8dp 悬浮贴底<strong>压在输入区上方</strong>（逆布局 <code>chat_details_fragment.xml</code>）；结果页贴底悬浮可折叠（<code>fragment_past_life_result.xml</code>）</td>
+</tr>
+<tr>
+<td>需求规格</td>
+<td>P-11/P-14 槽位增加悬浮模式开关 <code>nc_overlay_mode</code>：开=广告条悬浮于内容层之上（elevation 8dp），内容区不收缩、可视面积被压；关=合规固定槽位（默认）</td>
+</tr>
+<tr>
+<td>违反政策</td>
+<td>AdMob 意外点击政策：广告覆盖可交互内容=误触高发布局，属明文禁止的放置方式</td>
+</tr>
+<tr>
+<td>后果量化</td>
+<td>广告可见率与误触率同升（CTR 虚高→无效流量判定）；政策风险高；功能性伤害（输入区被压直接影响聊天主功能）</td>
+</tr>
+<tr>
+<td>综合定级</td>
+<td>🔴</td>
+</tr>
+<tr>
+<td>默认/拍板</td>
+<td>默认关；<strong>D35 待拍</strong>（建议不开——主功能受损的代价大于曝光收益）</td>
+</tr>
+</tbody>
+</table>
+<h5>X-05 误触布局（广告贴近主操作按钮）</h5>
+<table>
+<thead>
+<tr>
+<th>项</th>
+<th>内容</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>竞品实锤</td>
+<td>表单页广告遮挡/紧贴 Next 按钮（实测实锤 s01-s52：表单广告遮挡 Next）；广告卡与继续按钮间距极小</td>
+</tr>
+<tr>
+<td>需求规格</td>
+<td>P-04 等表单页槽位与主按钮间距参数 <code>ad_cta_gap_dp</code> 远程可配：合规态 ≥24dp；破线档可下调至 8dp/4dp；<strong>同时提供「步进瞬间广告刷新」变体</strong>——用户点 Continue 的同一时刻广告内容刷新，手指落点恰为新广告 CTA 区（竞品 <code>ad_show_onclick_enable_placement</code> 点击触发机制的逆向推断用法）</td>
+</tr>
+<tr>
+<td>违反政策</td>
+<td>AdMob 意外点击政策<strong>明文禁止</strong>：鼓励意外点击的布局是最典型的无效流量违规</td>
+</tr>
+<tr>
+<td>后果量化</td>
+<td>CTR 显著上升但全部是不能转化的误触——广告网络侧 CTR 异常+转化极差是最易被算法识别的无效流量特征；政策风险<strong>最高档</strong></td>
+</tr>
+<tr>
+<td>综合定级</td>
+<td>🔴（最高风险）</td>
+</tr>
+<tr>
+<td>默认/拍板</td>
+<td>默认关（间距锁死 ≥24dp 不进配置）；仅「间距下调」进配置待拍，<strong>步进同步刷新变体我建议永不启用</strong>——规格写出供完整参考；<strong>D39 待拍</strong></td>
+</tr>
+</tbody>
+</table>
+<h5>X-06 定制假「欢迎回来」页</h5>
+<table>
+<thead>
+<tr>
+<th>项</th>
+<th>内容</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>竞品实锤</td>
+<td>回流用户冷启动弹全屏定制页：上半「Welcome back」类应用视觉、下半大型原生广告，继续按钮延迟出现（逆代码 <code>LeansoftWelcomeBackFragment</code>+逆配置 <code>show_welcome_back</code>=true、<code>welcome_back_delay_button</code> fallback 3s）</td>
+</tr>
+<tr>
+<td>需求规格</td>
+<td>替代 P-03 AO 的变体 <code>welcome_back_custom</code>：回流冷启动展示自建全屏页——顶部应用品牌视觉+「Welcome back, {name}」、下方 2/3 屏嵌原生广告大卡、继续按钮延迟 <code>wb_btn_delay</code>（3s）出现；频控同 P-03（日 cap 共享）；与 AO 二选一互斥</td>
+</tr>
+<tr>
+<td>违反政策</td>
+<td>欺骗性界面：广告伪装成应用自身界面元素，用户难以识别在进入内容前已被广告拦截；违背原生广告可识别性要求的精神</td>
+</tr>
+<tr>
+<td>后果量化</td>
+<td>比 AO 更高的广告可见时长与点击率（用户误以为是应用内容）；政策风险中-高；此形态是竞品收割回访库存的主力，库存价值高于 AO</td>
+</tr>
+<tr>
+<td>综合定级</td>
+<td>🔴</td>
+</tr>
+<tr>
+<td>默认/拍板</td>
+<td>默认关（用合规 AO）；<strong>D41 待拍</strong></td>
+</tr>
+</tbody>
+</table>
+<h5>X-07 通知进入劫持插屏</h5>
+<table>
+<thead>
+<tr>
+<th>项</th>
+<th>内容</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>竞品实锤</td>
+<td>点击召回通知进 App 时先出插屏/AOA 再进内容（逆代码 <code>NotificationEntryActivity</code>，<code>inter_resume</code>/<code>aoa_resume</code> 逻辑完备，包内默认未启用——线上实测已开闸实锤 s01-s52）</td>
+</tr>
+<tr>
+<td>需求规格</td>
+<td>通知入口 Activity 落地前插一层广告：<code>notify_ad_mode</code> 三态——off / ao（合规 AO，默认）/ inter（破线插屏版：无明确时机告知的全屏插屏，用户预期是直达内容）；频控共享 AO 日 cap</td>
+</tr>
+<tr>
+<td>违反政策</td>
+<td>灰-红之间：通知本身无欺骗（内容真实），但落地页劫持违背用户意图；若插屏无跳过/关闭则明确违规</td>
+</tr>
+<tr>
+<td>后果量化</td>
+<td>召回流量是最忠诚的流量，劫持伤害留存最直接；政策风险中</td>
+</tr>
+<tr>
+<td>综合定级</td>
+<td>🔴（inter 档）/ ⚠️（ao 档即合规层 P-03）</td>
+</tr>
+<tr>
+<td>默认/拍板</td>
+<td>默认 ao 档；inter 档 <strong>D42 待拍</strong></td>
+</tr>
+</tbody>
+</table>
+<h5>X-08 卸载挽留 + 桌面快捷方式</h5>
+<table>
+<thead>
+<tr>
+<th>项</th>
+<th>内容</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>竞品实锤</td>
+<td>卸载挽留页全套文案（uninstall_reason、"Keep it for now"、"Try Again"）+ 桌面快捷方式创建联动（逆代码，<code>show_uninstall</code> 默认 false 两包均未启用）</td>
+</tr>
+<tr>
+<td>需求规格</td>
+<td>技术现实先行说明：<strong>Android 无可靠的卸载前拦截 API</strong>——竞品的实现推断为「创建桌面快捷方式+引导伪装」的间接手段，效果存疑。规格：检测到卸载意图信号（如清除数据流程、长期未打开）时展示挽留页+原生广告；桌面快捷方式在引导完成后静默创建（<code>shortcut_create</code> 开关）</td>
+</tr>
+<tr>
+<td>违反政策</td>
+<td>Google Play 欺骗行为政策边缘；快捷方式静默创建违背用户预期</td>
+</tr>
+<tr>
+<td>后果量化</td>
+<td>技术可靠性差、库存价值低；政策风险低-中；竞品自己都默认关——<strong>证据最弱的一项</strong></td>
+</tr>
+<tr>
+<td>综合定级</td>
+<td>🔴（低价值）</td>
+</tr>
+<tr>
+<td>默认/拍板</td>
+<td>默认关；<strong>D36 待拍</strong>（建议不做——投入产出比最低，竞品自身即弃用）</td>
+</tr>
+</tbody>
+</table>
+<h5>X-09 返回键拦截 Exit App 广告页</h5>
+<table>
+<thead>
+<tr>
+<th>项</th>
+<th>内容</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>竞品实锤</td>
+<td>首页按返回键不退出，弹「Exit App?」确认页（实测实锤 s01-s52），页内嵌广告位</td>
+</tr>
+<tr>
+<td>需求规格</td>
+<td>首页/tab 根页拦截返回键：<code>exit_intercept</code> 开关开时，首次按返回弹确认层「Exit Duet?」+ 内嵌 300dp 原生卡 + Leave/Stay 双钮；每 session 最多拦截 1 次；Stay 高亮、Leave 弱化</td>
+</tr>
+<tr>
+<td>违反政策</td>
+<td>无直接法条禁止退出确认，但<strong>页内嵌广告+弱化 Leave</strong> 构成利用退出意图收割曝光的欺骗性设计</td>
+</tr>
+<tr>
+<td>后果量化</td>
+<td>每次退出意图=1 次保底曝光；政策风险低-中；体验伤害中（退出摩擦）</td>
+</tr>
+<tr>
+<td>综合定级</td>
+<td>🔴</td>
+</tr>
+<tr>
+<td>默认/拍板</td>
+<td>默认关；<strong>D37 待拍</strong></td>
+</tr>
+</tbody>
+</table>
+<h5>X-10 广告点击链路自动拉起 Play 商店</h5>
+<table>
+<thead>
+<tr>
+<th>项</th>
+<th>内容</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>竞品实锤</td>
+<td>广告自动拉起 Play 商店 5+ 次（实测实锤 s01-s52：用户未明确点击即跳转商店页）</td>
+</tr>
+<tr>
+<td>需求规格</td>
+<td><strong>此项不是自绘功能</strong>：它是广告网络侧行为（Mintegral 等网络的自动跳转/深链商店铺底）。我方可控面：①广告网络选择（中介聚合时把有自动跳转前科的网络降权或排除）②SDK 配置项（部分网络提供关闭自动跳转的开关）③不主动实现任何自动跳转代码。<strong>规格反向写</strong>：默认应配置为禁止自动跳转；若拍板放开，则是在网络层允许该行为</td>
+</tr>
+<tr>
+<td>违反政策</td>
+<td>Google Play 政策明文禁止未经用户操作跳转外部页面；广告网络此行为连带宿主 App 担责</td>
+</tr>
+<tr>
+<td>后果量化</td>
+<td>转化率虚高→短期 eCPM 受益；政策风险<strong>最高档</strong>（Play 层面，不止 AdMob）；竞品实锤在用且存活</td>
+</tr>
+<tr>
+<td>综合定级</td>
+<td>🔴（最高风险，且控制权不完全在我方）</td>
+</tr>
+<tr>
+<td>默认/拍板</td>
+<td>默认禁止（网络选型排除自动跳转）；<strong>D43 待拍</strong>（我建议维持禁止——Play 下架风险不可逆）</td>
+</tr>
+</tbody>
+</table>
+<h5>X-11 自定义评分弹窗（无关闭钮）</h5>
+<table>
+<thead>
+<tr>
+<th>项</th>
+<th>内容</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>竞品实锤</td>
+<td>「Hey, can I ask you? How is the experience of our app?」五星横排+Rate Us 钮、<strong>无关闭钮</strong>（实测实锤 v01-rateus，本机 2026-12-23 取证）；推断高分跳商店、低分吞反馈的诱导结构</td>
+</tr>
+<tr>
+<td>需求规格</td>
+<td>替代 R-01 系统评分的变体 <code>rate_prompt_custom</code>：正向时刻触发自定义弹窗——星数可选、选 4-5 星点亮 Rate Us 跳 Play 商店页、选 1-3 星弹反馈表单（不进商店）；无关闭钮、点外部区域关闭（暗黑程度档 <code>rate_dismissible</code>=false 时连点外关闭都没有，只能选星或杀进程）；频控 30 天 1 次</td>
+</tr>
+<tr>
+<td>违反政策</td>
+<td>Google Play 评分政策：诱导/过滤评分（高分导商店、低分拦截）属操纵评分，明文违规</td>
+</tr>
+<tr>
+<td>后果量化</td>
+<td>商店评分是转化命脉——竞品 3.5 星 vs 同类 4+ 的差距部分源于此手段的反噬与广告差评；被判定操纵评分=下架级风险</td>
+</tr>
+<tr>
+<td>综合定级</td>
+<td>🔴</td>
+</tr>
+<tr>
+<td>默认/拍板</td>
+<td>默认关（用系统 In-App Review）；<strong>D38 待拍</strong></td>
+</tr>
+</tbody>
+</table>
+<h5>X-12 表单提交即弹「Preparing your ad」插页</h5>
+<table>
+<thead>
+<tr>
+<th>项</th>
+<th>内容</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>竞品实锤</td>
+<td>提交表单即弹「Preparing your ad…」式全屏插页（实测实锤 s01-s52）——用文字伪装成流程的必要加载步骤，实为广告展示窗口</td>
+</tr>
+<tr>
+<td>需求规格</td>
+<td>引导表单关键提交点（birthplace 完成、working 完成）插入全屏过渡页：文案「Preparing your reading…」式伪装加载（对标文案的合规改写），下方/背景为全屏原生或插屏广告，最短停留 <code>preparing_min_sec</code>（3s）后可继续；与 P-06 互斥（同为步骤间全屏，P-06 是明示广告、X-12 是伪装加载）</td>
+</tr>
+<tr>
+<td>违反政策</td>
+<td>欺骗性界面（广告伪装成加载流程）+ 若阻碍跳过则叠加广告行为违规</td>
+</tr>
+<tr>
+<td>后果量化</td>
+<td>引导流量 100% 经过的高价值曝光位；政策风险中-高；对激活率的伤害未知（用户以为是必要等待）</td>
+</tr>
+<tr>
+<td>综合定级</td>
+<td>🔴</td>
+</tr>
+<tr>
+<td>默认/拍板</td>
+<td>默认关；<strong>D40 待拍</strong></td>
+</tr>
+</tbody>
+</table>
+<h5>6.3 风险登记总表（决策仪表盘）</h5>
+<table>
+<thead>
+<tr>
+<th>编号</th>
+<th>场景</th>
+<th>收益放大</th>
+<th>账号风险</th>
+<th>体验伤害</th>
+<th>竞品启用状态</th>
+<th>我的建议</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>X-01</td>
+<td>假进度条</td>
+<td>中（保启动库存）</td>
+<td>低</td>
+<td>中</td>
+<td>开（代码确认）</td>
+<td>可开——政策暴露面最小，时长控制在 3-5s</td>
+</tr>
+<tr>
+<td>X-02</td>
+<td>10s 轮播</td>
+<td><strong>最高</strong>（曝光×N）</td>
+<td><strong>高</strong></td>
+<td>低（用户无感）</td>
+<td>开（10s）</td>
+<td>折中开 30-60s——收益拿大半、风险降档</td>
+</tr>
+<tr>
+<td>X-03</td>
+<td>关闭钮延迟</td>
+<td>中</td>
+<td>中-高</td>
+<td>高</td>
+<td>开</td>
+<td>不开——投诉最集中点，收益有限</td>
+</tr>
+<tr>
+<td>X-04</td>
+<td>悬浮压输入区</td>
+<td>中</td>
+<td>高</td>
+<td>高（伤主功能）</td>
+<td>开</td>
+<td>不开</td>
+</tr>
+<tr>
+<td>X-05</td>
+<td>误触布局</td>
+<td>高（CTR 虚高）</td>
+<td><strong>最高</strong></td>
+<td>中</td>
+<td>开（实测遮挡）</td>
+<td>不开——无效流量特征最明显的死因</td>
+</tr>
+<tr>
+<td>X-06</td>
+<td>假欢迎回来页</td>
+<td>高（回访库存）</td>
+<td>中-高</td>
+<td>中</td>
+<td>开</td>
+<td>可试——对标价值大，先小流量测留存</td>
+</tr>
+<tr>
+<td>X-07</td>
+<td>通知劫持插屏</td>
+<td>中</td>
+<td>中</td>
+<td>高（伤召回）</td>
+<td>线上开闸（实测）</td>
+<td>不开——召回流量是留存命脉</td>
+</tr>
+<tr>
+<td>X-08</td>
+<td>卸载挽留</td>
+<td>低</td>
+<td>低-中</td>
+<td>中</td>
+<td>关（竞品自己都不用）</td>
+<td>不做</td>
+</tr>
+<tr>
+<td>X-09</td>
+<td>Exit 拦截广告页</td>
+<td>中（退出必收）</td>
+<td>低-中</td>
+<td>中</td>
+<td>开</td>
+<td>可试——风险收益比相对划算</td>
+</tr>
+<tr>
+<td>X-10</td>
+<td>自动拉起商店</td>
+<td>高</td>
+<td><strong>最高</strong>（Play 级）</td>
+<td>高</td>
+<td>开（网络行为）</td>
+<td>不开——不可逆风险</td>
+</tr>
+<tr>
+<td>X-11</td>
+<td>无关闭钮评分弹窗</td>
+<td>高（评分即转化）</td>
+<td>高（操纵评分）</td>
+<td>中</td>
+<td>开（实测）</td>
+<td>折中——只做自定义窗但保留关闭手段、高低分都走系统评价</td>
+</tr>
+<tr>
+<td>X-12</td>
+<td>Preparing ad 插页</td>
+<td>高（引导 100% 经过）</td>
+<td>中-高</td>
+<td>中</td>
+<td>开（实测）</td>
+<td>可试——文案合规改写后风险降档</td>
+</tr>
+</tbody>
+</table>
+<p>注：以上「我的建议」是分析意见不是决定——全部以拍板为准（§13）。任何组合激活时，X-02+X-05+X-10 三项同时开会形成无效流量的复合特征，风控识别概率不是加法而是乘法，拍板时需整体评估。</p>
+<hr />
+<h4>7. 激励广告系统规则（继承）</h4>
+<h5>7.1 通用门控模式</h5>
+<pre><code>if placement 开 and 未达上限 and Plus=false:
+    展示描边广告入口 → 用户主动点 → busy=ad 全屏播放
+    看完且 SSV 回调确认 → 服务端记账 → 客户端生效
+    中途关闭/无填充/出错 → 不发不提示可再点
+else:
+    入口不渲染（免费用户走付费入口或等待次日）
+</code></pre>
+<p>与竞品的本质区别：竞品「placement 关=内容免费」，我方 <strong>placement 关=回到付费墙</strong>——不给免费午餐的配置化后门。</p>
+<h5>7.2 各点位细则</h5>
+<ul>
+<li>A01 顾问：+2/次、失败不扣、奖励不过夜；P-11 原生并行。</li>
+<li>A02 手相：按天有效；fateSeen=false 永不锁规则不变。</li>
+<li>A03 画像：看完直接发起重画；生成失败返还奖励次数；成本联动 §8。</li>
+<li>A04 塔罗重抽/A07 第三张：分列互不影响（A07 已拍板开放，当日有效日限 1）。</li>
+<li>A05 报告：解锁当次该人完整报告（非永久非全库）。</li>
+<li>A06 待拍板 D24；A08 备货位默认关。</li>
+</ul>
+<h5>7.3 播放状态机与互斥</h5>
+<p>busy=ad 全屏覆盖；连点/返回/切 tab 不重复触发；看完才发；未看完回到原态。</p>
+<h5>7.4 奖励发放（服务端确认）</h5>
+<p>AdMob SSV → 后端记账 → 客户端查询生效；transaction id 去重只发一次；延迟到账补发；重启可恢复。过渡期本机记账必须在缺口表登记（G5/G13）。</p>
+<hr />
+<h4>8. 广告经济与成本核算</h4>
+<ul>
+<li>零成本内容（星历/解读/塔罗/合盘/手相/星盘/月相）：广告纯利，被动库存（P 类）优先铺这些页面。</li>
+<li>有成本权益：顾问每次回答、画像每次重画。算账法：每千次有效展示净收入 ÷1000×计收展示÷实际发奖数 = 单次发奖净收入；对比「兑换率×单次可变成本」。收不抵支依次调整：降日上限 → 降奖励数值 → 换零成本奖励 → 暂缓点位。<strong>画像重画是首要核算对象。</strong></li>
+<li>奖励记账服务端化；「天」按服务端时间。</li>
+<li>广告日上限池默认 8——性质是防成本失控与体验崩盘，不是防蚕食。</li>
+<li>破线场景的收支评估：X-02 轮播等放大器提升的是曝光量不是 eCPM；若触发限流，全部点位的填充率/eCPM 一起受损——<strong>破线收益是短期套利，折现到账号生命周期计算</strong>。</li>
+</ul>
+<hr />
+<h4>9. 远程配置体系（v3.0 全量参数表）</h4>
+<p>key 体系继承 v1.x（总开关/点位开关/权益数值/兜底/备货），v3.0 扩至破线场景全覆盖。<strong>目标能力对标竞品：整个广告系统远程编排，发版只是容器更新。</strong></p>
+<h5>9.1 频控与全局参数</h5>
+<table>
+<thead>
+<tr>
+<th>key</th>
+<th>默认</th>
+<th>竞品参照</th>
+<th>说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>inter_cooldown</code></td>
+<td><strong>15s（已拍板照搬竞品）</strong></td>
+<td>买量 15/自然量 60</td>
+<td>全局插屏冷却，单一时间戳跨点位共享</td>
+</tr>
+<tr>
+<td><code>inter_max_per_session</code></td>
+<td>不限（0）</td>
+<td>无上限</td>
+<td>保险丝</td>
+</tr>
+<tr>
+<td><code>inter_first_day_disable</code></td>
+<td>false（已拍板）</td>
+<td>无</td>
+<td>首日即出广告；key 保留可远程恢复保护期</td>
+</tr>
+<tr>
+<td><code>ao_timeout</code> / <code>ao_daily_cap</code> / <code>ao_resume_min_gap</code></td>
+<td>5s / 4 / 240s</td>
+<td>20s splash 超时</td>
+<td>App Open 组</td>
+</tr>
+<tr>
+<td><code>native_refresh</code></td>
+<td>user_action</td>
+<td>10s 轮播</td>
+<td>static/user_action/auto 三态；auto 档配合下行</td>
+</tr>
+<tr>
+<td><code>native_auto_refresh_sec</code></td>
+<td>60</td>
+<td>10</td>
+<td>🔴 X-02 核心参数；拍板后可下调至 10</td>
+</tr>
+<tr>
+<td><code>ad_daily_cap_total</code></td>
+<td>8</td>
+<td>无 cap 证据</td>
+<td>激励总池</td>
+</tr>
+<tr>
+<td><code>*_organic</code> 分群后缀</td>
+<td>预留解析</td>
+<td>三群分策</td>
+<td>D28 已拍板暂不启用，随时可开</td>
+</tr>
+</tbody>
+</table>
+<h5>9.2 点位开关表（默认状态）</h5>
+<p><code>ad_enable</code> map 覆盖全部点位：P-01~P-14 + A01~A08 + R-01 默认开（除标注默认关者）；P-02/P-06/A06/A08 默认关。</p>
+<h5>9.3 破线场景开关表（默认值=2026-12-23 拍板终态，全部可远程回撤）</h5>
+<table>
+<thead>
+<tr>
+<th>key</th>
+<th>对应</th>
+<th>默认（拍板后）</th>
+<th>取值说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>splash_fake_enabled</code> / <code>splash_fake_duration</code> / <code>splash_max_wait</code></td>
+<td>X-01</td>
+<td><strong>true / 4 / 2</strong></td>
+<td>假进度 4s，广告未就绪最多再等 2s</td>
+</tr>
+<tr>
+<td><code>native_auto_refresh_sec</code></td>
+<td>X-02</td>
+<td><strong>45</strong></td>
+<td><code>native_refresh</code>=auto 时生效；30-60 可调，不照搬竞品 10s</td>
+</tr>
+<tr>
+<td><code>close_delay_sec</code></td>
+<td>X-03</td>
+<td><strong>0（关）</strong></td>
+<td>关闭钮常驻立即可点</td>
+</tr>
+<tr>
+<td><code>nc_overlay_mode</code></td>
+<td>X-04</td>
+<td><strong>false（关）</strong></td>
+<td>固定槽位</td>
+</tr>
+<tr>
+<td><code>ad_cta_gap_dp</code></td>
+<td>X-05</td>
+<td><strong>锁死 24，不进配置</strong></td>
+<td>步进同步刷新变体永不启用</td>
+</tr>
+<tr>
+<td><code>welcome_back_custom</code> / <code>wb_btn_delay</code></td>
+<td>X-06</td>
+<td><strong>true（小流量）/ 3</strong></td>
+<td>与 AO 互斥；带留存对照 cohort</td>
+</tr>
+<tr>
+<td><code>notify_ad_mode</code></td>
+<td>X-07</td>
+<td><strong>ao</strong></td>
+<td>off/ao/inter 三态，inter 档关</td>
+</tr>
+<tr>
+<td><code>uninstall_intercept</code> / <code>shortcut_create</code></td>
+<td>X-08</td>
+<td><strong>false（不做）</strong></td>
+<td>规格保留不进排期</td>
+</tr>
+<tr>
+<td><code>exit_intercept</code></td>
+<td>X-09</td>
+<td><strong>true</strong></td>
+<td>session ≤1 次，监控退出流失</td>
+</tr>
+<tr>
+<td><code>rate_prompt_custom</code> / <code>rate_dismissible</code></td>
+<td>X-11</td>
+<td><strong>true / true</strong></td>
+<td>折中档：自定义窗但可关闭</td>
+</tr>
+<tr>
+<td><code>preparing_ad_enabled</code> / <code>preparing_min_sec</code></td>
+<td>X-12</td>
+<td><strong>true（文案改写版）/ 3</strong></td>
+<td>文案为真实流程表述</td>
+</tr>
+<tr>
+<td>（无 key）</td>
+<td>X-10</td>
+<td><strong>禁止</strong></td>
+<td>网络选型与 SDK 配置层控制，不进运行时配置</td>
+</tr>
+</tbody>
+</table>
+<h5>9.4 保险丝与缺失规则</h5>
+<p><code>ads_enabled</code> 总保险丝 + <code>hien_qc</code> 兼容别名；任何 key 缺失默认关（白名单反转为：未配置的点位不出广告）；破线 key 即使误配置也必须经客户端版本 ≥1.0.1 才生效（防旧包失控）。</p>
+<hr />
+<h4>10. 合规与披露（v3.0 更新）</h4>
+<ol>
+<li>继承 v1.x 全部（18+、娱乐披露、数据安全表单、AI 生成内容政策）。</li>
+<li><strong>UMP 同意流程首发即做</strong>（D13 建议已定）：广告优先下欧盟/英国无同意=无收入。</li>
+<li>广告标识符、广告互动数据在 Data safety 如实申报。</li>
+<li>合规层验收项：原生广告 Ad 标识、激励事前明示、AO 时机合规。</li>
+<li><strong>破线场景激活后的合规口径</strong>：本章不粉饰——破线项一旦激活即处于违规状态，不存在「合规的破线」。合规工作的意义变为：①未激活的项保持政策洁净 ② activated 项的暴露面最小化（如 X-12 文案改写）③被警告/限流时的回撤预案（保险丝演练进验收 §14）。</li>
+<li>开发者账号隔离原则不变（红线条款）：不用出过封禁/下架的主体——这与破线场景的风险叠加直接相关，拍板时必须连同主体风险一起评估。</li>
+</ol>
+<hr />
+<h4>11. 埋点需求（继承 + v3.0 增补）</h4>
+<p>继承：内购全链路 + 广告漏斗 ad_offered/click/started/completed/skipped/failed/reward_granted/cap/impression + ao_shown/dismissed + inter_shown/dismissed + native_impression(refresh_cause) + activation_funnel 关联。</p>
+<p>v3.0 增补：</p>
+<table>
+<thead>
+<tr>
+<th>事件</th>
+<th>触发</th>
+<th>参数</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>x_scenario_shown</code></td>
+<td>破线场景展示（X-01~X-12 任一激活态展示）</td>
+<td>x_id、placement、session_seq</td>
+</tr>
+<tr>
+<td><code>nc_expand</code> / <code>nc_collapse</code></td>
+<td>折叠条展开/收起</td>
+<td>placement、auto_or_user</td>
+</tr>
+<tr>
+<td><code>native_refresh_fired</code></td>
+<td>原生自动刷新执行</td>
+<td>placement、interval_sec</td>
+</tr>
+<tr>
+<td><code>exit_intercept_shown</code></td>
+<td>Exit 拦截页展示</td>
+<td>choice（leave/stay）</td>
+</tr>
+<tr>
+<td><code>rate_prompt_shown</code> / <code>rate_prompt_result</code></td>
+<td>评分提示展示/结果</td>
+<td>variant（system/custom）、stars</td>
+</tr>
+<tr>
+<td><code>onboarding_ad_exposure</code></td>
+<td>引导各步广告曝光关联</td>
+<td>step、placement——激活率对照核心</td>
+</tr>
+</tbody>
+</table>
+<p>核心指标（v3.0）：
+1. <strong>广告 ARPDAU</strong>（分点位、分市场、分 x 场景激活 cohort）= 收入主指标；
+2. 留存与激活护栏：次/7 日留存、WAR、引导完成率——按密度与破线 cohort 对照；
+3. 激励：完播率、日上限触达率、单发奖净收入 vs 成本；
+4. 订阅转化与广告密度的关系（去广告转化）；
+5. 第 7 天净回收比 ≥50%（买量小测关卡）；
+6. <strong>无效流量预警指标</strong>：CTR 异常率、点击转化衰减、AdMob 后台警示——破线激活后升为日常监控项。</p>
+<hr />
+<h4>12. 技术方案与缺口（继承 + v3.0 增补）</h4>
+<p>G1–G18 继承（含 G15 AO 预加载、G16 原生容器、G17 频控执行器、G18 Flutter 插件选型）。增补：</p>
+<table>
+<thead>
+<tr>
+<th>编号</th>
+<th>缺口</th>
+<th>处理</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>G19</td>
+<td>破线场景开关与配置解析层</td>
+<td>§9.3 key 组接入配置系统；每项独立开关+回撤验证</td>
+</tr>
+<tr>
+<td>G20</td>
+<td>自定义全屏广告容器（X-06/X-12 用）</td>
+<td>自建全屏页容器内嵌 NativeAd；合规与破线两模式</td>
+</tr>
+<tr>
+<td>G21</td>
+<td>评分链路（系统 In-App Review + 自定义变体）</td>
+<td>in_app_review 插件 + 自定义弹窗组件</td>
+</tr>
+<tr>
+<td>G22</td>
+<td>返回键拦截框架（X-09）</td>
+<td>tab 根页 WillPopScope/PopScope 拦截层</td>
+</tr>
+<tr>
+<td>G23</td>
+<td>广告网络中介聚合（X-10 控制面的前提）</td>
+<td>首版 AdMob 直连；聚合进 D31 待拍</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h4>13. 待拍板清单（v3.0 全量）</h4>
+<h5>已拍板闭环（2026-12-23）</h5>
+<p><strong>第一批</strong>：D25 塔罗第三张开放广告解锁 ✔ / D27 插屏冷却 15s 照搬竞品 ✔ / D28 分群频控暂不启用（预留）✔ / D29 引导表单广告默认开+监控 ✔ / D30 首日无保护期 ✔</p>
+<p><strong>第二批（2026-12-23 用户拍板）</strong>：
+- <strong>D22 远程配置：自建，走公司自有配置平台</strong> ✔——配置系统与后端骨架合并建设，不用 Firebase
+- <strong>D32–D43 破线场景组：全按建议执行</strong> ✔，终态如下：</p>
+<table>
+<thead>
+<tr>
+<th>编号</th>
+<th>场景</th>
+<th>拍板终态</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>D32</td>
+<td>X-01 假进度条</td>
+<td><strong>开</strong>，时长 4s（3-5s 档中值），<code>splash_fake_duration</code> 远程可调</td>
+</tr>
+<tr>
+<td>D33</td>
+<td>X-02 原生自动轮播</td>
+<td><strong>开</strong>，间隔 45s（30-60s 折中档中值），<code>native_auto_refresh_sec</code> 远程可调——不照搬 10s</td>
+</tr>
+<tr>
+<td>D34</td>
+<td>X-03 关闭钮延迟</td>
+<td><strong>关</strong>（关闭钮常驻立即可点）</td>
+</tr>
+<tr>
+<td>D35</td>
+<td>X-04 悬浮压输入区</td>
+<td><strong>关</strong>（固定槽位）</td>
+</tr>
+<tr>
+<td>D36</td>
+<td>X-08 卸载挽留</td>
+<td><strong>不做</strong>（规格保留，不进排期）</td>
+</tr>
+<tr>
+<td>D37</td>
+<td>X-09 Exit 拦截广告页</td>
+<td><strong>开</strong>——小流量上线，监控退出流失与留存，session ≤1 次</td>
+</tr>
+<tr>
+<td>D38</td>
+<td>X-11 自定义评分弹窗</td>
+<td><strong>开折中档</strong>：自定义窗口但保留关闭手段（可点外关闭+关闭钮），高低分分流结构保留</td>
+</tr>
+<tr>
+<td>D39</td>
+<td>X-05 误触布局间距</td>
+<td><strong>锁死 ≥24dp</strong>（不进配置；步进同步刷新变体永不启用）</td>
+</tr>
+<tr>
+<td>D40</td>
+<td>X-12 Preparing ad 插页</td>
+<td><strong>开文案改写版</strong>：文案为流程加载类真实表述（如 "Preparing your reading…"），不写 "ad" 字样、不做纯伪装</td>
+</tr>
+<tr>
+<td>D41</td>
+<td>X-06 假欢迎回来页</td>
+<td><strong>开</strong>——小流量测留存对照（vs AO 组），<code>welcome_back_custom</code> 开关</td>
+</tr>
+<tr>
+<td>D42</td>
+<td>X-07 通知劫持插屏</td>
+<td><strong>ao 档</strong>（合规 AO 形态，inter 档关）</td>
+</tr>
+<tr>
+<td>D43</td>
+<td>X-10 自动拉起商店</td>
+<td><strong>禁止</strong>（广告网络选型排除自动跳转行为；SDK 有此开关的一律关）</td>
+</tr>
+</tbody>
+</table>
+<p>激活前置条件不变（§0.3-6）：埋点+回撤验证+拍板记录三者齐备后对应场景才允许上线。D37/D41 两项标「小流量」的，上线即带对照 cohort。</p>
+<h5>仍待拍（继承）</h5>
+<table>
+<thead>
+<tr>
+<th>编号</th>
+<th>要定什么</th>
+<th>建议</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>D01</td>
+<td>订阅价格口径</td>
+<td>维持假设值小测校准</td>
+</tr>
+<tr>
+<td>D13</td>
+<td>UMP 同意流程</td>
+<td>首发即做（广告优先下无同意=无收入）</td>
+</tr>
+<tr>
+<td>D24</td>
+<td>A06 未来一周广告解锁</td>
+<td>加，与 A05 同构</td>
+</tr>
+<tr>
+<td>D26</td>
+<td>关闭付费页后插屏实验</td>
+<td>小流量实验，独立开关</td>
+</tr>
+<tr>
+<td>D31</td>
+<td>广告中介聚合（AppLovin/Pangle 等）</td>
+<td>后续填充率优化项，非 1.0.1 首发</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h4>14. 验收用例（v3.0 更新）</h4>
+<ol>
+<li>点位全覆盖：免费账号走全旅程，§5 全部点位按触发条件出现/不出现（对照 §0.4 链路总图 21 节点逐点核对）。</li>
+<li>Plus 无广告：开通后全 App 无任何广告点位渲染（含激励入口与已激活破线场景），无需重启。</li>
+<li>频控：插屏 15s 内不重复；session 无上限；首日起出广告；AO 日 cap 4 生效；resume 间隔 240s 生效。</li>
+<li>AO 超时：弱网 5s 未填充直接进 App。</li>
+<li>激励状态机：互斥/看完才发/失败不发/重启恢复/SSV 去重；日上限池 8 生效。</li>
+<li>保险丝：<code>ads_enabled=false</code> 全 App 无广告；单点位关闭即消失。</li>
+<li>引导护栏：P-04 不遮表单与 Continue（合规态间距 ≥24dp）；键盘弹出隐藏；引导全程可完成不强制看广告；chart 揭示页豁免无广告。</li>
+<li>四段式：8 个功能页按 §5.7 映射表逐格核对。</li>
+<li>埋点：§11 全部事件后台可见，参数完整。</li>
+<li><strong>破线场景专项</strong>（每个已激活项）：远程开关下发关后场景完全消失（回撤验证）；<code>x_scenario_shown</code> 事件正确上报；未拍板项在任何配置下不出现。</li>
+<li><strong>无效流量预案演练</strong>：模拟 AdMob 限流告警 → 一键全关流程端到端走通（保险丝+分点位关闭+配置下发时延记录）。</li>
+<li>恢复购买/订阅状态机/价格本地化/披露齐全：继承 v1.x。</li>
+</ol>
+<hr />
+<h4>附录 A. 竞品证据索引</h4>
+<table>
+<thead>
+<tr>
+<th>材料</th>
+<th>位置</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>广告系统逆向规格（83 placement 全量）</td>
+<td><code>~/Desktop/Devin/.scratch/astro-competitors/竞品广告系统逆向需求文档-2026-12-22.md</code></td>
+</tr>
+<tr>
+<td>场景证据矩阵</td>
+<td><code>~/Desktop/Devin/benchmark/rounds/2026-12-22-duet-1.0.1-广告变现/matrix.md</code></td>
+</tr>
+<tr>
+<td>竞品档案（含线上实测补证 s01-s52）</td>
+<td><code>~/Desktop/Devin/benchmark/competitors/vedasky-nakshai/竞品档案.md</code></td>
+</tr>
+<tr>
+<td>反编译素材</td>
+<td><code>~/Desktop/Devin/.scratch/astro-competitors/</code>（jadx/decoded/smali）</td>
+</tr>
+<tr>
+<td>实测截图（2026-12-23 真机）</td>
+<td><code>~/Desktop/Devin/benchmark/competitors/vedasky-nakshai/live-captures/</code>（v00 启动插页、v01 无关闭钮评分弹窗等）</td>
+</tr>
+</tbody>
+</table>
+<h4>附录 B. 版本变更</h4>
+<ul>
+<li><strong>v3.1（2026-12-23）拍板闭环</strong>：D22 定自建公司自有配置平台；D32–D43 破线 12 项全按建议定终态（X-01 开 4s、X-02 开 45s、X-06 开小流量、X-07 ao 档、X-09 开、X-11 开折中档、X-12 开文案改写版；X-03/X-04/X-08 关或不做；X-05 锁死 24dp；X-10 禁止）；§9.3 默认值同步。</li>
+<li><strong>v3.0（2026-12-23）全场景链路版</strong>：以最新 1.0.0 骨架（逐页引导 welcome→first→name→gender→birthday→birthtime→birthplace→chart→…→remind，三 tab Today/Explore/You，八功能入口）重映射全部插入点；新增 §0.2 风险分级体系（✅/⚠️/🔴）；新增 §0.4 全旅程链路总图（21 节点）；新增 <strong>§6 破线场景专项规格 12 项</strong>（X-01~X-12：假进度/10s轮播/关闭延迟/悬浮压输入/误触布局/假欢迎页/通知劫持/卸载挽留/Exit拦截/自动拉起商店/评分弹窗/Preparing插页）——按用户决策全部写成正式需求规格，默认关、逐项拍板 D32–D43；新增 §5.7 功能流程四段式参数化模板+8 功能映射表（对标竞品 dqa 框架）；新增评分链路 R-01/X-11；配置体系扩至 §9.3 破线开关组；验收新增回撤演练与无效流量预案。</li>
+<li>v2.0（2026-12-23）：战略转向广告优先；20 节点矩阵；P-01~P-14 全量点位；附录 D/E。</li>
+<li>v1.x（2026-12-22/23）：订阅优先初版与矩阵增补。</li>
+</ul>
+<h4>附录 C. 与既有 M101 模块的差异点（回写清单）</h4>
+<ol>
+<li>商业模式：广告核心收入，M101-09「只有用户主动激励视频」作废，以本文档 §5/§6 为准。</li>
+<li>A02 按天、A01 上限、A03–A08 点位。</li>
+<li>权益卡排序：ads 第一。</li>
+<li>远程配置系统+服务端发奖为 1.0.1 必建；破线场景配置层 §9.3。</li>
+<li>埋点事件表以 §11 为准。</li>
+<li>欧盟/英国同意流程首发即做。</li>
+<li>其余 P01–P13/L01–L09/付费页结构/购买状态机/合规继承 M101 原文不变。</li>
+</ol>
+<hr />
+<h4>附录 D. 广告类型说明（继承 v2.0 全文，无变更）</h4>
+<h5>D.1 总览对比</h5>
+<table>
+<thead>
+<tr>
+<th>类型</th>
+<th>缩写</th>
+<th>形态</th>
+<th>打断程度</th>
+<th>eCPM 量级经验排序</th>
+<th>Duet 点位</th>
+<th>收入角色</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>激励视频</td>
+<td>RW</td>
+<td>用户主动点开的全屏视频（15-30s），看完得奖励</td>
+<td>用户自选</td>
+<td>最高</td>
+<td>A01–A08</td>
+<td>eCPM 支柱</td>
+</tr>
+<tr>
+<td>App Open</td>
+<td>AO</td>
+<td>冷启动/回前台全屏，带广告标识+可跳过</td>
+<td>中</td>
+<td>高</td>
+<td>P-01、P-03</td>
+<td>启动库存主力</td>
+</tr>
+<tr>
+<td>插屏</td>
+<td>IT</td>
+<td>页面切换/离开时全屏，倒计时后可关</td>
+<td>高</td>
+<td>高</td>
+<td>P-10、P-13、四段式④</td>
+<td>导航库存主力</td>
+</tr>
+<tr>
+<td>原生（内联）</td>
+<td>NT</td>
+<td>与内容卡同视觉嵌在流内，带 Ad 标识</td>
+<td>低</td>
+<td>中</td>
+<td>P-05、P-08、P-09、P-12</td>
+<td>填充量主力</td>
+</tr>
+<tr>
+<td>原生（折叠条）</td>
+<td>NC</td>
+<td>页面底部可折叠广告条</td>
+<td>低-中</td>
+<td>中-低</td>
+<td>P-04、P-07、P-11、P-14、四段式①③</td>
+<td>常驻曝光补充</td>
+</tr>
+<tr>
+<td>Banner</td>
+<td>BN</td>
+<td>传统横幅</td>
+<td>低</td>
+<td>最低</td>
+<td>P-02（默认关）</td>
+<td>边缘</td>
+</tr>
+</tbody>
+</table>
+<p>eCPM 排序为行业经验法则（RW &gt; AO/IT &gt; NT &gt; BN），实际以自家数据为准。</p>
+<h5>D.2–D.7 细则（激励/AO/插屏/原生双容器/banner/调度通则）</h5>
+<p>继承 v2.0 全文不变，要点：激励事前明示+SSV；AO 预加载+5s 超时不阻塞；插屏 15s 全局冷却单一时间戳；原生不自动轮播（合规态）/折叠容器为自建 UI 内嵌标准 NativeAd 而非 AdMob 折叠 banner；预加载/超时/频控/开关体系通则不变；Flutter <code>google_mobile_ads</code> 覆盖全部格式；首版 AdMob 直连，中介聚合为 D31 后续项。</p>
+<hr />
+<h4>附录 E. 广告位置与尺寸规格（继承 v2.0 全文，一处更新）</h4>
+<p>尺寸证据分级：「逆布局确认」=竞品 APK 布局文件实锤；「建议值」=我方设计值。单位 dp。设计示意图见 <code>assets/ad-layouts/</code>（8 张 720×1560 标注稿）；Figma 设计稿：<a href="https://www.figma.com/design/l9cOwMATQRcFeb7OsqR7s2">Duet 1.0.1 广告变现设计稿</a>（可编辑图层）。</p>
+<h5>E.1 竞品布局实锤摘录</h5>
+<table>
+<thead>
+<tr>
+<th>证据</th>
+<th>数值</th>
+<th>出处</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>引导营销页广告区</td>
+<td>屏幕底部 40% 高、全宽贴底</td>
+<td>fragment_ads_onboarding_page.xml</td>
+</tr>
+<tr>
+<td>紧凑型原生卡</td>
+<td>高 300dp 全宽；头部行 44dp（icon 44×44）；CTA 高 52dp 边距 20dp</td>
+<td>ad_native_compact.xml</td>
+</tr>
+<tr>
+<td>收起/关闭钮</td>
+<td>24×24dp 卡片右上；竞品倒计时后才出现（X-03 原型）</td>
+<td>ad_native_compact.xml</td>
+</tr>
+<tr>
+<td>启动 banner</td>
+<td>高 50dp 全宽</td>
+<td>ad_banner_splash_loading.xml</td>
+</tr>
+<tr>
+<td>全屏原生插页</td>
+<td>媒体全屏出血，底部渐变 194dp，CTA 高 56dp，关闭钮延迟倒计时（X-03/X-12 参照）</td>
+<td>ad_native_full_onboarding.xml</td>
+</tr>
+<tr>
+<td>聊天页广告</td>
+<td>300dp 卡 elevation 8dp 悬浮压输入区（X-04 原型）</td>
+<td>chat_details_fragment.xml</td>
+</tr>
+<tr>
+<td>结果页广告</td>
+<td>贴底悬浮可折叠</td>
+<td>fragment_past_life_result.xml</td>
+</tr>
+</tbody>
+</table>
+<h5>E.2 点位位置尺寸总表</h5>
+<table>
+<thead>
+<tr>
+<th>点位</th>
+<th>屏幕</th>
+<th>锚定位置</th>
+<th>宽度</th>
+<th>高度</th>
+<th>关键边距/行为</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>P-01/P-03 AO</td>
+<td>冷启动/回访</td>
+<td>全屏（SDK 渲染）</td>
+<td>全屏</td>
+<td>全屏</td>
+<td>内部布局不可控，见 E.4</td>
+</tr>
+<tr>
+<td>P-02 BN</td>
+<td>启动页（默认关）</td>
+<td>贴底、导航栏之上</td>
+<td>全宽</td>
+<td>50dp</td>
+<td>停留 &gt;2s 才渲染</td>
+</tr>
+<tr>
+<td>P-04 NC</td>
+<td>引导表单各页</td>
+<td>固定槽位贴底</td>
+<td>全宽</td>
+<td>收起 64dp/展开 300dp</td>
+<td>与 Continue 间距 ≥24dp（合规态锁定）；键盘弹出隐藏；步进刷新</td>
+</tr>
+<tr>
+<td>P-05 NT</td>
+<td>引导内容页</td>
+<td>内容区底部内嵌</td>
+<td>全宽页边距内</td>
+<td>300dp</td>
+<td>—</td>
+</tr>
+<tr>
+<td>P-06 NT 全屏</td>
+<td>引导步骤间</td>
+<td>全屏出血</td>
+<td>全屏</td>
+<td>全屏</td>
+<td>参照竞品全屏原生布局；默认关</td>
+</tr>
+<tr>
+<td>P-07 NC</td>
+<td>Today 首页</td>
+<td>固定槽位贴底、tab bar 之上</td>
+<td>全宽</td>
+<td>64/300</td>
+<td>不遮卡片，滚动不跟随</td>
+</tr>
+<tr>
+<td>P-08 NT</td>
+<td>Explore 网格</td>
+<td>行间全宽内联卡</td>
+<td>全宽页边距内</td>
+<td>300dp</td>
+<td>首插第 2 行后每 3 行 1 条，session ≤2</td>
+</tr>
+<tr>
+<td>P-09 NT</td>
+<td>You 我的页</td>
+<td>内容流内</td>
+<td>全宽页边距内</td>
+<td>300dp</td>
+<td>固定 1 条</td>
+</tr>
+<tr>
+<td>P-10/P-13 IT</td>
+<td>导航/退出</td>
+<td>全屏（SDK 渲染）</td>
+<td>全屏</td>
+<td>全屏</td>
+<td>15s 全局冷却</td>
+</tr>
+<tr>
+<td>P-11 NC</td>
+<td>顾问聊天页</td>
+<td>输入区上方固定槽位（合规态不悬浮）</td>
+<td>全宽</td>
+<td>64/300</td>
+<td>键盘弹出收起 64dp</td>
+</tr>
+<tr>
+<td>P-12 NT</td>
+<td>等待页</td>
+<td>等待内容下方内嵌</td>
+<td>全宽页边距内</td>
+<td>300dp</td>
+<td>随页面销毁</td>
+</tr>
+<tr>
+<td>P-14 NC</td>
+<td>结果页</td>
+<td>固定槽位贴底</td>
+<td>全宽</td>
+<td>64/300</td>
+<td>不遮结果与操作钮</td>
+</tr>
+<tr>
+<td>A01–A08 RW</td>
+<td>激励入口</td>
+<td>全屏（SDK 渲染）</td>
+<td>全屏</td>
+<td>全屏</td>
+<td>入口双按钮面板 E.5</td>
+</tr>
+<tr>
+<td>X-06 假欢迎页</td>
+<td>回流冷启动</td>
+<td>全屏自建容器</td>
+<td>全屏</td>
+<td>品牌区 1/3 + 广告区 2/3</td>
+<td>继续钮延迟 wb_btn_delay</td>
+</tr>
+<tr>
+<td>X-09 Exit 页</td>
+<td>首页返回拦截</td>
+<td>屏幕中下确认层</td>
+<td>全宽页边距内</td>
+<td>确认层 + 300dp 广告卡</td>
+<td>session ≤1 次</td>
+</tr>
+<tr>
+<td>X-12 Preparing 页</td>
+<td>表单提交后</td>
+<td>全屏自建容器</td>
+<td>全屏</td>
+<td>全屏</td>
+<td>最短停留 preparing_min_sec</td>
+</tr>
+</tbody>
+</table>
+<h5>E.3 原生广告组件规格（G16 统一容器）</h5>
+<p>继承 v2.0 全文：NT 卡 300dp 内部布局（头部 44dp/媒体弹性/CTA 52dp）；NC 两态（收起 64dp：icon 40+标题+小 CTA+展开箭头；展开 300dp 同 NT + 右上收起钮 24×24 热区 ≥44）；收起钮常驻立即可点（合规态）；收起后页面 session 内保持；<code>nc_collapsed_height</code>/<code>native_card_height</code> 进远程配置。</p>
+<h5>E.4 全屏类广告（AO/IT/RW）规格</h5>
+<p>内部布局 SDK 渲染不可控——不得自绘关闭钮/倒计时/遮罩（违规）；可控的只有时机/频控/预加载/超时。<strong>破线项 X-03 不适用于 SDK 渲染广告，仅适用自建容器。</strong></p>
+<h5>E.5 激励入口按钮规格</h5>
+<p>左「Watch ad for 1 free X」右「Go Plus」并排同高 48dp 间距 12dp；事前明示奖励；无填充置灰「Ad unavailable, try later」；每日剩余次数可见。</p>
+<h5>E.6 安全区与防误触通则（合规态）</h5>
+<ol>
+<li>贴底广告位于系统手势导航栏之上。</li>
+<li>广告与主操作按钮垂直间距 ≥24dp；流内上下 ≥8dp。<strong>（X-05 拍板下调时按配置值，验收以配置为准）</strong></li>
+<li>固定槽位优先，禁止悬浮压内容（合规态；X-04 激活后按悬浮规格）。</li>
+<li>键盘弹出：P-04 隐藏、P-11 收起 64dp。</li>
+<li>加载中骨架 shimmer 占位防跳动；加载失败静默移除槽位。</li>
+</ol>
+<hr />
+<h4>附录 F. 破线场景证据出处速查</h4>
+<table>
+<thead>
+<tr>
+<th>编号</th>
+<th>证据</th>
+<th>出处</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>X-01</td>
+<td>12s 固定 ObjectAnimator</td>
+<td><code>jadx-veda-core/.../LeansoftSplashFragment.java</code></td>
+</tr>
+<tr>
+<td>X-02</td>
+<td>reload 间隔配置与执行</td>
+<td><code>decoded-veda-core/.../l83.java</code>、<code>remote-config-summary.txt</code>（time_reload_collap_ad=10）</td>
+</tr>
+<tr>
+<td>X-03</td>
+<td>DelayContainerView 倒计时关闭</td>
+<td><code>smali-nakshai/res/layout/ad_native_compact.xml</code>、<code>ad_native_full_onboarding.xml</code></td>
+</tr>
+<tr>
+<td>X-04</td>
+<td>elevation 8dp 悬浮压输入区</td>
+<td><code>smali-nakshai/res/layout/chat_details_fragment.xml</code></td>
+</tr>
+<tr>
+<td>X-05</td>
+<td>表单广告遮挡 Next</td>
+<td>实测 s01-s52（竞品档案线上实测补证）</td>
+</tr>
+<tr>
+<td>X-06</td>
+<td>WelcomeBack 页+按钮延迟</td>
+<td><code>decoded-veda-core/.../LeansoftWelcomeBackFragment.java</code>、<code>fragment_ads_welcome_back.xml</code></td>
+</tr>
+<tr>
+<td>X-07</td>
+<td>NotificationEntryActivity</td>
+<td><code>decoded-veda-core/.../NotificationEntryActivity.java</code>；线上开闸实测 s01-s52</td>
+</tr>
+<tr>
+<td>X-08</td>
+<td>卸载挽留文案+快捷方式联动</td>
+<td>逆代码（SplashActivity 检查 show_uninstall &amp;&amp; !isShortcutCreated）</td>
+</tr>
+<tr>
+<td>X-09</td>
+<td>返回键拦截 Exit App</td>
+<td>实测 s01-s52</td>
+</tr>
+<tr>
+<td>X-10</td>
+<td>广告自动拉起 Play 商店 5+ 次</td>
+<td>实测 s01-s52</td>
+</tr>
+<tr>
+<td>X-11</td>
+<td>无关闭钮评分弹窗</td>
+<td>实测 <code>live-captures/veda/v01-rateus.png</code>（2026-12-23 本机取证）</td>
+</tr>
+<tr>
+<td>X-12</td>
+<td>提交即弹 Preparing your ad</td>
+<td>实测 s01-s52</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<p><strong>文档结束。</strong> 变现侧规格（合规层+破线层）全部闭环，可拆工估排期。配置系统按 D22 走公司自有配置平台，与后端骨架合并排期。仍开放：D01 价格口径、D24、D26、D31——均不阻塞排期。</p>
+</div></article>
 
 <article class="feature" id="M101-01" data-ver="1.0.1" data-open="3" data-dep="M101-12" data-nav="权益体系与状态模型"><div class="feature-head"><span class="code">1.0.1 · M101-01</span><h5>权益体系与状态模型</h5></div><div class="desc">
 <p class="lead">全部变现规则最终落成两件事：一个「是不是 Plus」的布尔值，和一组按天重置的额度计数。本模块定义它们的取值、存在哪、什么时候变。</p>
